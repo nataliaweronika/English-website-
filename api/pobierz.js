@@ -1,11 +1,11 @@
-// WordBloom – download page shown right after a Stripe payment.
+// WordBloom: download page shown right after a Stripe payment.
 // Stripe redirects buyers to: https://wordbloom.ca/pobierz?produkt=k4-pakiet&session_id=cs_...
 // This function checks with Stripe that the session is really paid and was bought
 // through the matching payment link, then shows the link to that class's materials.
 //
 // Environment variables in Vercel (restricted keys with read access to Checkout Sessions are enough):
-//   STRIPE_SECRET_KEY_PL  – Polish Stripe account (all current payment links)
-//   STRIPE_SECRET_KEY     – old Canadian account (keeps earlier buyers' download links working)
+//   STRIPE_SECRET_KEY_PL: Polish Stripe account (all current payment links)
+//   STRIPE_SECRET_KEY: old Canadian account (keeps earlier buyers' download links working)
 
 const PRODUCTS = {
   'k1-pakiet': { name: 'Klasa 1 · Pakiet na cały rok', link: 'plink_1UYIQrFT3aB0L7IKPznR0Xca', oldLinks: ['plink_1UQcsUJxbitbq8VleBonNDMt', 'plink_1UVZ9VJxbitbq8Vlgakld1NL'], url: 'https://drive.google.com/drive/folders/16NbSYl8wGErnxC2ICZDI4W89v0c0CvJ1' },
@@ -16,12 +16,12 @@ const PRODUCTS = {
   'k6-pakiet': { name: 'Klasa 6 · Pakiet na cały rok', link: 'plink_1UYIR0FT3aB0L7IKkj77AMOo', oldLinks: ['plink_1UQcsoJxbitbq8VlqltJWoya', 'plink_1UVZLmJxbitbq8VlEAvjSK02'], url: 'https://drive.google.com/drive/folders/1iqGIbkMMtu7rj5cdBZptYtFjxLBlzCuS' },
   'k7-pakiet': { name: 'Klasa 7 · Pakiet na cały rok', link: 'plink_1UYIR2FT3aB0L7IKPIEez4q2', oldLinks: ['plink_1UQcssJxbitbq8Vl8kSeaeqx', 'plink_1UVZNrJxbitbq8VlWEqvmizR'], url: 'https://drive.google.com/drive/folders/129cWNeCE9GTl9CQ6SVM7UYVb3JDCkdGE' },
   'k8-pakiet': { name: 'Klasa 8 · Pakiet na cały rok', link: 'plink_1UYIR4FT3aB0L7IKeMRKRyE9', oldLinks: ['plink_1UQcswJxbitbq8VlgWyVTNZZ', 'plink_1UVZQWJxbitbq8VlDvQS3C6F'], url: 'https://drive.google.com/drive/folders/1WUUseGK4KQYVuYj_IVFM_1JQwEoBcDSU' },
-  'matura-2027': { name: 'Matura 2027 · Pełny zeszyt (licencja nauczyciela)', link: 'plink_1UYIRAFT3aB0L7IKAPj5mNcs', oldLinks: ['plink_1UQYvCJxbitbq8VlPe76oQUa'], url: 'https://drive.google.com/file/d/1idTUj1akbrQ7pyipL1jogRAUbINcxi0A/view', licence: 'Licencja dla jednego nauczyciela – możesz drukować kopie dla swoich klas, prosimy nie udostępniać pliku dalej.' },
+  'matura-2027': { name: 'Matura 2027 · Pełny zeszyt (licencja nauczyciela)', link: 'plink_1UYIRAFT3aB0L7IKAPj5mNcs', oldLinks: ['plink_1UQYvCJxbitbq8VlPe76oQUa'], url: 'https://drive.google.com/file/d/1idTUj1akbrQ7pyipL1jogRAUbINcxi0A/view', licence: 'Licencja dla jednego nauczyciela: możesz drukować kopie dla swoich klas, prosimy nie udostępniać pliku dalej.' },
   // Files kept in the private Vercel Blob store "wordbloom-paid-packs"; served only after the payment check.
-  'e8-level-up': { name: 'E8 Level Up! · Egzamin ósmoklasisty 2027 · pełna wersja', link: 'plink_1UYIR8FT3aB0L7IKZ4UscdyY', oldLinks: ['plink_1UTnnfJxbitbq8Vlp0YOHyBm', 'plink_1UY9bOJxbitbq8VlBGEiO5xD'], file: 'e8-level-up-pelna-wersja.pdf', licence: 'Licencja dla jednego ucznia – prosimy nie udostępniać pliku dalej.' },
-  'speaking-30': { name: '30 Days of Speaking · wersja interaktywna', link: 'plink_1UYIR6FT3aB0L7IK9xDNbWeQ', oldLinks: ['plink_1US1sPJxbitbq8VluhUkoBOw'], file: '30-days-of-speaking-interactive.pdf', licence: 'Licencja dla jednego ucznia – prosimy nie udostępniać pliku dalej.' },
-  'matura-transformacje': { name: 'Matura · Use of English: Transformacje (Basic + Advanced)', link: 'plink_1UYvKTFT3aB0L7IKZW96yooH', file: 'matura-transformacje.pdf', licence: 'Licencja dla jednego nauczyciela – możesz drukować kopie dla swoich klas, prosimy nie udostępniać pliku dalej.' },
-  'e8-czasy': { name: 'Czasy angielskie – E8 w pigułce (PDF + PowerPoint)', link: 'plink_1UYVwRFT3aB0L7IKCO5mGGc9', url: 'https://drive.google.com/file/d/1ACuYKTBQY_Ku4NCrZlNwb2kLN5dkI4Hi/view', label: 'Pobierz PDF', extra: { label: 'Pobierz PowerPoint', url: 'https://drive.google.com/file/d/1v_QSLehwPbXSlKA5r8Erbg8WDDfuj6gN/view' }, licence: 'Licencja dla jednego nauczyciela – możesz używać prezentacji na swoich lekcjach, prosimy nie udostępniać linku dalej.' },
+  'e8-level-up': { name: 'E8 Level Up! · Egzamin ósmoklasisty 2027 · pełna wersja', link: 'plink_1UYIR8FT3aB0L7IKZ4UscdyY', oldLinks: ['plink_1UTnnfJxbitbq8Vlp0YOHyBm', 'plink_1UY9bOJxbitbq8VlBGEiO5xD'], file: 'e8-level-up-pelna-wersja.pdf', licence: 'Licencja dla jednego ucznia - prosimy nie udostępniać pliku dalej.' },
+  'speaking-30': { name: '30 Days of Speaking · wersja interaktywna', link: 'plink_1UYIR6FT3aB0L7IK9xDNbWeQ', oldLinks: ['plink_1US1sPJxbitbq8VluhUkoBOw'], file: '30-days-of-speaking-interactive.pdf', licence: 'Licencja dla jednego ucznia - prosimy nie udostępniać pliku dalej.' },
+  'matura-transformacje': { name: 'Matura · Use of English: Transformacje (Basic + Advanced)', link: 'plink_1UYvKTFT3aB0L7IKZW96yooH', file: 'matura-transformacje.pdf', licence: 'Licencja dla jednego nauczyciela: możesz drukować kopie dla swoich klas, prosimy nie udostępniać pliku dalej.' },
+  'e8-czasy': { name: 'Czasy angielskie - E8 w pigułce (PDF + PowerPoint)', link: 'plink_1UYVwRFT3aB0L7IKCO5mGGc9', url: 'https://drive.google.com/file/d/1ACuYKTBQY_Ku4NCrZlNwb2kLN5dkI4Hi/view', label: 'Pobierz PDF', extra: { label: 'Pobierz PowerPoint', url: 'https://drive.google.com/file/d/1v_QSLehwPbXSlKA5r8Erbg8WDDfuj6gN/view' }, licence: 'Licencja dla jednego nauczyciela: możesz używać prezentacji na swoich lekcjach, prosimy nie udostępniać linku dalej.' },
 };
 
 const CONTACT = 'rduchnatalia@gmail.com';
@@ -42,7 +42,7 @@ async function getSession(sessionId) {
 function page(title, body) {
   return `<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${title} – WordBloom</title>
+<title>${title} | WordBloom</title>
 <style>
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f5f0;color:#2b2b2b;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
 .card{background:#fff;max-width:480px;width:100%;border-radius:16px;padding:32px;box-shadow:0 4px 24px rgba(0,0,0,.06);text-align:center}
@@ -81,7 +81,7 @@ module.exports = async (req, res) => {
       const { Readable } = require('stream');
       const result = await get(product.file, { access: 'private' });
       if (!result || !result.stream) {
-        res.status(404).send(page('Brak pliku', `<h1>Nie znaleźliśmy pliku</h1><p>Napisz do mnie – wyślę go e-mailem.</p>${help}`));
+        res.status(404).send(page('Brak pliku', `<h1>Nie znaleźliśmy pliku</h1><p>Napisz do mnie: wyślę go e-mailem.</p>${help}`));
         return;
       }
       res.setHeader('Content-Type', result.blob.contentType || 'application/pdf');
@@ -100,10 +100,10 @@ module.exports = async (req, res) => {
     res.status(200).send(page('Dziękuję!', `
 <h1>Dziękuję za zakup! 🌱</h1>
 <p><strong>${product.name}</strong></p>
-<p>Twoje materiały są gotowe. Zapisz ten link – możesz wrócić do plików w każdej chwili.</p>
+<p>Twoje materiały są gotowe. Zapisz ten link: możesz wrócić do plików w każdej chwili.</p>
 <p><a class="btn" href="${href}"${product.file ? '' : ' target="_blank" rel="noopener"'}>${product.label || 'Pobierz materiały'}</a></p>
 ${product.extra ? `<p><a class="btn" href="${product.extra.url}" target="_blank" rel="noopener">${product.extra.label}</a></p>` : ''}
-<p><small>${product.licence || 'Licencja dla jednego nauczyciela – prosimy nie udostępniać linku dalej.'}</small></p>
+<p><small>${product.licence || 'Licencja dla jednego nauczyciela - prosimy nie udostępniać linku dalej.'}</small></p>
 ${help}`));
   } catch (e) {
     res.status(500).send(page('Błąd', `<h1>Coś poszło nie tak</h1><p>Spróbuj odświeżyć stronę.</p>${help}`));

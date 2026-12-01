@@ -1,12 +1,12 @@
-// WordBloom Skills Studio – shows the access code right after a Stripe payment.
+// WordBloom Skills Studio: shows the access code right after a Stripe payment.
 // Stripe payment link → after payment redirect to:
 //   https://wordbloom.ca/api/plan?plan=uczen-3m&session_id={CHECKOUT_SESSION_ID}
 // The function checks with Stripe that the session is paid with the right amount,
 // then creates (once per session) the plan in Supabase and shows the code.
 //
 // Environment variables in Vercel:
-//   STRIPE_SECRET_KEY_PL         (Polish Stripe account – current links)
-//   STRIPE_SECRET_KEY            (old Canadian account – earlier purchases)
+//   STRIPE_SECRET_KEY_PL         (Polish Stripe account: current links)
+//   STRIPE_SECRET_KEY            (old Canadian account: earlier purchases)
 //   SUPABASE_SERVICE_ROLE_KEY    (Supabase → Project settings → API → service_role)
 
 const SUPABASE = 'https://ynwumcchbhdlejsvwlse.supabase.co';
@@ -40,7 +40,7 @@ const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':
 function page(title, body) {
   return `<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${title} – WordBloom</title>
+<title>${title} | WordBloom</title>
 <style>
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f6f4ee;color:#17244b;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
 .card{background:#fff;max-width:520px;width:100%;border-radius:24px;padding:32px;box-shadow:0 8px 30px rgba(23,36,75,.08);text-align:center}
@@ -57,7 +57,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const { plan: planKey, session_id } = req.query || {};
   const plan = PLANS[planKey];
-  const help = `<p><small>Problem? Napisz: <a href="mailto:${CONTACT}">${CONTACT}</a> – podaj e-mail użyty przy płatności.</small></p>`;
+  const help = `<p><small>Problem? Napisz: <a href="mailto:${CONTACT}">${CONTACT}</a> - podaj e-mail użyty przy płatności.</small></p>`;
 
   if (!plan || !session_id || !/^cs_(live|test)_[A-Za-z0-9]+$/.test(session_id)) {
     res.status(400).send(page('Nieprawidłowy link', `<h1>Nieprawidłowy link</h1><p>Ten link jest niepełny.</p>${help}`));
@@ -88,14 +88,14 @@ module.exports = async (req, res) => {
       ? `<div style="font-size:48px">🎉</div><h1>Dziękuję! Twoja klasa jest gotowa</h1><p>${esc(plan.label)} · ważny do <b>${until}</b></p>
          <div class="lbl">Twój kod nauczyciela (tylko dla Ciebie)</div><div class="code">${esc(p.code)}</div>
          <div class="lbl">Kod klasy (dla uczniów)</div><div class="code">${esc(p.class_code)}</div>
-         <ol><li>Kliknij przycisk poniżej – kod nauczyciela wpisze się sam.</li><li>W „Dla nauczyciela” skopiuj gotową wiadomość dla rodziców.</li><li>Uczniowie wpisują kod klasy i imię – i gotowe.</li></ol>
+         <ol><li>Kliknij przycisk poniżej: kod nauczyciela wpisze się sam.</li><li>W „Dla nauczyciela” skopiuj gotową wiadomość dla rodziców.</li><li>Uczniowie wpisują kod klasy i imię: i gotowe.</li></ol>
          <a class="btn" href="${start}#teacher">Otwórz panel nauczyciela →</a><p><small>Zrób zrzut ekranu lub zapisz kody. Potwierdzenie płatności wysłał Stripe na ${esc(email)}.</small></p>`
       : `<div style="font-size:48px">🎉</div><h1>Dziękuję! Dostęp jest aktywny</h1><p>${esc(plan.label)} · ważny do <b>${until}</b></p>
          <div class="lbl">Twój kod dostępu</div><div class="code">${esc(p.code)}</div>
-         <p><small>Zapisz kod – wpiszesz go na każdym urządzeniu (telefon, tablet, komputer). Bez automatycznego odnawiania.</small></p>
+         <p><small>Zapisz kod: wpiszesz go na każdym urządzeniu (telefon, tablet, komputer). Bez automatycznego odnawiania.</small></p>
          <a class="btn" href="${start}">Zacznij naukę →</a>`;
     res.status(200).send(page('Twój kod', body + help));
   } catch (e) {
-    res.status(500).send(page('Błąd', `<h1>Coś poszło nie tak</h1><p>Płatność jest bezpieczna – odśwież stronę za chwilę albo napisz do mnie, a wyślę kod ręcznie.</p>${help}`));
+    res.status(500).send(page('Błąd', `<h1>Coś poszło nie tak</h1><p>Płatność jest bezpieczna: odśwież stronę za chwilę albo napisz do mnie, a wyślę kod ręcznie.</p>${help}`));
   }
 };
