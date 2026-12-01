@@ -113,7 +113,7 @@ window.WBAccess={isUnlocked:function(){return state.unlocked;},isAdmin:function(
 document.addEventListener('click',function(e){if(state.unlocked)return;var t=e.target;if(!t||!t.closest)return;
  var nb=t.closest('.nav button[data-page]');
  if(nb&&isLockedPage(nb.getAttribute('data-page'))){e.preventDefault();e.stopImmediatePropagation();pending=function(){nb.click();};if(SAMPLE_PAGES[nb.getAttribute('data-page')])showSample(nb.getAttribute('data-page'),pending);else showGate();return;}
- /* Matura hub opens as a free trial – paid tasks are locked inside the hub (matura-prep.js). */
+ /* Matura hub opens as a free trial: paid tasks are locked inside the hub (matura-prep.js). */
 },true);
 /* safety net: lesson pages opened some other way (home cards, search) */
 setInterval(function(){document.body.classList.toggle('wb-locked',!state.unlocked);if(state.unlocked)return;
@@ -155,7 +155,7 @@ function copy(txt,btn){function done(){if(btn){var o=btn.textContent;btn.textCon
 function renderAdmin(newCode){var a=adminEl();
  a.innerHTML='<div class="wbBox wide"><div class="wbTop"><div><div class="wbBrand">WordBloom</div><h2 style="margin:0">Client access codes</h2></div><div><button class="wbBtn light sm" id="wbAdmOut">Sign out</button> <button class="wbBtn light sm" id="wbAdmClose">Close ✕</button></div></div>'+
  '<p style="margin-top:8px">Each student gets their own code. Switch a code off and only that student loses access (next time they open the site).</p>'+
- '<form id="wbNewForm" class="wbRow"><div><label>Student name</label><input id="wbNewName" placeholder="e.g. Ola Nowak" maxlength="80"></div><div><label>Note (optional)</label><input id="wbNewNote" placeholder="e.g. B1, Tuesdays" maxlength="120"></div><div style="flex:0 0 auto;align-self:flex-end"><label style="display:flex;gap:6px;align-items:center;font-weight:700;white-space:nowrap"><input type="checkbox" id="wbNewMat" style="width:auto;margin:0"> Matura pass (60 zł)</label></div><div style="flex:0 0 auto"><button class="wbBtn" type="submit">+ Create code</button></div></form><p class="pl" style="margin:4px 0 0">Student codes open the lessons only. Tick “Matura pass” for buyers of the 60 zł Matura – that code opens the full Matura only.</p>'+
+ '<form id="wbNewForm" class="wbRow"><div><label>Student name</label><input id="wbNewName" placeholder="e.g. Ola Nowak" maxlength="80"></div><div><label>Note (optional)</label><input id="wbNewNote" placeholder="e.g. B1, Tuesdays" maxlength="120"></div><div style="flex:0 0 auto;align-self:flex-end"><label style="display:flex;gap:6px;align-items:center;font-weight:700;white-space:nowrap"><input type="checkbox" id="wbNewMat" style="width:auto;margin:0"> Matura pass (60 zł)</label></div><div style="flex:0 0 auto"><button class="wbBtn" type="submit">+ Create code</button></div></form><p class="pl" style="margin:4px 0 0">Student codes open the lessons only. Tick “Matura pass” for buyers of the 60 zł Matura: that code opens the full Matura only.</p>'+
  '<div id="wbAdmMsg" class="wbMsg"></div>'+
  (newCode?'<div class="wbNew"><strong>New code for '+esc(newCode.client_name)+': <span class="wbCode">'+esc(newCode.code)+'</span></strong><br><br>Message to send:<br>'+esc(clientMsg(newCode))+'<br><button class="wbBtn sm" id="wbCopyNew">Copy message</button> <button class="wbBtn light sm" id="wbCopyNewCode">Copy code only</button></div>':'')+
  '<div id="wbList">Loading…</div></div>';

@@ -1,4 +1,4 @@
-/* WordBloom – free download in exchange for an e-mail address.
+/* WordBloom: free download in exchange for an e-mail address.
  * Markup: <div class="wb-freebie" data-source="matura-autumn" data-lang="pl"> <form>…<input type=email>…<input type=checkbox name=consent>…</form> <div class="ok">…download link…</div></div>
  * Saves the address in the Supabase table public.newsletter_signups (see newsletter_setup.sql),
  * then shows the download link. If saving fails, the visitor still gets the link.

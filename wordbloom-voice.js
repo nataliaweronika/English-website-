@@ -1,4 +1,4 @@
-/* WordBloom voices – one shared British-English voice setup for the whole site.
+/* WordBloom voices: one shared British-English voice setup for the whole site.
    window.WBVoice:
      ready()            -> Promise, resolves when the browser has loaded its voices
      list()             -> English voices, best first (British first)
@@ -15,7 +15,7 @@ if (window.WBVoice) return;
 var synth = window.speechSynthesis;
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
-/* Joke / robotic voices shipped with macOS and eSpeak – never pick these. */
+/* Joke / robotic voices shipped with macOS and eSpeak: never pick these. */
 var BAD = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|rocko|grandma|grandpa|eddy|flo|reed|sandy|shelley|espeak)\b/i;
 var FEMALE = /(female|woman|sonia|libby|maisie|abbie|bella|hollie|olivia|mia|amelia|kate|serena|stephanie|martha|fiona|moira|tessa|karen|catherine|samantha|victoria|susan|hazel|aria|jenny|emma|ava|allison|zoe|siri.*voice 2|natasha|clara|emily|ellie|nancy|sara|jane|libby|google uk english female)/i;
 var MALE = /(\bmale\b|\bman\b|ryan|thomas|alfie|elliot|ethan|noah|oliver|daniel|arthur|oliver|george|james|guy|andrew|brian|christopher|eric|roger|steffan|william|tom\b|aaron|gordon|rishi|lee|google uk english male)/i;
@@ -78,7 +78,7 @@ function pair() {
     function () { return true; }
   ];
   for (var p = 0; p < pools.length; p++) for (var i = 0; i < vs.length; i++) if (!same(vs[i]) && pools[p](vs[i])) return [a, vs[i], 1];
-  return [a, a, 1.25]; // only one voice on this device – change the pitch so two speakers still sound different
+  return [a, a, 1.25]; // only one voice on this device: change the pitch so two speakers still sound different
 }
 function getSpeed() { var s = parseFloat(ls('wbVoiceSpeed')); return s > 0.5 && s < 1.6 ? s : 1; }
 function speed(m) { ls('wbVoiceSpeed', String(m)); notify(); }

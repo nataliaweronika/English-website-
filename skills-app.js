@@ -1,11 +1,11 @@
-/* WordBloom Skills Studio – app engine (reading, listening, speaking, writing).
+/* WordBloom Skills Studio: app engine (reading, listening, speaking, writing).
    Access: free sample (first activity of each skill) · personal plan codes (1/3/6 months)
    · teacher class codes shared with pupils · existing WordBloom client codes keep working. */
 (function () {
 'use strict';
 var D = window.WB_SKILLS;
 
-/* ====================== CONFIG – edit prices and Stripe links here ====================== */
+/* ====================== CONFIG: edit prices and Stripe links here ====================== */
 var CFG = {
   supabase: 'https://ynwumcchbhdlejsvwlse.supabase.co/rest/v1/rpc/',
   key: 'sb_publishable_NbLZobLWm-uzdAONUPsbNA_pHrhYVf6',
@@ -126,9 +126,9 @@ function redeem(code, msgEl) {
     if (r && r.ok) { ls('wbPlanCode', code); applyPlan(r, code); return 'ok'; }
     if (r && r.reason === 'class') return askPupilName(code, r.class_name, r.teacher_name);
     if (r && r.reason === 'expired') { say('Ten kod wygasł ' + fmtDate(r.expires_at) + '. Przedłuż dostęp w zakładce „Dostęp i ceny”. · This code has expired.'); return false; }
-    if (r && r.reason === 'too_many') { say('Za dużo prób – spróbuj za 15 minut. · Too many tries.'); return false; }
+    if (r && r.reason === 'too_many') { say('Za dużo prób - spróbuj za 15 minut. · Too many tries.'); return false; }
     return rpc('wb_check_code', { p_code: code }).then(function (c) {
-      if (c && c.ok && /^\s*MATURA\b/i.test(c.name || '')) { say('To kod Matura – działa tylko w sekcji Matura na stronie głównej. · This is a Matura-only code.'); return false; }
+      if (c && c.ok && /^\s*MATURA\b/i.test(c.name || '')) { say('To kod Matura: działa tylko w sekcji Matura na stronie głównej. · This is a Matura-only code.'); return false; }
       if (c && c.ok) { ls('wbClientCode', c.code || code); ls('wbClientName', c.name || ''); ls('wbClientOkAt', String(Date.now())); A = { full: true, kind: 'client', name: c.name || '' }; return 'ok'; }
       say(c && c.reason === 'inactive' ? 'Ten kod jest nieaktywny. Napisz do Natalii. · This code is switched off.' : 'Nie znaleziono kodu. Sprawdź i spróbuj ponownie. · Code not found.');
       return false;
@@ -137,7 +137,7 @@ function redeem(code, msgEl) {
 }
 function askPupilName(classCode, className, teacher) {
   return new Promise(function (resolve) {
-    openModal('<h2>Dołącz do klasy 👋</h2><p>Klasa <b>' + esc(className || classCode) + '</b>' + (teacher ? ' · ' + esc(teacher) : '') + '</p><p class="pl">Join the class – type your first name and the first letter of your surname.</p>' +
+    openModal('<h2>Dołącz do klasy 👋</h2><p>Klasa <b>' + esc(className || classCode) + '</b>' + (teacher ? ' · ' + esc(teacher) : '') + '</p><p class="pl">Join the class: type your first name and the first letter of your surname.</p>' +
       '<form id="joinF"><input class="field" id="joinName" maxlength="40" placeholder="np. Ola N." autocomplete="off" required><button class="btn big" style="width:100%;margin-top:12px">Dołącz · Join</button></form><div class="msg" id="joinMsg"></div>');
     $('#joinName').focus();
     $('#joinF').onsubmit = function (e) {
@@ -145,11 +145,11 @@ function askPupilName(classCode, className, teacher) {
       if (name.length < 2) { m.className = 'msg err'; m.textContent = 'Wpisz imię. · Type your name.'; return; }
       m.className = 'msg ok'; m.textContent = 'Dołączam… · Joining…';
       rpc('wb_class_join', { p_class_code: classCode, p_name: name }).then(function (r) {
-        if (!r || !r.ok) { m.className = 'msg err'; m.textContent = r && r.reason === 'full' ? 'Klasa jest pełna – poproś nauczyciela o więcej miejsc.' : r && r.reason === 'expired' ? 'Dostęp klasy wygasł – poinformuj nauczyciela.' : 'Nie udało się dołączyć.'; return; }
+        if (!r || !r.ok) { m.className = 'msg err'; m.textContent = r && r.reason === 'full' ? 'Klasa jest pełna - poproś nauczyciela o więcej miejsc.' : r && r.reason === 'expired' ? 'Dostęp klasy wygasł - poinformuj nauczyciela.' : 'Nie udało się dołączyć.'; return; }
         ls('wbPlanCode', r.code); P.name = name; save();
         return rpc('wb_plan_check', { p_code: r.code }).then(function (c) {
           if (c && c.ok) applyPlan(c, r.code);
-          openModal('<h2>Gotowe! 🎉</h2><p>To jest Twój osobisty kod. <b>Zapisz go</b> – przyda się na innym urządzeniu.</p><p class="pl">This is your personal code. Write it down for other devices.</p><div class="codebox">' + esc(r.code) + '</div><button class="btn big" style="width:100%" id="goStart">Zaczynamy! · Let\'s start</button>');
+          openModal('<h2>Gotowe! 🎉</h2><p>To jest Twój osobisty kod. <b>Zapisz go</b> - przyda się na innym urządzeniu.</p><p class="pl">This is your personal code. Write it down for other devices.</p><div class="codebox">' + esc(r.code) + '</div><button class="btn big" style="width:100%" id="goStart">Zaczynamy! · Let\'s start</button>');
           $('#goStart').onclick = function () { closeModal(); refresh(); };
           resolve('joined');
         });
@@ -201,7 +201,7 @@ function speakLines(lines, rate) {
     })();
   });
 }
-/* voice picker – the choice is remembered on this device and used everywhere on WordBloom */
+/* voice picker: the choice is remembered on this device and used everywhere on WordBloom */
 function voiceModal() {
   if (!V || !V.supported) { toast('Ta przeglądarka nie odtwarza dźwięku.'); return; }
   V.ready().then(function () {
@@ -306,9 +306,9 @@ function viewHome() {
   var b = D.bands[P.band], wk = weekLog().length, name = P.name || (A.kind === 'pupil' ? A.name : '');
   var h = '';
   if (A.kind === 'expired') h += '<div class="banner warn">⏳ Twój dostęp wygasł ' + fmtDate(A.expires) + '. Darmowe ćwiczenia nadal działają. <a class="btn sm" href="#plans">Przedłuż · Renew</a></div>';
-  if (A.kind === 'preview') h += '<div class="banner info">👀 Tryb podglądu – wszystko odblokowane (strona testowa). Na wordbloom.ca obowiązują kody dostępu.</div>';
+  if (A.kind === 'preview') h += '<div class="banner info">👀 Tryb podglądu: wszystko odblokowane (strona testowa). Na wordbloom.ca obowiązują kody dostępu.</div>';
   h += '<div class="hero"><div class="hello"><div class="eyebrow">Skills Studio · ' + esc(b.en) + '</div><h1>' + (name ? 'Cześć, ' + esc(name) + '! 👋' : 'Cześć! Gotowy/a? 👋') + '</h1>' +
-    '<p>Czytaj, słuchaj, mów i pisz po angielsku – po 5 minut dziennie.</p><div class="pl">Read, listen, speak and write in English – five minutes a day.</div>' +
+    '<p>Czytaj, słuchaj, mów i pisz po angielsku: po 5 minut dziennie.</p><div class="pl">Read, listen, speak and write in English: five minutes a day.</div>' +
     '<div class="garden" aria-label="Twój ogród">' + garden() + '</div>' +
     '<div class="row" style="margin-top:14px">' + (A.full ? '' : '<a class="btn" href="#plans">Odblokuj wszystko</a><button class="btn light" style="background:rgba(255,255,255,.14);color:#fff" data-code>🔑 Mam kod</button>') + (name ? '' : '<button class="btn light" style="background:rgba(255,255,255,.14);color:#fff" id="setName">✏️ Jak masz na imię?</button>') + '</div></div>' +
     '<div class="grid" style="align-content:start"><div class="stats"><div class="stat"><b>' + totalStars() + '</b><span>⭐ gwiazdki</span></div><div class="stat"><b>' + streak() + '</b><span>🔥 dni z rzędu</span></div><div class="stat"><b>' + wk + '/' + P.goal + '</b><span>🎯 cel tygodnia</span></div></div>' +
@@ -362,8 +362,8 @@ function viewParent() {
   var h = '<div class="eyebrow">👪 Kącik rodzica · Parent corner</div><h1 style="font-size:36px;margin:6px 0 4px">Postępy: ' + esc(name) + '</h1><p class="pl" style="margin:0 0 16px">Wszystko w jednym miejscu, po polsku. Nie musisz znać angielskiego, żeby pomagać. · Everything in one place.</p>';
   h += '<div class="banner info noprint">' + accessLine() + '</div>';
   h += '<div class="grid g4"><div class="stat"><b>' + wk.length + '</b><span>ćwiczeń w tym tygodniu</span></div><div class="stat"><b>' + (mins < 1 && wk.length ? '<1' : mins) + '</b><span>minut nauki (7 dni)</span></div><div class="stat"><b>' + totalStars() + '</b><span>⭐ gwiazdek</span></div><div class="stat"><b>' + streak() + '</b><span>🔥 dni z rzędu</span></div></div>';
-  h += '<div class="grid g2" style="margin-top:16px;align-items:start"><div class="card"><h3 style="font-size:22px">🎯 Cel tygodnia</h3><p class="pl">Ile ćwiczeń tygodniowo? Zalecamy 5 (ok. 5–10 minut dziennie).</p><div class="seg noprint" style="margin:8px 0 12px">' + [3, 5, 7, 10].map(function (g) { return '<button data-goal="' + g + '" class="' + (P.goal === g ? 'on' : '') + '">' + g + '</button>'; }).join('') + '</div>' +
-    '<div class="bar"><i style="width:' + Math.min(100, wk.length / P.goal * 100) + '%;background:var(--ok)"></i></div><p style="margin:8px 0 0;font-weight:700">' + wk.length + ' z ' + P.goal + (wk.length >= P.goal ? ' – cel osiągnięty! 🎉 Pochwal dziecko!' : '') + '</p></div>' +
+  h += '<div class="grid g2" style="margin-top:16px;align-items:start"><div class="card"><h3 style="font-size:22px">🎯 Cel tygodnia</h3><p class="pl">Ile ćwiczeń tygodniowo? Zalecamy 5 (ok. 5-10 minut dziennie).</p><div class="seg noprint" style="margin:8px 0 12px">' + [3, 5, 7, 10].map(function (g) { return '<button data-goal="' + g + '" class="' + (P.goal === g ? 'on' : '') + '">' + g + '</button>'; }).join('') + '</div>' +
+    '<div class="bar"><i style="width:' + Math.min(100, wk.length / P.goal * 100) + '%;background:var(--ok)"></i></div><p style="margin:8px 0 0;font-weight:700">' + wk.length + ' z ' + P.goal + (wk.length >= P.goal ? ' - cel osiągnięty! 🎉 Pochwal dziecko!' : '') + '</p></div>' +
     '<div class="card"><h3 style="font-size:22px">💡 Co dalej?</h3><p>Warto teraz poćwiczyć: <b>' + ws.emoji + ' ' + ws.pl + '</b> (' + ws.en + ').</p><ul style="padding-left:18px;margin:8px 0 0">' + D.parentTips[weakest.s].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></div>';
   h += '<div class="card" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:12px">Umiejętności · Skills <small class="pl">(' + D.bands[P.band].name + ')</small></h3><div class="grid g2">' + SKILLS.map(function (s) {
     var k = D.skills[s], st = skillStats(s);
@@ -373,12 +373,12 @@ function viewParent() {
   h += '<div class="card" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">Ostatnie ćwiczenia</h3>' + (recent.length ? '<div class="tablewrap"><table class="rep"><tr><th>Data</th><th>Umiejętność</th><th>Ćwiczenie</th><th>Wynik</th></tr>' + recent.map(function (l) {
     var x = ALL[l.id]; if (!x) return ''; var k = D.skills[x.skill];
     return '<tr><td>' + fmtDate(l.at) + '</td><td>' + k.emoji + ' ' + k.pl + '</td><td><b>' + esc(x.act.title) + '</b><br><small class="pl">' + esc(x.act.pl || '') + '</small></td><td>' + starsHtml(l.stars) + ' <small class="pl">' + Math.round(l.score * 100) + '%</small></td></tr>';
-  }).join('') + '</table></div>' : '<p class="pl">Jeszcze nic – zachęć dziecko do pierwszego ćwiczenia! Darmowe ćwiczenia są oznaczone „Za darmo”.</p>') + '</div>';
+  }).join('') + '</table></div>' : '<p class="pl">Jeszcze nic: zachęć dziecko do pierwszego ćwiczenia! Darmowe ćwiczenia są oznaczone „Za darmo”.</p>') + '</div>';
   var texts = Object.keys(P.texts);
   if (texts.length) h += '<div class="card" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">✍️ Teksty dziecka</h3>' + texts.map(function (id) { var x = ALL[id]; return x ? '<details style="margin-bottom:8px"><summary><b>' + esc(x.act.title) + '</b> <small class="pl">' + fmtDate(P.texts[id].at) + '</small></summary><p style="white-space:pre-wrap;background:#faf9f5;border-radius:12px;padding:12px">' + esc(P.texts[id].text) + '</p></details>' : ''; }).join('') + '</div>';
   h += '<div class="card noprint" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">Jak pomagać w domu · How to help</h3><div class="grid g2">' + SKILLS.map(function (s) { var k = D.skills[s]; return '<div><b>' + k.emoji + ' ' + k.pl + '</b><ul style="padding-left:18px;margin:6px 0">' + D.parentTips[s].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></div>';
   h += '<div class="row noprint" style="margin-top:16px"><button class="btn" id="printRep">🖨️ Drukuj raport</button><button class="btn light" id="editName">✏️ Zmień imię dziecka</button><a class="btn ghost" href="#plans">💳 Dostęp i ceny</a></div>';
-  h += '<p class="pl" style="margin-top:16px">🔒 Postępy zapisują się na tym urządzeniu. Nie zbieramy danych osobowych dziecka – w klasie nauczyciel widzi tylko imię i wyniki.</p>';
+  h += '<p class="pl" style="margin-top:16px">🔒 Postępy zapisują się na tym urządzeniu. Nie zbieramy danych osobowych dziecka: w klasie nauczyciel widzi tylko imię i wyniki.</p>';
   var v = $('#v-parent'); v.innerHTML = h;
   $$('[data-goal]', v).forEach(function (b) { b.onclick = function () { P.goal = +b.getAttribute('data-goal'); save(); viewParent(); }; });
   $('#printRep').onclick = function () { v.classList.add('printme'); window.print(); setTimeout(function () { v.classList.remove('printme'); }, 500); };
@@ -386,8 +386,8 @@ function viewParent() {
   var cb = $('[data-code]', v); if (cb) cb.onclick = codeModal;
 }
 function accessLine() {
-  if (A.kind === 'preview') return '👀 Podgląd – wszystko odblokowane.';
-  if (A.kind === 'admin') return '🔐 Konto administratora – pełny dostęp.';
+  if (A.kind === 'preview') return '👀 Podgląd - wszystko odblokowane.';
+  if (A.kind === 'admin') return '🔐 Konto administratora - pełny dostęp.';
   if (A.kind === 'client') return '✅ Pełny dostęp (kod klienta WordBloom).';
   if (A.kind === 'pupil') return '🏫 Konto klasowe: <b>' + esc(A.className || '') + '</b>' + (A.teacher ? ' · nauczyciel: ' + esc(A.teacher) : '') + '. Dostęp zapewnia szkoła' + (A.expires ? ' do ' + fmtDate(A.expires) : '') + '.';
   if (A.full && A.expires) { var d = daysLeft(A.expires); return '✅ Pełny dostęp do <b>' + fmtDate(A.expires) + '</b> (' + d + ' dni). ' + (d < 10 ? '<a class="btn sm" href="#plans">Przedłuż</a>' : '') + ' Bez automatycznego odnawiania.'; }
@@ -399,19 +399,19 @@ function accessLine() {
 function viewTeacher() {
   var v = $('#v-teacher');
   if (A.kind !== 'teacher') {
-    var h = '<div class="eyebrow">👩‍🏫 Dla nauczyciela · For teachers</div><h1 style="font-size:36px;margin:6px 0 8px">Cała klasa w Skills Studio</h1><p style="max-width:640px">Kup plan klasowy, a dostaniesz <b>kod klasy</b>. Udostępnij go uczniom (np. w Librusie) – każdy dołącza w 10 sekund, bez e-maili i haseł. Ty widzisz postępy całej klasy i zadajesz ćwiczenia na tydzień.</p><div class="pl">Buy a class plan, share one class code with up to ' + CFG.seats + ' pupils, follow progress and set weekly tasks.</div>';
-    h += '<div class="grid g3" style="margin-top:18px"><div class="card"><div style="font-size:34px">🔑</div><h3 style="font-size:21px;margin:6px 0">1. Kod klasy</h3><p class="pl">Po płatności od razu dostajesz kod nauczyciela i kod klasy.</p></div><div class="card"><div style="font-size:34px">📲</div><h3 style="font-size:21px;margin:6px 0">2. Uczniowie dołączają</h3><p class="pl">Wpisują kod klasy i imię – dostają własny kod do domu.</p></div><div class="card"><div style="font-size:34px">📊</div><h3 style="font-size:21px;margin:6px 0">3. Postępy i zadania</h3><p class="pl">Tabela wyników klasy, zadania tygodniowe, raport dla rodziców.</p></div></div>';
+    var h = '<div class="eyebrow">👩‍🏫 Dla nauczyciela · For teachers</div><h1 style="font-size:36px;margin:6px 0 8px">Cała klasa w Skills Studio</h1><p style="max-width:640px">Kup plan klasowy, a dostaniesz <b>kod klasy</b>. Udostępnij go uczniom (np. w Librusie): każdy dołącza w 10 sekund, bez e-maili i haseł. Ty widzisz postępy całej klasy i zadajesz ćwiczenia na tydzień.</p><div class="pl">Buy a class plan, share one class code with up to ' + CFG.seats + ' pupils, follow progress and set weekly tasks.</div>';
+    h += '<div class="grid g3" style="margin-top:18px"><div class="card"><div style="font-size:34px">🔑</div><h3 style="font-size:21px;margin:6px 0">1. Kod klasy</h3><p class="pl">Po płatności od razu dostajesz kod nauczyciela i kod klasy.</p></div><div class="card"><div style="font-size:34px">📲</div><h3 style="font-size:21px;margin:6px 0">2. Uczniowie dołączają</h3><p class="pl">Wpisują kod klasy i imię: dostają własny kod do domu.</p></div><div class="card"><div style="font-size:34px">📊</div><h3 style="font-size:21px;margin:6px 0">3. Postępy i zadania</h3><p class="pl">Tabela wyników klasy, zadania tygodniowe, raport dla rodziców.</p></div></div>';
     h += '<div class="row" style="margin-top:18px"><a class="btn big" href="#plans?teacher">Zobacz plany klasowe</a><button class="btn big light" data-code>🔑 Mam kod nauczyciela</button></div>';
-    h += '<div class="card" style="margin-top:18px"><h3 style="font-size:22px">Szkoła płaci fakturą?</h3><p class="pl" style="margin:6px 0 0">Napisz na <a href="mailto:' + CFG.contact + '?subject=WordBloom%20Skills%20Studio%20–%20faktura">' + CFG.contact + '</a> – wystawię fakturę i przygotuję kody ręcznie.</p></div>';
+    h += '<div class="card" style="margin-top:18px"><h3 style="font-size:22px">Szkoła płaci fakturą?</h3><p class="pl" style="margin:6px 0 0">Napisz na <a href="mailto:' + CFG.contact + '?subject=WordBloom%20Skills%20Studio%20 - %20faktura">' + CFG.contact + '</a> - wystawię fakturę i przygotuję kody ręcznie.</p></div>';
     if (A.kind === 'admin' || A.kind === 'preview') h += adminIssueHtml();
     v.innerHTML = h; bindTodos(v); bindAdmin(v); return;
   }
-  var share = 'Dzień dobry! Zapraszam do ćwiczeń z angielskiego w WordBloom Skills Studio.\n1) Wejdź na: https://wordbloom.ca/skills.html\n2) Kliknij „Mam kod” i wpisz kod klasy: ' + A.classCode + '\n3) Wpisz imię i pierwszą literę nazwiska.\nUczeń dostanie własny kod – warto go zapisać.\n\nHello! Join our English practice at https://wordbloom.ca/skills.html – click "I have a code" and type the class code ' + A.classCode + '.';
+  var share = 'Dzień dobry! Zapraszam do ćwiczeń z angielskiego w WordBloom Skills Studio.\n1) Wejdź na: https://wordbloom.ca/skills.html\n2) Kliknij „Mam kod” i wpisz kod klasy: ' + A.classCode + '\n3) Wpisz imię i pierwszą literę nazwiska.\nUczeń dostanie własny kod: warto go zapisać.\n\nHello! Join our English practice at https://wordbloom.ca/skills.html: click "I have a code" and type the class code ' + A.classCode + '.';
   var h = '<div class="eyebrow">👩‍🏫 Panel nauczyciela · Teacher dashboard</div><h1 style="font-size:36px;margin:6px 0 4px">' + esc(A.className || 'Moja klasa') + '</h1><p class="pl">Dostęp do ' + fmtDate(A.expires) + ' (' + daysLeft(A.expires) + ' dni) · ' + (A.used || 0) + '/' + (A.seats || CFG.seats) + ' uczniów</p>';
   h += '<div class="grid g2" style="margin-top:14px;align-items:start"><div class="card"><b>Kod klasy · Class code</b><div class="codebox">' + esc(A.classCode) + '</div><div class="row"><button class="btn" id="cpCode">📋 Kopiuj kod</button><button class="btn light" id="cpMsg">✉️ Kopiuj wiadomość dla rodziców</button></div><p class="pl" style="margin-top:10px">Wklej wiadomość do Librusa, Teams lub e-maila. Uczniowie nie potrzebują e-maili ani haseł.</p></div>' +
-    '<div class="card"><b>Zadanie na ten tydzień · Weekly task</b><p class="pl" style="margin:4px 0 10px">Zaznacz ćwiczenia – uczniowie zobaczą je na górze strony startowej.</p><select class="field" id="asBand">' + Object.keys(D.bands).map(function (k) { return '<option value="' + k + '"' + (k === P.band ? ' selected' : '') + '>' + D.bands[k].emoji + ' ' + D.bands[k].name + ' · ' + D.bands[k].level + '</option>'; }).join('') + '</select><div id="asList" class="grid" style="gap:6px;margin:10px 0;max-height:300px;overflow:auto"></div><input class="field" id="asNote" maxlength="140" placeholder="Notatka, np. Na piątek – 3 ćwiczenia" value="' + esc(A.assignment && A.assignment.note || '') + '"><div class="row" style="margin-top:10px"><button class="btn" id="asSave">Zapisz zadanie</button><button class="btn ghost" id="asClear">Wyczyść</button></div></div></div>';
+    '<div class="card"><b>Zadanie na ten tydzień · Weekly task</b><p class="pl" style="margin:4px 0 10px">Zaznacz ćwiczenia: uczniowie zobaczą je na górze strony startowej.</p><select class="field" id="asBand">' + Object.keys(D.bands).map(function (k) { return '<option value="' + k + '"' + (k === P.band ? ' selected' : '') + '>' + D.bands[k].emoji + ' ' + D.bands[k].name + ' · ' + D.bands[k].level + '</option>'; }).join('') + '</select><div id="asList" class="grid" style="gap:6px;margin:10px 0;max-height:300px;overflow:auto"></div><input class="field" id="asNote" maxlength="140" placeholder="Notatka, np. Na piątek - 3 ćwiczenia" value="' + esc(A.assignment && A.assignment.note || '') + '"><div class="row" style="margin-top:10px"><button class="btn" id="asSave">Zapisz zadanie</button><button class="btn ghost" id="asClear">Wyczyść</button></div></div></div>';
   h += '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px">Postępy klasy · Class progress</h3><button class="btn sm light" id="repRefresh">↻ Odśwież</button></div><div id="rep" class="tablewrap" style="margin-top:10px"><p class="pl">Ładuję…</p></div></div>';
-  h += '<p class="pl" style="margin-top:14px">Sam/a też możesz robić ćwiczenia – jako nauczyciel masz pełny dostęp.</p>';
+  h += '<p class="pl" style="margin-top:14px">Sam/a też możesz robić ćwiczenia: jako nauczyciel masz pełny dostęp.</p>';
   v.innerHTML = h;
   $('#cpCode').onclick = function () { copy(A.classCode); };
   $('#cpMsg').onclick = function () { copy(share); };
@@ -436,10 +436,10 @@ function loadReport() {
     if (!A.used) { box.innerHTML = '<p>Jeszcze nikt nie dołączył. Udostępnij uczniom kod klasy <b>' + esc(A.classCode) + '</b>.</p>'; return; }
     box.innerHTML = '<table class="rep"><tr><th>Uczeń</th><th>Kod</th><th>Ćw.</th><th>⭐</th>' + SKILLS.map(function (s) { return '<th>' + D.skills[s].emoji + '</th>'; }).join('') + '<th>Ostatnio</th><th></th></tr>' + r.pupils.map(function (p) {
       var g = p.progress || {}, sk = g.skills || {};
-      return '<tr><td><b>' + esc(p.name) + '</b></td><td><code>' + esc(p.code) + '</code></td><td>' + (g.total || 0) + '</td><td>' + (g.stars || 0) + '</td>' + SKILLS.map(function (s) { var x = sk[s] || {}; return '<td title="' + D.skills[s].pl + ': ' + (x.done || 0) + ' ćw., śr. ' + (x.avg == null ? '–' : x.avg + '%') + '"><span class="mini"><i style="width:' + Math.min(100, (x.done || 0) * 20) + '%;background:' + D.skills[s].color + '"></i></span></td>'; }).join('') + '<td>' + (g.last ? fmtDate(g.last) : '–') + '</td><td><button class="btn sm ghost" data-rm="' + esc(p.code) + '" title="Usuń ucznia">✕</button></td></tr>';
+      return '<tr><td><b>' + esc(p.name) + '</b></td><td><code>' + esc(p.code) + '</code></td><td>' + (g.total || 0) + '</td><td>' + (g.stars || 0) + '</td>' + SKILLS.map(function (s) { var x = sk[s] || {}; return '<td title="' + D.skills[s].pl + ': ' + (x.done || 0) + ' ćw. śr. ' + (x.avg == null ? '-' : x.avg + '%') + '"><span class="mini"><i style="width:' + Math.min(100, (x.done || 0) * 20) + '%;background:' + D.skills[s].color + '"></i></span></td>'; }).join('') + '<td>' + (g.last ? fmtDate(g.last) : '-') + '</td><td><button class="btn sm ghost" data-rm="' + esc(p.code) + '" title="Usuń ucznia">✕</button></td></tr>';
     }).join('') + '</table>';
     $$('[data-rm]', box).forEach(function (b) { b.onclick = function () { if (!confirm('Usunąć tego ucznia z klasy? Jego kod przestanie działać.')) return; rpc('wb_class_remove_pupil', { p_code: A.code, p_pupil_code: b.getAttribute('data-rm') }).then(function () { loadReport(); }); }; });
-  }).catch(function () { box.innerHTML = '<p class="pl">Błąd połączenia – spróbuj odświeżyć.</p>'; });
+  }).catch(function () { box.innerHTML = '<p class="pl">Błąd połączenia: spróbuj odświeżyć.</p>'; });
 }
 function adminIssueHtml() {
   return '<div class="card" style="margin-top:18px;border:2px solid var(--brandsoft)"><h3 style="font-size:22px">🔐 Admin: wystaw kod ręcznie</h3><p class="pl">Dla faktur, przelewów lub prezentów. Widoczne tylko dla Ciebie.</p><form id="admF" class="grid g2" style="margin-top:10px"><select class="field" id="admPlan">' + Object.keys(CFG.plans).map(function (k) { var p = CFG.plans[k]; return '<option value="' + k + '">' + (p.kind === 'teacher' ? 'Klasa' : 'Uczeń') + ' · ' + p.months + ' mies.</option>'; }).join('') + '</select><input class="field" id="admName" placeholder="Imię / nazwa klasy" maxlength="80"><input class="field" id="admEmail" placeholder="E-mail (opcjonalnie)" maxlength="120"><button class="btn">Utwórz kod</button></form><div class="msg" id="admMsg"></div></div>';
@@ -451,7 +451,7 @@ function bindAdmin(v) {
     rpc('wb_plan_admin_create', { p_token: ls('wbAdminToken') || '', p_kind: p.kind, p_months: p.months, p_name: $('#admName').value.trim(), p_email: $('#admEmail').value.trim() }).then(function (r) {
       if (!r || !r.ok) { m.className = 'msg err'; m.textContent = 'Nie udało się (zaloguj się jako admin na wordbloom.ca).'; return; }
       m.className = 'msg ok'; m.innerHTML = 'Kod: <b>' + esc(r.code) + '</b>' + (r.class_code ? ' · kod klasy: <b>' + esc(r.class_code) + '</b>' : '') + ' · ważny do ' + fmtDate(r.expires_at);
-    }).catch(function () { m.className = 'msg err'; m.textContent = 'Błąd – czy uruchomiono supabase_plans.sql?'; });
+    }).catch(function () { m.className = 'msg err'; m.textContent = 'Błąd - czy uruchomiono supabase_plans.sql?'; });
   };
 }
 
@@ -459,7 +459,7 @@ function bindAdmin(v) {
 function viewPlans() {
   var teacher = /teacher/.test(location.hash) || viewPlans.t === 'teacher';
   var kind = teacher ? 'teacher' : 'student';
-  var h = '<div style="text-align:center;max-width:680px;margin:0 auto"><div class="eyebrow">Dostęp i ceny · Plans</div><h1 style="font-size:40px;margin:6px 0 8px">Wybierz swój plan</h1><p>Wszystkie ćwiczenia: czytanie, słuchanie, mówienie i pisanie dla klas 1–8. <b>Płatność jednorazowa – bez automatycznego odnawiania.</b></p><div class="pl">One-off payment, no auto-renewal. Access starts right after payment.</div>' +
+  var h = '<div style="text-align:center;max-width:680px;margin:0 auto"><div class="eyebrow">Dostęp i ceny · Plans</div><h1 style="font-size:40px;margin:6px 0 8px">Wybierz swój plan</h1><p>Wszystkie ćwiczenia: czytanie, słuchanie, mówienie i pisanie dla klas 1-8. <b>Płatność jednorazowa: bez automatycznego odnawiania.</b></p><div class="pl">One-off payment, no auto-renewal. Access starts right after payment.</div>' +
     '<div class="seg" style="margin-top:16px"><button data-k="student" class="' + (kind === 'student' ? 'on' : '') + '">🎓 Uczeń / Rodzic</button><button data-k="teacher" class="' + (kind === 'teacher' ? 'on' : '') + '">👩‍🏫 Nauczyciel / Klasa</button></div></div>';
   h += '<div class="grid g3" style="margin-top:28px">' + Object.keys(CFG.plans).filter(function (k) { return CFG.plans[k].kind === kind; }).map(function (k) {
     var p = CFG.plans[k], per = (p.price / p.months).toFixed(2).replace('.', ','), save = p.months > 1 ? Math.round((1 - p.price / (CFG.plans[kind === 'teacher' ? 'klasa-1m' : 'uczen-1m'].price * p.months)) * 100) : 0;
@@ -470,9 +470,9 @@ function viewPlans() {
   }).join('') + '</div>';
   h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn ghost" data-code>🔑 Mam już kod · I have a code</button></div>';
   h += '<div class="grid g2" style="margin-top:30px;align-items:start"><div class="card"><h3 style="font-size:24px;margin-bottom:12px">Jak to działa?</h3><div class="steps3">' + (kind === 'teacher'
-    ? '<div><span><b>Płacisz kartą, BLIK-iem lub przelewem.</b><br><span class="pl">Faktura? Napisz – przygotuję kody ręcznie.</span></span></div><div><span><b>Dostajesz kod nauczyciela i kod klasy.</b><br><span class="pl">Wpisz kod nauczyciela w „Mam kod”.</span></span></div><div><span><b>Udostępniasz kod klasy uczniom.</b><br><span class="pl">Każdy uczeń dostaje własny kod do domu – rodzice widzą postępy.</span></span></div>'
-    : '<div><span><b>Płacisz online (karta, BLIK).</b><br><span class="pl">Bezpieczna płatność przez Stripe.</span></span></div><div><span><b>Od razu dostajesz osobisty kod.</b><br><span class="pl">Pojawi się na ekranie – zapisz go lub zrób zdjęcie.</span></span></div><div><span><b>Wpisujesz kod i uczysz się.</b><br><span class="pl">Na dowolnym urządzeniu – kod działa wszędzie.</span></span></div>') + '</div></div>' +
-    '<div class="faq"><details><summary>Czy subskrypcja odnowi się sama?</summary><p class="pl">Nie. Płacisz raz za wybrany okres. Na 10 dni przed końcem zobaczysz w aplikacji przycisk „Przedłuż” – decyzja należy do Ciebie.</p></details><details><summary>Czy mogę wypróbować przed zakupem?</summary><p class="pl">Tak – pierwsze ćwiczenie w każdej umiejętności jest darmowe, na każdym poziomie.</p></details><details><summary>Czy dziecko może korzystać na kilku urządzeniach?</summary><p class="pl">Tak. Wystarczy wpisać ten sam kod. Postępy zapisują się na urządzeniu, a w planie klasowym także u nauczyciela.</p></details><details><summary>Czy mój kod mogę dać rodzeństwu?</summary><p class="pl">Plan ucznia jest dla jednej osoby. Dla kilkorga dzieci lub grupy korepetycyjnej wybierz plan klasowy.</p></details><details><summary>Jakie dane zbieracie?</summary><p class="pl">Tylko imię dziecka (w klasie) i wyniki ćwiczeń. Nagrania głosu nie opuszczają urządzenia.</p></details><details><summary>Mam pytanie</summary><p class="pl">Napisz: <a href="mailto:' + CFG.contact + '">' + CFG.contact + '</a></p></details></div></div>';
+    ? '<div><span><b>Płacisz kartą, BLIK-iem lub przelewem.</b><br><span class="pl">Faktura? Napisz: przygotuję kody ręcznie.</span></span></div><div><span><b>Dostajesz kod nauczyciela i kod klasy.</b><br><span class="pl">Wpisz kod nauczyciela w „Mam kod”.</span></span></div><div><span><b>Udostępniasz kod klasy uczniom.</b><br><span class="pl">Każdy uczeń dostaje własny kod do domu: rodzice widzą postępy.</span></span></div>'
+    : '<div><span><b>Płacisz online (karta, BLIK).</b><br><span class="pl">Bezpieczna płatność przez Stripe.</span></span></div><div><span><b>Od razu dostajesz osobisty kod.</b><br><span class="pl">Pojawi się na ekranie: zapisz go lub zrób zdjęcie.</span></span></div><div><span><b>Wpisujesz kod i uczysz się.</b><br><span class="pl">Na dowolnym urządzeniu: kod działa wszędzie.</span></span></div>') + '</div></div>' +
+    '<div class="faq"><details><summary>Czy subskrypcja odnowi się sama?</summary><p class="pl">Nie. Płacisz raz za wybrany okres. Na 10 dni przed końcem zobaczysz w aplikacji przycisk „Przedłuż”: decyzja należy do Ciebie.</p></details><details><summary>Czy mogę wypróbować przed zakupem?</summary><p class="pl">Tak, pierwsze ćwiczenie w każdej umiejętności jest darmowe, na każdym poziomie.</p></details><details><summary>Czy dziecko może korzystać na kilku urządzeniach?</summary><p class="pl">Tak. Wystarczy wpisać ten sam kod. Postępy zapisują się na urządzeniu, a w planie klasowym także u nauczyciela.</p></details><details><summary>Czy mój kod mogę dać rodzeństwu?</summary><p class="pl">Plan ucznia jest dla jednej osoby. Dla kilkorga dzieci lub grupy korepetycyjnej wybierz plan klasowy.</p></details><details><summary>Jakie dane zbieracie?</summary><p class="pl">Tylko imię dziecka (w klasie) i wyniki ćwiczeń. Nagrania głosu nie opuszczają urządzenia.</p></details><details><summary>Mam pytanie</summary><p class="pl">Napisz: <a href="mailto:' + CFG.contact + '">' + CFG.contact + '</a></p></details></div></div>';
   var v = $('#v-plans'); v.innerHTML = h;
   $$('[data-k]', v).forEach(function (b) { b.onclick = function () { viewPlans.t = b.getAttribute('data-k'); if (location.hash !== '#plans') location.hash = '#plans'; else viewPlans(); }; });
   $$('[data-buy]', v).forEach(function (b) { b.onclick = function () { buy(b.getAttribute('data-buy')); }; });
@@ -481,7 +481,7 @@ function viewPlans() {
 function buy(k) {
   var link = CFG.payLinks[k], p = CFG.plans[k];
   if (link) { location.href = link + (link.indexOf('?') > -1 ? '&' : '?') + 'locale=pl'; return; }
-  openModal('<h2>Prawie gotowe 🌱</h2><p>Płatności online dla tego planu uruchamiamy w tych dniach. Napisz – wyślę link do płatności lub fakturę i kod od razu po wpłacie.</p><a class="btn big" style="width:100%" href="mailto:' + CFG.contact + '?subject=' + encodeURIComponent('WordBloom Skills Studio – ' + (p.kind === 'teacher' ? 'plan klasowy' : 'plan ucznia') + ' ' + p.months + ' mies. (' + p.price + ' zł)') + '">✉️ Napisz do Natalii</a>');
+  openModal('<h2>Prawie gotowe 🌱</h2><p>Płatności online dla tego planu uruchamiamy w tych dniach. Napisz: wyślę link do płatności lub fakturę i kod od razu po wpłacie.</p><a class="btn big" style="width:100%" href="mailto:' + CFG.contact + '?subject=' + encodeURIComponent('WordBloom Skills Studio: ' + (p.kind === 'teacher' ? 'plan klasowy' : 'plan ucznia') + ' ' + p.months + ' mies. (' + p.price + ' zł)') + '">✉️ Napisz do Natalii</a>');
 }
 
 /* ---------- modals ---------- */
@@ -513,7 +513,7 @@ var CTX = null;
 function openAct(id) {
   var x = ALL[id]; if (!x) return;
   if (!canOpen(id)) {
-    openModal('<h2>To ćwiczenie jest w pełnej wersji 🔒</h2><p>Odblokuj wszystkie 60 ćwiczeń: czytanie, słuchanie, mówienie i pisanie – od 19 zł miesięcznie, bez automatycznego odnawiania.</p><div class="pl">Unlock all activities from 19 zł a month.</div><div class="grid" style="margin-top:16px"><a class="btn big" href="#plans" id="lp">Zobacz plany</a><button class="btn big light" id="lc">🔑 Mam kod</button></div>');
+    openModal('<h2>To ćwiczenie jest w pełnej wersji 🔒</h2><p>Odblokuj wszystkie 60 ćwiczeń: czytanie, słuchanie, mówienie i pisanie, od 19 zł miesięcznie, bez automatycznego odnawiania.</p><div class="pl">Unlock all activities from 19 zł a month.</div><div class="grid" style="margin-top:16px"><a class="btn big" href="#plans" id="lp">Zobacz plany</a><button class="btn big light" id="lc">🔑 Mam kod</button></div>');
     $('#lp').onclick = closeModal; $('#lc').onclick = codeModal; return;
   }
   var a = x.act, k = D.skills[x.skill], t = D.types[a.type];
@@ -727,9 +727,9 @@ function micUI(host, expected, done, opts) {
     recognise().then(function (alts) {
       mic.classList.remove('on'); tries++;
       var m = matchWords(expected, alts);
-      heard.innerHTML = alts.length ? m.words.map(function (w, k) { return '<span class="w ' + (m.status[k] ? 'ok' : 'no') + '">' + esc(w) + '</span>'; }).join(' ') + '<div class="pl" style="margin-top:6px">Usłyszałam: „' + esc(m.heard) + '” · ' + Math.round(m.score * 100) + '%</div>' : 'Nic nie usłyszałam – spróbuj głośniej. · I didn\'t hear anything.';
+      heard.innerHTML = alts.length ? m.words.map(function (w, k) { return '<span class="w ' + (m.status[k] ? 'ok' : 'no') + '">' + esc(w) + '</span>'; }).join(' ') + '<div class="pl" style="margin-top:6px">Usłyszałam: „' + esc(m.heard) + '” · ' + Math.round(m.score * 100) + '%</div>' : 'Nic nie usłyszałam - spróbuj głośniej. · I didn\'t hear anything.';
       if (m.score >= (opts.pass || .7) || tries >= 3) { mic.disabled = true; done(m.score >= (opts.pass || .7) ? true : Math.max(m.score, .3), m.score >= (opts.pass || .7) ? '' : 'Dobra próba! Posłuchaj jeszcze raz i idź dalej. · Good try!'); }
-      else $('[data-hint]', box).textContent = 'Spróbuj jeszcze raz (' + tries + '/3) · Try again – czerwone słowa powiedz wyraźniej';
+      else $('[data-hint]', box).textContent = 'Spróbuj jeszcze raz (' + tries + '/3) · Try again - czerwone słowa powiedz wyraźniej';
     }).catch(function (err) {
       mic.classList.remove('on');
       if (err === 'not-allowed' || err === 'service-not-allowed') { heard.textContent = 'Brak dostępu do mikrofonu. Oceń się sam/a. · No mic access.'; mic.disabled = true; selfRate(host, done); }
@@ -753,12 +753,12 @@ R.repeat = function (a, body) {
 };
 R.minimal = function (a, body) {
   var items = shuffle(a.items.concat(a.items).map(function (p, k) { return { p: p, which: k < a.items.length ? 0 : 1 }; }));
-  var top = el(instr('Two words sound almost the same. Listen – which one is it?', 'Dwa słowa brzmią prawie tak samo. Posłuchaj – które słyszysz?', '👂'));
+  var top = el(instr('Two words sound almost the same. Listen - which one is it?', 'Dwa słowa brzmią prawie tak samo. Posłuchaj - które słyszysz?', '👂'));
   stepper(items.length, top, function (i, host, done) {
     var it = items[i], w = it.p[it.which];
     var ab = audioBox(function () { return w; }, { label: 'Które słowo? · Which word?' }); host.appendChild(ab); ab.autoplay();
     var opts = [it.p[2] + ' ' + it.p[0], it.p[3] + ' ' + it.p[1]];
-    mcq(host, 'Wybierz obrazek · Choose', opts, it.which, function (ok, ex) { done(ok, (ex ? ex + '<br>' : '') + 'Teraz powiedz oba: <b>' + esc(it.p[0]) + '</b> – <b>' + esc(it.p[1]) + '</b> 🗣️'); }, 'emojis text');
+    mcq(host, 'Wybierz obrazek · Choose', opts, it.which, function (ok, ex) { done(ok, (ex ? ex + '<br>' : '') + 'Teraz powiedz oba: <b>' + esc(it.p[0]) + '</b>-<b>' + esc(it.p[1]) + '</b> 🗣️'); }, 'emojis text');
   });
 };
 function timerRing(sec) {
@@ -777,7 +777,7 @@ function talkPanel(host, sec, onDone) {
   recBtn.onclick = function () {
     if (recording) return stopRec();
     stopSpeak(); recording = true; recBtn.textContent = '■ Stop'; ring.start(stopRec);
-    rec.start().catch(function () { $('[data-tip]', p).textContent = 'Bez nagrywania – po prostu mów na głos. · Speak aloud (no recording).'; });
+    rec.start().catch(function () { $('[data-tip]', p).textContent = 'Bez nagrywania: po prostu mów na głos. · Speak aloud (no recording).'; });
   };
   playBtn.onclick = function () { if (url) new Audio(url).play(); };
 }
@@ -864,7 +864,7 @@ R.spell = function (a, body) {
     host.appendChild(el('<div class="bigemoji">' + it[0] + '</div><div style="text-align:center"><button class="slow" type="button" data-say>🔊 Posłuchaj · Listen</button></div>'));
     $('[data-say]', host).onclick = function () { speak(word, { rate: .8 }); }; speak(word, { rate: .8 });
     var slots = el('<div class="slots">' + word.split('').map(function () { return '<span class="slot"></span>'; }).join('') + '</div>').firstChild; host.appendChild(slots);
-    tileBuilder(host, shuffle(word.split('').concat(extra)), word, function (ok, ex) { speak(word, { rate: .85 }); done(ok, ok ? '🔤 ' + word.toUpperCase().split('').join(' – ') : ex); }, { letters: true, onDraw: function (got) { $$('.slot', slots).forEach(function (s, k) { s.textContent = got[k] || ''; s.classList.toggle('f', !!got[k]); }); } });
+    tileBuilder(host, shuffle(word.split('').concat(extra)), word, function (ok, ex) { speak(word, { rate: .85 }); done(ok, ok ? '🔤 ' + word.toUpperCase().split('').join('-') : ex); }, { letters: true, onDraw: function (got) { $$('.slot', slots).forEach(function (s, k) { s.textContent = got[k] || ''; s.classList.toggle('f', !!got[k]); }); } });
   });
 };
 R.wgap = function (a, body) {
@@ -905,7 +905,7 @@ R.guided = function (a, body) {
   var saved = P.texts[a.id] ? P.texts[a.id].text : '';
   var w = el('<div class="card" style="padding:16px;margin-bottom:12px"><b>🧱 Dotknij, aby wstawić · Tap to add</b><div class="frames">' + a.frames.map(function (f) { return '<button type="button" class="frame" data-f="' + esc(f) + '">' + esc(f) + '</button>'; }).join('') + '</div></div>' +
     '<textarea class="field write" placeholder="Pisz tutaj · Write here…" spellcheck="true" lang="en">' + esc(saved) + '</textarea>' +
-    '<div class="grid g2" style="margin-top:12px;align-items:start"><div class="card" style="padding:16px"><b>✅ Lista kontrolna · Checklist</b><ul class="checklist" data-cl></ul></div><div class="card" style="padding:16px"><b>👀 Przykład · Example</b><p class="pl">Najpierw napisz sam/a – potem porównaj!</p><details><summary style="cursor:pointer;font-weight:700">Pokaż przykład</summary><p style="white-space:pre-wrap;margin:8px 0 0">' + esc(a.model) + '</p></details></div></div>' +
+    '<div class="grid g2" style="margin-top:12px;align-items:start"><div class="card" style="padding:16px"><b>✅ Lista kontrolna · Checklist</b><ul class="checklist" data-cl></ul></div><div class="card" style="padding:16px"><b>👀 Przykład · Example</b><p class="pl">Najpierw napisz sam/a: potem porównaj!</p><details><summary style="cursor:pointer;font-weight:700">Pokaż przykład</summary><p style="white-space:pre-wrap;margin:8px 0 0">' + esc(a.model) + '</p></details></div></div>' +
     '<div class="pfoot"><button class="btn big" type="button" data-done>Gotowe · Done ✓</button></div>');
   body.appendChild(w);
   var ta = $('textarea', w), cl = $('[data-cl]', w);
@@ -927,7 +927,7 @@ R.guided = function (a, body) {
   $('[data-done]', w).onclick = function () {
     var c = checks(); if (c.wc < Math.min(5, a.min)) { toast('Napisz trochę więcej 🙂 · Write a bit more'); ta.focus(); return; }
     P.texts[a.id] = { text: ta.value.trim(), at: Date.now() }; save();
-    finish(c.list.filter(function (x) { return x[0]; }).length / c.list.length, '✍️ Twój tekst został zapisany – rodzic zobaczy go w „Kąciku rodzica”.');
+    finish(c.list.filter(function (x) { return x[0]; }).length / c.list.length, '✍️ Twój tekst został zapisany - rodzic zobaczy go w „Kąciku rodzica”.');
   };
 };
 
@@ -941,7 +941,7 @@ function finish(f, note) {
   if (P.days.indexOf(today()) === -1) P.days.push(today());
   save(); setBar(1); sync();
   var x = ALL[id], list = D.activities[x.band][x.skill], nx = list[x.index + 1];
-  var msg = stars === 3 ? ['🏆', 'Fantastycznie!', 'Amazing work!'] : stars === 2 ? ['🌟', 'Bardzo dobrze!', 'Well done!'] : ['🌱', 'Dobry początek!', 'Good start – try again for more stars!'];
+  var msg = stars === 3 ? ['🏆', 'Fantastycznie!', 'Amazing work!'] : stars === 2 ? ['🌟', 'Bardzo dobrze!', 'Well done!'] : ['🌱', 'Dobry początek!', 'Good start - try again for more stars!'];
   var body = $('#pBody');
   body.innerHTML = '<div class="result"><div class="trophy">' + msg[0] + '</div><h2>' + msg[1] + '</h2><div class="pl">' + msg[2] + '</div>' + starsHtml(stars) + '<p style="font-weight:700">Wynik · Score: ' + Math.round(f * 100) + '% · ⏱ ' + Math.max(1, Math.round(secs / 60)) + ' min</p>' + (note ? '<p class="pl">' + note + '</p>' : '') +
     '<p>🌸 W Twoim ogrodzie wyrósł nowy kwiatek! · A new flower in your garden!</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn big light" type="button" data-again>↺ Jeszcze raz</button>' +

@@ -1,4 +1,4 @@
-/* WordBloom – preview PDFs before downloading.
+/* WordBloom: preview PDFs before downloading.
  * Any link on the site that points to a .pdf on wordbloom.ca opens a preview window
  * (pages rendered with pdf.js, self-hosted in /vendor/pdfjs/) with a "Pobierz" button.
  * Ctrl/Cmd/Shift-click still opens or downloads the file directly.
@@ -140,8 +140,8 @@
     }).catch(function (err) {
       if (current !== mine) return;
       console.warn('WordBloom preview failed', err);
-      pages.innerHTML = '<p class="wbp-msg">Nie udało się wyświetlić podglądu – możesz pobrać plik przyciskiem poniżej.<br>' +
-        '<span lang="en">The preview could not be shown – use the button below to download the file.</span></p>';
+      pages.innerHTML = '<p class="wbp-msg">Nie udało się wyświetlić podglądu: możesz pobrać plik przyciskiem poniżej.<br>' +
+        '<span lang="en">The preview could not be shown: use the button below to download the file.</span></p>';
     });
   }
 

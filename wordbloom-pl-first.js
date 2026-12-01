@@ -1,4 +1,4 @@
-/* WordBloom – Polish first. Many labels on the site are written "English / Polski".
+/* WordBloom: Polish first. Many labels on the site are written "English / Polski".
    This script flips them to "Polski / English" in headings, buttons, labels and tags,
    including ones that other scripts add later. Learning content (texts, questions) is not touched. */
 (function () {

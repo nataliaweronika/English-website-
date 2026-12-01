@@ -1,19 +1,19 @@
-/* WordBloom Skills Studio – activity content.
-   Three school bands: k13 (Klasa 1–3, Pre-A1/A1), k46 (Klasa 4–6, A1–A2), k78 (Klasa 7–8, A2–B1, E8),
-   plus one adult band: adult (Dorośli, A2–B2, everyday English, work and travel).
+/* WordBloom Skills Studio: activity content.
+   Three school bands: k13 (Klasa 1-3, Pre-A1/A1), k46 (Klasa 4-6, A1-A2), k78 (Klasa 7-8, A2-B1, E8),
+   plus one adult band: adult (Dorośli, A2-B2, everyday English, work and travel).
    Each skill has 5 activities of different types. The FIRST activity in every skill is a free sample.
    To add an activity: copy one block of the same "type" and change the text. */
 window.WB_SKILLS = {
 bands: {
-  k13: { name: 'Klasa 1–3', en: 'Little Learners', level: 'Pre-A1 · A1', emoji: '🐣' },
-  k46: { name: 'Klasa 4–6', en: 'Explorers', level: 'A1 · A2', emoji: '🧭' },
-  k78: { name: 'Klasa 7–8', en: 'Achievers · E8', level: 'A2 · B1', emoji: '🚀' },
+  k13: { name: 'Klasa 1-3', en: 'Little Learners', level: 'Pre-A1 · A1', emoji: '🐣' },
+  k46: { name: 'Klasa 4-6', en: 'Explorers', level: 'A1 · A2', emoji: '🧭' },
+  k78: { name: 'Klasa 7-8', en: 'Achievers · E8', level: 'A2 · B1', emoji: '🚀' },
   adult: { name: 'Dorośli', en: 'Adults · Everyday English', level: 'A2 · B2', emoji: '☕' }
 },
 skills: {
   reading:   { en: 'Reading',   pl: 'Czytanie',  emoji: '📖', color: '#2f9e6e', soft: '#e3f6ec', tip: 'Read slowly. Tap any underlined word to see it in Polish.', tipPl: 'Czytaj powoli. Dotknij podkreślonego słowa, aby zobaczyć tłumaczenie.' },
   listening: { en: 'Listening', pl: 'Słuchanie', emoji: '🎧', color: '#3577e0', soft: '#e3eefc', tip: 'Listen twice. Use the 🐢 button to slow it down.', tipPl: 'Posłuchaj dwa razy. Przycisk 🐢 zwalnia nagranie.' },
-  speaking:  { en: 'Speaking',  pl: 'Mówienie',  emoji: '🗣️', color: '#e5625b', soft: '#fde8e6', tip: 'Speak loudly and clearly. Mistakes are fine – they help you learn!', tipPl: 'Mów głośno i wyraźnie. Błędy są w porządku – pomagają się uczyć!' },
+  speaking:  { en: 'Speaking',  pl: 'Mówienie',  emoji: '🗣️', color: '#e5625b', soft: '#fde8e6', tip: 'Speak loudly and clearly. Mistakes are fine - they help you learn!', tipPl: 'Mów głośno i wyraźnie. Błędy są w porządku - pomagają się uczyć!' },
   writing:   { en: 'Writing',   pl: 'Pisanie',   emoji: '✍️', color: '#d98a1c', soft: '#fdf1dc', tip: 'Start with a capital letter. End with a full stop.', tipPl: 'Zacznij wielką literą. Zakończ kropką.' }
 },
 types: {
@@ -39,7 +39,7 @@ types: {
   guided: ['Write your own text', 'Napisz własny tekst']
 },
 activities: {
-/* ============================== KLASA 1–3 ============================== */
+/* ============================== KLASA 1-3 ============================== */
 k13: {
 reading: [
  { id:'r13-1', type:'story', title:'Tom and his cat', pl:'Tom i jego kot',
@@ -92,7 +92,7 @@ writing: [
    model:'I have got a rabbit. Its name is Bunny. It is white and small. It likes carrots. I love my rabbit!' }
 ]
 },
-/* ============================== KLASA 4–6 ============================== */
+/* ============================== KLASA 4-6 ============================== */
 k46: {
 reading: [
  { id:'r46-1', type:'story', title:'A weekend in the mountains', pl:'Weekend w górach',
@@ -100,7 +100,7 @@ reading: [
    gloss:{weekend:'weekend',travelled:'podróżowali',took:'zajęło',climbed:'wspięli się',weather:'pogoda',windy:'wietrzny',top:'szczyt',cranberry:'żurawina',rained:'padało',museum:'muzeum','board games':'gry planszowe',tired:'zmęczona'},
    q:[['How did they travel?',['by car','by train','by plane'],1],['How was the weather on Saturday?',['rainy and cold','windy but sunny','snowy'],1],['What did Maja eat at the top?',['pizza','oscypek','ice cream'],1],['Why did they visit a museum?',['It was raining.','It was free.','Maja was hungry.'],0]] },
  { id:'r46-2', type:'tf', title:'An email from Leo', pl:'E-mail od Leo',
-   text:'Hi Kuba! I\'m in London with my parents. Yesterday we went on the London Eye – it was amazing, but I was a bit scared! Today we are going to the Science Museum. The food here is OK, but I miss my grandma\'s pierogi. See you next Friday! Leo',
+   text:'Hi Kuba! I\'m in London with my parents. Yesterday we went on the London Eye: it was amazing, but I was a bit scared! Today we are going to the Science Museum. The food here is OK, but I miss my grandma\'s pierogi. See you next Friday! Leo',
    items:[['Leo is in London with his friends.',false],['He went on the London Eye yesterday.',true],['He wasn\'t scared at all.',false],['Today he is visiting the Science Museum.',true],['Leo will be back next Friday.',true]] },
  { id:'r46-3', type:'match', title:'Jobs', pl:'Zawody', pairs:[['👩‍⚕️ She helps sick people.','doctor'],['👨‍🍳 He cooks in a restaurant.','chef'],['👩‍🏫 She works at a school.','teacher'],['👨‍🚒 He puts out fires.','firefighter'],['👩‍🌾 She grows vegetables.','farmer'],['👨‍✈️ He flies planes.','pilot']] },
  { id:'r46-4', type:'order', title:'How to make a sandwich', pl:'Jak zrobić kanapkę', intro:'Put the instructions in order. / Ułóż instrukcję po kolei.',
@@ -146,7 +146,7 @@ writing: [
    model:'Hi Ola! I\'m in Gdańsk with my family. The weather is sunny and hot. Yesterday we swam in the sea and ate fish and chips. Tomorrow we are going to visit an old ship. See you soon, Kasia' }
 ]
 },
-/* ============================== KLASA 7–8 (E8) ============================== */
+/* ============================== KLASA 7-8 (E8) ============================== */
 k78: {
 reading: [
  { id:'r78-1', type:'story', title:'Screen-free week', pl:'Tydzień bez ekranów',
@@ -189,7 +189,7 @@ speaking: [
 ],
 writing: [
  { id:'w78-1', type:'fix', title:'Typical mistakes', pl:'Typowe błędy',
-   items:[['I am agree with you.','I agree with you.','"Agree" is a verb – no "am".'],['I have 14 years.','I am 14 years old.','Age in English uses "be".'],['He explained me the problem.','He explained the problem to me.','explain something TO someone.'],['I\'m living here since 2020.','I\'ve been living here since 2020.','"since" → present perfect (continuous).'],['People is very friendly.','People are very friendly.','"people" is plural.']] },
+   items:[['I am agree with you.','I agree with you.','"Agree" is a verb - no "am".'],['I have 14 years.','I am 14 years old.','Age in English uses "be".'],['He explained me the problem.','He explained the problem to me.','explain something TO someone.'],['I\'m living here since 2020.','I\'ve been living here since 2020.','"since" → present perfect (continuous).'],['People is very friendly.','People are very friendly.','"people" is plural.']] },
  { id:'w78-2', type:'unscramble', title:'Advanced word order', pl:'Szyk zdania', items:['I have never been to Spain.','She usually goes to bed early.','Could you tell me where the station is?','We were watching TV when the lights went out.','I am not as tall as my brother.'] },
  { id:'w78-3', type:'wgap', title:'Paraphrase (E8 style)', pl:'Parafraza w stylu E8', hint:'Complete so it means the same. / Uzupełnij, aby znaczenie było takie samo.',
    items:[['It isn\'t necessary to bring food. → You ___ to bring food.','don\'t have|do not have'],['This is my first visit to Rome. → I have ___ been to Rome before.','never'],['Tom is taller than Ben. → Ben isn\'t as ___ as Tom.','tall'],['They built the bridge in 1990. → The bridge was ___ in 1990.','built'],['"I\'m tired," said Ola. → Ola said that she ___ tired.','was']] },
@@ -209,7 +209,7 @@ reading: [
    q:[['What did Marta study?',['tourism','accounting','English'],1],['What was difficult for her?',['everyday shopping','job interviews','writing emails'],1],['How did she practise?',['with an online teacher','at evening school','with her children'],0],['According to Marta, the main problem was…',['grammar','confidence','vocabulary'],1]] },
  { id:'rad-2', type:'match', title:'Everyday phrases at work', pl:'Zwroty w pracy', pairs:[['Could you send me the file?','Możesz mi wysłać plik?'],['I\'ll get back to you.','Odezwę się do Ciebie.'],['Let\'s schedule a meeting.','Umówmy spotkanie.'],['I\'m running late.','Spóźnię się.'],['Sorry, I didn\'t catch that.','Przepraszam, nie dosłyszałem/am.'],['It\'s up to you.','To zależy od Ciebie.']] },
  { id:'rad-3', type:'tf', title:'Hotel information', pl:'Informacja hotelowa',
-   text:'Welcome to the Riverside Hotel. Breakfast is served from 7 to 10 a.m. in the restaurant on the ground floor. Check-out is at 11 a.m.; late check-out until 2 p.m. is available for an extra 20 euros. Free Wi-Fi is available in all rooms – the password is on your key card. The gym on the top floor is open 24 hours a day.',
+   text:'Welcome to the Riverside Hotel. Breakfast is served from 7 to 10 a.m. in the restaurant on the ground floor. Check-out is at 11 a.m.; late check-out until 2 p.m. is available for an extra 20 euros. Free Wi-Fi is available in all rooms: the password is on your key card. The gym on the top floor is open 24 hours a day.',
    items:[['Breakfast finishes at 10 a.m.',true],['The restaurant is on the top floor.',false],['Late check-out is free.',false],['The Wi-Fi password is on the key card.',true],['The gym closes at night.',false]] },
  { id:'rad-4', type:'gap', title:'An email to a landlord', pl:'E-mail do właściciela mieszkania',
    text:'Dear Mr Brown, I am writing to [let] you know that the heating in my flat [has] not been working since Monday. Could you [arrange] for someone to repair it as soon as possible? I am at home [every] evening after 6 p.m. I look forward to [hearing] from you. Kind regards, Anna Nowak',
@@ -232,7 +232,7 @@ listening: [
    items:['😴 He overslept','🚕 He took a taxi','🤝 He met a new client','📞 He called the garage','📄 He finished a report','💻 He had an English lesson'] }
 ],
 speaking: [
- { id:'sad-1', type:'challenge', title:'Small talk', pl:'Small talk – rozmowa na luzie', seconds:60,
+ { id:'sad-1', type:'challenge', title:'Small talk', pl:'Small talk - rozmowa na luzie', seconds:60,
    qs:['What do you do, and what do you like about your job?','How do you usually spend your weekends?','Tell me about the best holiday you\'ve ever had.','Why are you learning English?'], frames:['I work as… / I\'m a…','What I like most is…','Usually I… but sometimes…','The best trip I\'ve ever had was…','I\'m learning English because…'] },
  { id:'sad-2', type:'roleplay', title:'Job interview', pl:'Rozmowa o pracę', you:'B',
    lines:[['A','Thank you for coming. Could you tell me a little about yourself?'],['B','Of course. I\'ve worked in customer service for five years.'],['A','Why do you want to work for our company?'],['B','I really like your products, and I\'m looking for new challenges.'],['A','What are your biggest strengths?'],['B','I\'m well organised and I work well in a team.'],['A','Do you have any questions for us?'],['B','Yes. What would a typical day look like?']] },
@@ -256,9 +256,9 @@ writing: [
 }
 },
 parentTips: {
-  reading: ['Poproś dziecko, by przeczytało Ci na głos jeden akapit – nawet jeśli nie znasz angielskiego, chwal za wysiłek, nie za perfekcję.','Zapytaj po polsku: „O czym był ten tekst?”. Opowiadanie po polsku też buduje rozumienie.','Przyklej w domu angielskie karteczki: door, window, fridge.'],
-  listening: ['Włączajcie angielskie piosenki lub bajki w aucie albo przy śniadaniu – 10 minut dziennie wystarczy.','Pozwól używać przycisku 🐢 (wolniej) – to nie oszukiwanie, to budowanie pewności siebie.','Poproś dziecko, by codziennie nauczyło Cię jednego nowego słowa.'],
-  speaking: ['Ćwiczenia mówione najlepiej robić w cichym pokoju – mikrofon działa wtedy najlepiej.','Nigdy nie śmiej się z błędów w wymowie. Każdą próbę nagródź piątką!','Zadawaj przy obiedzie proste pytania po angielsku: „What is your favourite…?”'],
-  writing: ['Sprawdzaj tylko dwie rzeczy: wielkie litery i kropki. Małe sukcesy są ważne.','Raz w tygodniu niech dziecko napisze listę zakupów po angielsku.','Wywieś udane teksty na lodówce – to ogromna motywacja.']
+  reading: ['Poproś dziecko, by przeczytało Ci na głos jeden akapit: nawet jeśli nie znasz angielskiego, chwal za wysiłek, nie za perfekcję.','Zapytaj po polsku: „O czym był ten tekst?”. Opowiadanie po polsku też buduje rozumienie.','Przyklej w domu angielskie karteczki: door, window, fridge.'],
+  listening: ['Włączajcie angielskie piosenki lub bajki w aucie albo przy śniadaniu: 10 minut dziennie wystarczy.','Pozwól używać przycisku 🐢 (wolniej): to nie oszukiwanie, to budowanie pewności siebie.','Poproś dziecko, by codziennie nauczyło Cię jednego nowego słowa.'],
+  speaking: ['Ćwiczenia mówione najlepiej robić w cichym pokoju: mikrofon działa wtedy najlepiej.','Nigdy nie śmiej się z błędów w wymowie. Każdą próbę nagródź piątką!','Zadawaj przy obiedzie proste pytania po angielsku: „What is your favourite…?”'],
+  writing: ['Sprawdzaj tylko dwie rzeczy: wielkie litery i kropki. Małe sukcesy są ważne.','Raz w tygodniu niech dziecko napisze listę zakupów po angielsku.','Wywieś udane teksty na lodówce - to ogromna motywacja.']
 }
 };

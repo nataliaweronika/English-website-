@@ -23,18 +23,18 @@
   ];
 
   var VOC = [
-    ['A1','Daily life',['get ready — przygotować się','have breakfast — jeść śniadanie','go to work — iść do pracy','take the bus — jechać autobusem']],
-    ['A1','At home',['turn on the light — włączyć światło','make the bed — pościelić łóżko','tidy up — posprzątać','sit down — usiąść']],
-    ['A2','Travel',['book a ticket — zarezerwować bilet','miss the train — spóźnić się na pociąg','check in — odprawić się','get on the bus — wsiąść do autobusu']],
-    ['A2','Food & shopping',['try it on — przymierzyć','pay by card — zapłacić kartą','a good deal — dobra okazja','out of stock — brak w magazynie']],
-    ['B1','Work',['meet a deadline — dotrzymać terminu','take responsibility — wziąć odpowiedzialność','solve a problem — rozwiązać problem','work efficiently — pracować wydajnie']],
-    ['B1','Communication',['make a point — przedstawić argument','keep in touch — utrzymywać kontakt','bring up a topic — poruszyć temat','get the message across — jasno przekazać myśl']],
-    ['B2','Opinions',['from my perspective — z mojej perspektywy','raise a concern — zgłosić obawę','take into account — wziąć pod uwagę','there is no doubt that — nie ma wątpliwości, że']],
-    ['B2','Problem solving',['identify the cause — zidentyfikować przyczynę','find a solution — znaleźć rozwiązanie','weigh the options — rozważyć opcje','take a practical approach — przyjąć praktyczne podejście']],
-    ['C1','Academic & professional',['draw a conclusion — wyciągnąć wniosek','provide evidence — przedstawić dowody','address an issue — zająć się problemem','raise an important question — postawić ważne pytanie']],
-    ['C1','Nuance',['to some extent — do pewnego stopnia','arguably — można argumentować, że','a potential drawback — potencjalna wada','in practical terms — w praktyce']],
-    ['C2','Advanced argument',['underlying assumption — ukryte założenie','compelling evidence — przekonujące dowody','unintended consequence — niezamierzona konsekwencja','subject to debate — podlegający dyskusji']],
-    ['C2','Formal style',['nevertheless — niemniej jednak','whereas — podczas gdy','consequently — w konsekwencji','with regard to — w odniesieniu do']]
+    ['A1','Daily life',['get ready - przygotować się','have breakfast - jeść śniadanie','go to work - iść do pracy','take the bus - jechać autobusem']],
+    ['A1','At home',['turn on the light - włączyć światło','make the bed - pościelić łóżko','tidy up - posprzątać','sit down - usiąść']],
+    ['A2','Travel',['book a ticket - zarezerwować bilet','miss the train - spóźnić się na pociąg','check in - odprawić się','get on the bus - wsiąść do autobusu']],
+    ['A2','Food & shopping',['try it on - przymierzyć','pay by card - zapłacić kartą','a good deal - dobra okazja','out of stock - brak w magazynie']],
+    ['B1','Work',['meet a deadline - dotrzymać terminu','take responsibility - wziąć odpowiedzialność','solve a problem - rozwiązać problem','work efficiently - pracować wydajnie']],
+    ['B1','Communication',['make a point - przedstawić argument','keep in touch - utrzymywać kontakt','bring up a topic - poruszyć temat','get the message across - jasno przekazać myśl']],
+    ['B2','Opinions',['from my perspective - z mojej perspektywy','raise a concern - zgłosić obawę','take into account - wziąć pod uwagę','there is no doubt that - nie ma wątpliwości, że']],
+    ['B2','Problem solving',['identify the cause - zidentyfikować przyczynę','find a solution - znaleźć rozwiązanie','weigh the options - rozważyć opcje','take a practical approach - przyjąć praktyczne podejście']],
+    ['C1','Academic & professional',['draw a conclusion - wyciągnąć wniosek','provide evidence - przedstawić dowody','address an issue - zająć się problemem','raise an important question - postawić ważne pytanie']],
+    ['C1','Nuance',['to some extent - do pewnego stopnia','arguably - można argumentować, że','a potential drawback - potencjalna wada','in practical terms - w praktyce']],
+    ['C2','Advanced argument',['underlying assumption - ukryte założenie','compelling evidence - przekonujące dowody','unintended consequence - niezamierzona konsekwencja','subject to debate - podlegający dyskusji']],
+    ['C2','Formal style',['nevertheless - niemniej jednak','whereas - podczas gdy','consequently - w konsekwencji','with regard to - w odniesieniu do']]
   ];
 
   var SCRIPTS = [
@@ -79,7 +79,7 @@
   function setupTeacher(){
     var page=document.getElementById('teacher');
     if(!page) return;
-    page.innerHTML='<div class="tag">TEACHER MODE</div><h1>Teacher Resources 👩‍🏫</h1><p>Ready-to-use lesson scripts for A1–C2. Each script gives you exact teacher language, Polish support, questions, correction prompts and a final speaking challenge.</p><div class="pl">Gotowe scenariusze lekcji A1–C2. Każdy zawiera dokładne zwroty nauczyciela, wsparcie po polsku, pytania, sposób poprawiania oraz końcowe wyzwanie.</div><div class="teacher-filters" id="teacherFilters"></div><div id="teacherScripts"></div>';
+    page.innerHTML='<div class="tag">TEACHER MODE</div><h1>Teacher Resources 👩‍🏫</h1><p>Ready-to-use lesson scripts for A1-C2. Each script gives you exact teacher language, Polish support, questions, correction prompts and a final speaking challenge.</p><div class="pl">Gotowe scenariusze lekcji A1-C2. Każdy zawiera dokładne zwroty nauczyciela, wsparcie po polsku, pytania, sposób poprawiania oraz końcowe wyzwanie.</div><div class="teacher-filters" id="teacherFilters"></div><div id="teacherScripts"></div>';
     var f=document.getElementById('teacherFilters');
     var levels=['ALL','A1','A2','B1','B2','C1','C2'];
     for(var i=0;i<levels.length;i++){
