@@ -1,4 +1,11 @@
 {
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "(?<sub>.*)\\.vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
   "rewrites": [
     { "source": "/pobierz", "destination": "/api/pobierz" },
     { "source": "/e8-level-up-darmowa-probka.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/e8-level-up-darmowa-probka.pdf" },
