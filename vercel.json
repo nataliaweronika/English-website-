@@ -1,4 +1,11 @@
 {
+  "headers": [
+    {
+      "source": "/(.*)",
+      "missing": [{ "type": "host", "value": "(www\\.)?wordbloom\\.ca" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    }
+  ],
   "rewrites": [
     { "source": "/pobierz", "destination": "/api/pobierz" },
     { "source": "/e8-level-up-darmowa-probka.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/e8-level-up-darmowa-probka.pdf" },

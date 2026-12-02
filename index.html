@@ -16,10 +16,10 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "WordBloom", "url": "https://wordbloom.ca/", "inLanguage": ["pl", "en"]}, {"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "WordBloom", "url": "https://wordbloom.ca/", "logo": "https://wordbloom.ca/img/wordbloom-badge.png", "founder": {"@type": "Person", "name": "Natalia Rduch", "url": "https://wordbloom.ca/about-me.html"}, "description": "Angielski online A1-C2, karty pracy dla klas 1-8, materiały do matury i lekcje 1:1."}]</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Figtree:ital,wght@0,400..800;1,400..800&display=swap"><style id="wb-type">h1,h2{font-weight:500;letter-spacing:-.01em}h3{font-weight:600}</style>
 </head><body class="student-mode"><style>
-#ee-login{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#f7f8fc,#ebe9ff);display:flex;align-items:center;justify-content:center;padding:24px}
+#ee-login{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#f7f8fc,#ebe9ff);display:none;align-items:center;justify-content:center;padding:24px}
 #ee-login .box{width:min(420px,100%);background:#fff;border:1px solid #e5e8f1;border-radius:24px;padding:34px;box-shadow:0 18px 60px rgba(30,45,90,.12);text-align:center}
 #ee-login .brand{font:italic 30px Fraunces,Georgia;color:#17244b;padding:0 0 8px}
-#ee-login h1{font:32px Fraunces,Georgia;margin:10px 0 8px}
+#ee-login h1,#ee-login h2{font:32px Fraunces,Georgia;margin:10px 0 8px}
 #ee-login p{color:#68738d;margin:0 0 20px}
 #ee-login input{width:100%;box-sizing:border-box;border:1px solid #dfe3ee;border-radius:14px;padding:13px 15px;font-size:16px;margin:7px 0}
 #ee-login button{width:100%;border:0;border-radius:22px;padding:12px 18px;background:#5968e8;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
@@ -36,7 +36,7 @@
 <div id="ee-login">
   <div class="box">
     <div class="brand">WordBloom</div>
-    <h1 id="ee-auth-title">Request access</h1>
+    <h2 id="ee-auth-title">Request access</h2>
     <p id="ee-auth-subtitle">Create your account to request access.</p>
     <form id="ee-login-form">
       <input id="ee-name" type="text" autocomplete="name" placeholder="Your name / Imię">
@@ -382,7 +382,7 @@ body:has(#home.page.active) #eeMaturaBtn{display:none}
 <a href="mailto:rduchnatalia@gmail.com?subject=Chc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20online%201%3A1&body=Dzie%C5%84%20dobry%20Natalio%2C%0A%0Achc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20angielskiego%20online.%0A%0AD%C5%82ugo%C5%9B%C4%87%20lekcji%20%2830%20/%2045%20/%2060%20min%29%3A%0AM%C3%B3j%20poziom%20%28je%C5%9Bli%20wiem%29%3A%0ACo%20chc%C4%99%20%C4%87wiczy%C4%87%20%28rozmowa%2C%20praca%2C%20podr%C3%B3%C5%BCe%2C%20rozmowa%20o%20prac%C4%99%29%3A%0APasuj%C4%85ce%20dni%20i%20godziny%3A%0A%0APozdrawiam%2C%0A"><span class="e">📅</span><span><b>Chcę umówić lekcję</b><small>Lekcja online 1:1 z Natalią · 30, 45 lub 60 min · napisz, a ustalimy termin →</small></span></a>
 </div>
 <p class="wbh-plannote">Wolisz Messengera? <a href="https://m.me/61594964039406" target="_blank" rel="noopener">Napisz do WordBloom na Messengerze</a> 💬</p>
-<nav class="wbh-links" aria-label="Więcej na WordBloom"><p><a href="/skills.html" target="_top">Skills Studio</a> · <a href="/materials.html" target="_top">Materiały i sklep</a> · <a href="/matura-ustna-angielski-2027/" target="_top">Matura ustna angielski 2027</a> · <a href="/esl-worksheets/" target="_top">ESL worksheets grades 1-8</a> · <a href="/esl-speaking-activities/" target="_top">ESL speaking activities</a> · <a href="/about-me.html" target="_top">O mnie</a></p><p>Karty pracy: <a href="/karty-pracy-angielski-klasa-1/" target="_top">klasa 1</a> · <a href="/karty-pracy-angielski-klasa-2/" target="_top">klasa 2</a> · <a href="/karty-pracy-angielski-klasa-3/" target="_top">klasa 3</a> · <a href="/karty-pracy-angielski-klasa-4/" target="_top">klasa 4</a> · <a href="/karty-pracy-angielski-klasa-5/" target="_top">klasa 5</a> · <a href="/karty-pracy-angielski-klasa-6/" target="_top">klasa 6</a> · <a href="/karty-pracy-angielski-klasa-7/" target="_top">klasa 7</a> · <a href="/karty-pracy-angielski-klasa-8/" target="_top">klasa 8</a></p></nav>
+<nav class="wbh-links" aria-label="Więcej na WordBloom"><p><a href="/skills.html" target="_top">Skills Studio</a> · <a href="/materials.html" target="_top">Materiały i sklep</a> · <a href="/matura-ustna-angielski-2027/" target="_top">Matura ustna angielski 2027</a> · <a href="/matura-transformacje/" target="_top">Matura: transformacje zdań</a> · <a href="/e8-angielski-egzamin-osmoklasisty/" target="_top">Egzamin ósmoklasisty angielski</a> · <a href="/angielski-w-30-dni/" target="_top">Angielski w 30 dni</a> · <a href="/esl-worksheets/" target="_top">ESL worksheets grades 1-8</a> · <a href="/esl-speaking-activities/" target="_top">ESL speaking activities</a> · <a href="/about-me.html" target="_top">O mnie</a></p><p>Karty pracy: <a href="/karty-pracy-angielski-klasa-1/" target="_top">klasa 1</a> · <a href="/karty-pracy-angielski-klasa-2/" target="_top">klasa 2</a> · <a href="/karty-pracy-angielski-klasa-3/" target="_top">klasa 3</a> · <a href="/karty-pracy-angielski-klasa-4/" target="_top">klasa 4</a> · <a href="/karty-pracy-angielski-klasa-5/" target="_top">klasa 5</a> · <a href="/karty-pracy-angielski-klasa-6/" target="_top">klasa 6</a> · <a href="/karty-pracy-angielski-klasa-7/" target="_top">klasa 7</a> · <a href="/karty-pracy-angielski-klasa-8/" target="_top">klasa 8</a></p></nav>
 <script>
 (function(){var root=document.querySelector('.wbh');if(!root)return;
  var els=root.querySelectorAll('.wbh-reveal');
