@@ -2,7 +2,7 @@
   "headers": [
     {
       "source": "/(.*)",
-      "missing": [{ "type": "host", "value": "(www\\.)?wordbloom\\.ca" }],
+      "has": [{ "type": "host", "value": "(?<sub>.*)\\.vercel\\.app" }],
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
