@@ -274,6 +274,7 @@ function setTop() {
   $('#streakCount').textContent = streak();
   var label = A.kind === 'teacher' ? '👩‍🏫 ' + (A.name || 'Nauczyciel') : A.full ? '🌸 ' + (P.name || A.name || 'Pełny dostęp') : A.kind === 'expired' ? '⏳ Odnów dostęp' : '🔑 Mam kod';
   $('#whoBtn').textContent = label;
+  $$('[data-cnt]').forEach(function (c) { var st = skillStats(c.getAttribute('data-cnt')); c.textContent = st.done + '/' + st.total; c.classList.toggle('full', st.done === st.total); });
 }
 function route() {
   stopSpeak();
@@ -296,36 +297,77 @@ function garden() {
 var LESSON_URL = 'mailto:rduchnatalia@gmail.com?subject=Chc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20online%201%3A1&body=Dzie%C5%84%20dobry%20Natalio%2C%0A%0Achc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20angielskiego%20online.%0A%0AD%C5%82ugo%C5%9B%C4%87%20lekcji%20%2830%20/%2045%20/%2060%20min%29%3A%0AM%C3%B3j%20poziom%20%28je%C5%9Bli%20wiem%29%3A%0ACo%20chc%C4%99%20%C4%87wiczy%C4%87%20%28rozmowa%2C%20praca%2C%20podr%C3%B3%C5%BCe%2C%20rozmowa%20o%20prac%C4%99%29%3A%0APasuj%C4%85ce%20dni%20i%20godziny%3A%0A%0APozdrawiam%2C%0A';
 function lessonCard() {
   if (P.band !== 'adult') return '';
-  return '<div class="card" style="margin-top:18px;background:#fdf1dc;border:2px solid #f0c987;display:flex;gap:16px;align-items:center;flex-wrap:wrap">' +
-    '<div style="font-size:42px">📅</div><div style="flex:1;min-width:220px"><b style="font-size:20px">Chcesz mówić swobodniej? Umów lekcję online</b>' +
-    '<p style="margin:4px 0 0">Indywidualna lekcja angielskiego online (30, 45 lub 60 min): rozmowa, praca, podróże, rozmowy o pracę.</p></div>' +
+  return '<div class="lesson"><div class="e">📅</div><div class="tx"><b>Chcesz mówić swobodniej? Umów lekcję online</b>' +
+    '<p>Indywidualna lekcja angielskiego online (30, 45 lub 60 min): rozmowa, praca, podróże, rozmowy o pracę.</p></div>' +
     '<a class="btn" href="' + LESSON_URL + '">Chcę umówić lekcję</a>' +
-    '<a class="btn" style="background:#fff;color:#0866ff;border:2px solid #0866ff" href="https://m.me/61594964039406" target="_blank" rel="noopener">💬 Messenger</a></div>';
+    '<a class="btn msgr" href="https://m.me/61594964039406" target="_blank" rel="noopener">💬 Messenger</a></div>';
+}
+var TOTAL = Object.keys(ALL).length;
+function plural(n, one, few, many) { return n === 1 ? one : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20)) ? few : many; }
+function ring(p, inner, cls, color) { return '<span class="ring' + (cls ? ' ' + cls : '') + '" style="--p:' + Math.max(0, Math.min(100, Math.round(p))) + (color ? ';--c:' + color : '') + '"><span>' + inner + '</span></span>'; }
+function showLevel(v) { var on = $('.lv.on', v); if (on) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 16); }
+function levelRow() {
+  return '<div class="lvlrow"><b>Poziom</b><div class="lvls" role="group" aria-label="Poziom · Level">' + Object.keys(D.bands).map(function (k) { var x = D.bands[k]; return '<button type="button" class="lv' + (k === P.band ? ' on' : '') + '" data-band="' + k + '" aria-pressed="' + (k === P.band) + '">' + x.emoji + ' ' + x.name + ' <small>' + x.level + '</small></button>'; }).join('') + '</div></div>';
+}
+/* the one activity the big "continue" button opens: homework first, then today's plan */
+function nextUp() {
+  var ids = (A.assignment && A.assignment.ids) || [];
+  for (var i = 0; i < ids.length; i++) if (ALL[ids[i]] && !P.done[ids[i]] && canOpen(ids[i])) return ALL[ids[i]];
+  for (i = 0; i < SKILLS.length; i++) { var a = nextFor(SKILLS[i]); if (a) return ALL[a.id]; }
+  return null;
 }
 function viewHome() {
-  var b = D.bands[P.band], wk = weekLog().length, name = P.name || (A.kind === 'pupil' ? A.name : '');
+  var b = D.bands[P.band], wk = weekLog().length, name = P.name || (A.kind === 'pupil' ? A.name : ''), done = Object.keys(P.done).length;
   var h = '';
   if (A.kind === 'expired') h += '<div class="banner warn">⏳ Twój dostęp wygasł ' + fmtDate(A.expires) + '. Darmowe ćwiczenia nadal działają. <a class="btn sm" href="#plans">Przedłuż · Renew</a></div>';
   if (A.kind === 'preview') h += '<div class="banner info">👀 Tryb podglądu: wszystko odblokowane (strona testowa). Na wordbloom.ca obowiązują kody dostępu.</div>';
-  h += '<div class="hero"><div class="hello"><div class="eyebrow">Skills Studio · ' + esc(b.en) + '</div><h1>' + (name ? 'Cześć, ' + esc(name) + '! 👋' : 'Cześć! Gotowy/a? 👋') + '</h1>' +
-    '<p>Czytaj, słuchaj, mów i pisz po angielsku: po 5 minut dziennie.</p><div class="pl">Read, listen, speak and write in English: five minutes a day.</div>' +
-    '<div class="garden" aria-label="Twój ogród">' + garden() + '</div>' +
-    '<div class="row" style="margin-top:14px">' + (A.full ? '' : '<a class="btn" href="#plans">Odblokuj wszystko</a><button class="btn light" style="background:rgba(255,255,255,.14);color:#fff" data-code>🔑 Mam kod</button>') + (name ? '' : '<button class="btn light" style="background:rgba(255,255,255,.14);color:#fff" id="setName">✏️ Jak masz na imię?</button>') + '</div></div>' +
-    '<div class="grid" style="align-content:start"><div class="stats"><div class="stat"><b>' + totalStars() + '</b><span>⭐ gwiazdki</span></div><div class="stat"><b>' + streak() + '</b><span>🔥 dni z rzędu</span></div><div class="stat"><b>' + wk + '/' + P.goal + '</b><span>🎯 cel tygodnia</span></div></div>' +
-    '<div class="card" style="padding:16px"><b>Twój poziom · Your level</b><div class="bands" style="margin-top:10px">' + Object.keys(D.bands).map(function (k) { var x = D.bands[k]; return '<button class="band' + (k === P.band ? ' on' : '') + '" data-band="' + k + '"><b>' + x.emoji + ' ' + x.name + '</b><small>' + x.en + ' · ' + x.level + '</small></button>'; }).join('') + '</div></div></div></div>';
+
+  var nx = nextUp(), go;
+  if (nx) { var nk = D.skills[nx.skill]; go = '<button class="go" type="button" data-open="' + nx.act.id + '"><span class="gi" style="background:' + nk.soft + '">' + nk.emoji + '</span><span class="gt"><small>' + (done ? 'Kontynuuj' : 'Zacznij tutaj') + ' · ' + nk.pl + '</small><b>' + esc(nx.act.title) + '</b></span><span class="ga" aria-hidden="true">→</span></button>'; }
+  else if (!A.full) go = '<a class="go" href="#plans"><span class="gi" style="background:var(--brandsoft)">🔓</span><span class="gt"><small>Darmowe ćwiczenia zrobione</small><b>Odblokuj kolejne ćwiczenia</b></span><span class="ga" aria-hidden="true">→</span></a>';
+  else go = '<div class="go"><span class="gi" style="background:var(--oksoft)">🏆</span><span class="gt"><small>Brawo! · Well done!</small><b>Wszystko zrobione na tym poziomie</b></span></div>';
+
+  var acc;
+  if (A.kind === 'pupil') acc = '<span>🏫 ' + esc(A.className || 'Konto klasowe') + '</span>';
+  else if (A.kind === 'teacher') acc = '<span>👩‍🏫 Konto nauczyciela</span><a class="lnk" href="#teacher">Panel klasy →</a>';
+  else if (A.full) acc = '<span>✅ Pełny dostęp' + (A.expires ? ' do ' + fmtDate(A.expires) : '') + '</span>';
+  else acc = '<span>🆓 Wersja darmowa</span><a class="lnk solid" href="#plans">Odblokuj wszystko</a><button class="lnk" type="button" data-code>🔑 Mam kod</button>';
+  if (!name) acc += '<button class="lnk" type="button" id="setName">✏️ Jak masz na imię?</button>';
+
+  var left = Math.max(0, P.goal - wk);
+  h += '<div class="hx"><div class="hx-main"><div class="eyebrow">Skills Studio · ' + b.emoji + ' ' + esc(b.name) + ' · ' + b.level + '</div>' +
+    '<h1>' + (name ? 'Cześć, ' + esc(name) + '! 👋' : 'Cześć! Gotowy/a? 👋') + '</h1>' +
+    '<p class="sub">Czytaj, słuchaj, mów i pisz po angielsku: po 5 minut dziennie.<small lang="en">Read, listen, speak and write in English: five minutes a day.</small></p>' +
+    go + '<div class="acc">' + acc + '</div></div>' +
+    '<div class="card hx-side"><div class="goal">' + ring(wk / P.goal * 100, '<b>' + wk + '/' + P.goal + '</b><small>tydzień</small>') +
+    '<div><h3>🎯 Cel tygodnia</h3><p class="pl">' + (left ? 'Jeszcze ' + left + ' ' + plural(left, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń') + ' do celu.<br><span lang="en">' + left + ' to go this week.</span>' : 'Cel osiągnięty! 🎉<br><span lang="en">Weekly goal reached.</span>') + '</p></div></div>' +
+    '<div class="minis"><div><b>' + totalStars() + '</b><small>⭐ gwiazdki</small></div><div><b>' + streak() + '</b><small>🔥 dni z rzędu</small></div><div><b>' + done + '</b><small>🌸 kwiatki</small></div></div>' +
+    '<div class="garden2' + (done ? '' : ' empty') + '" aria-label="Twój ogród">' + garden() + '</div></div></div>';
+  h += levelRow();
 
   if (A.assignment && A.assignment.ids && A.assignment.ids.length) {
-    h += '<div class="card assign" style="margin-top:18px"><div class="eyebrow" style="color:#9a5b00">📌 Zadanie od nauczyciela · Homework</div>' + (A.assignment.note ? '<p style="margin:6px 0 10px"><b>' + esc(A.assignment.note) + '</b></p>' : '') + '<div class="today">' +
+    h += '<div class="card assign" style="margin-top:22px"><div class="eyebrow" style="color:#9a5b00">📌 Zadanie od nauczyciela · Homework</div>' + (A.assignment.note ? '<p style="margin:6px 0 10px"><b>' + esc(A.assignment.note) + '</b></p>' : '') + '<div class="today">' +
       A.assignment.ids.filter(function (id) { return ALL[id]; }).map(function (id) { return todoRow(ALL[id].act, ALL[id].skill); }).join('') + '</div></div>';
   }
+
+  h += '<div class="sec"><div class="sech"><div><h2>Twój plan na dziś <span class="en" lang="en">· Today</span></h2><p>Jedno ćwiczenie z każdej umiejętności, krok po kroku.</p></div></div><div class="steps">' + SKILLS.map(function (s, i) {
+    var k = D.skills[s], a = nextFor(s), st = skillStats(s), sty = ' style="--c:' + k.color + '"', n = '<span class="n">' + (i + 1) + ' · ' + k.emoji + ' ' + k.pl + '</span>';
+    if (a) { var t = D.types[a.type]; return '<button type="button" class="step" data-open="' + a.id + '"' + sty + '><span class="tx">' + n + '<b>' + esc(a.title) + '</b><small>' + t[1] + ' <span lang="en">· ' + t[0] + '</span></small></span><span class="st"><i>Start →</i></span></button>'; }
+    if (st.done === st.total) return '<a class="step done" href="#' + s + '"' + sty + '><span class="tx">' + n + '<b>Wszystko zrobione</b><small>' + st.done + '/' + st.total + ' ćwiczeń</small></span><span class="st"><i>✓ Gotowe</i></span></a>';
+    return '<a class="step lockd" href="#plans"' + sty + '><span class="tx">' + n + '<b>Kolejne ćwiczenia w pełnej wersji</b><small>' + st.done + '/' + st.total + ' zrobione</small></span><span class="st"><i>🔒 Odblokuj</i></span></a>';
+  }).join('') + '</div></div>';
+
+  h += '<div class="sec"><div class="sech"><h2>Umiejętności <span class="en" lang="en">· Skills</span></h2></div><div class="sk4">' + SKILLS.map(function (s) {
+    var k = D.skills[s], st = skillStats(s), a = nextFor(s);
+    return '<a class="skc" href="#' + s + '">' + ring(st.done / st.total * 100, k.emoji, 'sm', k.color) + '<div class="tx"><h3>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h3><div class="meta">' + st.done + ' / ' + st.total + ' ćwiczeń' + (st.avg != null ? ' · średnio ' + Math.round(st.avg * 100) + '%' : '') + '</div>' + (a ? '<div class="nx">Dalej: ' + esc(a.title) + '</div>' : '') + '</div><span class="chev" aria-hidden="true">→</span></a>';
+  }).join('') + '</div></div>';
   h += lessonCard();
-  var plan = SKILLS.map(function (s) { var a = nextFor(s); return a ? todoRow(a, s) : ''; }).join('');
-  h += '<div class="grid g2" style="margin-top:18px;align-items:start"><div class="card"><div class="eyebrow">Na dziś · Today</div><h2 style="font-size:26px;margin:4px 0 12px">Twój plan na dziś</h2><div class="today">' + (plan || '<p>🎉 Wszystko zrobione na tym poziomie! Spróbuj ponownie, aby zdobyć 3 gwiazdki, albo wybierz wyższy poziom.</p>') + '</div></div>' +
-    '<div class="grid g2 keep2">' + SKILLS.map(function (s) { var k = D.skills[s], st = skillStats(s); return '<a class="skilltile" href="#' + s + '" style="text-decoration:none;color:inherit"><div class="ic" style="background:' + k.soft + '">' + k.emoji + '</div><h3>' + k.pl + '</h3><div class="pl" style="margin-top:-6px" lang="en">' + k.en + '</div><small style="font-weight:700;color:var(--muted)">' + st.done + ' / ' + st.total + ' ćwiczeń</small><div class="bar"><i style="width:' + (st.done / st.total * 100) + '%;background:' + k.color + '"></i></div></a>'; }).join('') + '</div></div>';
+
   $('#v-home').innerHTML = h;
   $$('[data-band]', $('#v-home')).forEach(function (b) { b.onclick = function () { P.band = b.getAttribute('data-band'); save(); refresh(); }; });
   bindTodos($('#v-home'));
   var sn = $('#setName'); if (sn) sn.onclick = askName;
+  showLevel($('#v-home'));
 }
 function todoRow(a, s) {
   var k = D.skills[s], d = P.done[a.id], t = D.types[a.type];
@@ -338,22 +380,24 @@ function askName() {
 }
 
 function viewSkill(s) {
-  var k = D.skills[s], list = D.activities[P.band][s], st = skillStats(s), b = D.bands[P.band];
-  var h = '<div class="skillhead" style="background:' + k.soft + '"><div class="ic">' + k.emoji + '</div><div style="flex:1;min-width:220px"><div class="eyebrow" style="color:' + k.color + '">' + b.emoji + ' ' + b.name + ' · ' + b.level + '</div><h1>' + k.pl + ' <span style="color:var(--muted);font-size:.6em" lang="en">· ' + k.en + '</span></h1><p style="margin:6px 0 0">💡 ' + k.tipPl + '</p><div class="pl" lang="en">' + k.tip + '</div></div>' +
-    '<div style="min-width:160px"><b style="font:30px var(--serif)">' + st.done + '/' + st.total + '</b><div class="bar" style="margin-top:6px;background:#fff"><i style="width:' + (st.done / st.total * 100) + '%;background:' + k.color + '"></i></div><small class="pl">ukończone · completed</small></div></div>';
-  h += '<div class="acts">' + list.map(function (a, i) {
+  var k = D.skills[s], list = D.activities[P.band][s], st = skillStats(s), b = D.bands[P.band], cv = '--c:' + k.color + ';--soft:' + k.soft;
+  var nextId = null; for (var j = 0; j < list.length; j++) if (!P.done[list[j].id] && canOpen(list[j].id)) { nextId = list[j].id; break; }
+  var h = '<div class="shd" style="' + cv + '"><div class="ic">' + k.emoji + '</div><div class="tx"><div class="eyebrow" style="color:' + k.color + '">' + b.emoji + ' ' + b.name + ' · ' + b.level + '</div><h1>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h1><p class="tip">💡 ' + k.tipPl + '<small lang="en">' + k.tip + '</small></p></div>' +
+    ring(st.done / st.total * 100, '<b>' + st.done + '/' + st.total + '</b><small>zrobione</small>', '', k.color) + '</div>';
+  h += levelRow();
+  h += '<ol class="path">' + list.map(function (a, i) {
     var t = D.types[a.type], d = P.done[a.id], open = canOpen(a.id), assigned = A.assignment && A.assignment.ids && A.assignment.ids.indexOf(a.id) > -1;
-    return '<button class="act' + (open ? '' : ' locked') + '" data-open="' + a.id + '"><span class="type" style="color:' + k.color + '">' + t[1] + '</span><small class="pl" style="margin-top:-6px" lang="en">' + t[0] + '</small><h3>' + esc(a.title) + '</h3><span class="pl">' + esc(a.pl || '') + '</span>' +
-      '<div class="foot">' + (d ? starsHtml(d.stars) : starsHtml(0)) + (assigned ? '<span class="badge task">📌 zadanie</span>' : !A.full && i === 0 ? '<span class="badge free">Za darmo</span>' : open ? '' : '<span class="badge lock">🔒 Pełna wersja</span>') + '</div></button>';
-  }).join('') + '</div>';
+    var cls = d ? ' done' : !open ? ' locked' : a.id === nextId ? ' next' : '';
+    var badge = assigned ? '<span class="badge task">📌 zadanie</span>' : !A.full && i === 0 ? '<span class="badge free">Za darmo</span>' : '';
+    var cta = !open ? 'Pełna wersja' : d ? '↻ Powtórz' : 'Start →';
+    return '<li><button type="button" class="pi' + cls + '" data-open="' + a.id + '" style="' + cv + '"><span class="nd">' + (d ? '✓' : !open ? '🔒' : i + 1) + '</span><span class="tx"><span class="ty">' + t[1] + ' <span lang="en">· ' + t[0] + '</span></span><h3>' + esc(a.title) + '</h3><span class="pl sub">' + esc(a.pl || '') + '</span></span><span class="rt">' + (badge || (d ? starsHtml(d.stars) : '')) + '<span class="cta">' + cta + '</span></span></button></li>';
+  }).join('') + '</ol>';
+  if (!A.full) { var nb = Object.keys(D.bands).length; h += '<div class="unlock"><div><h3>Odblokuj wszystkie ćwiczenia</h3><div class="pl">' + TOTAL + ' interaktywnych ćwiczeń · ' + nb + ' ' + plural(nb, 'poziom', 'poziomy', 'poziomów') + ' · od ' + CFG.plans['uczen-1m'].price + ' zł / miesiąc</div></div><div class="row"><button class="btn light" type="button" data-code>🔑 Mam kod</button><a class="btn" href="#plans">Zobacz plany</a></div></div>'; }
   h += lessonCard();
-  h += '<div class="card" style="margin-top:20px"><b>Inne poziomy · Other levels</b><div class="bands" style="margin-top:10px">' + Object.keys(D.bands).map(function (x) { var y = D.bands[x]; return '<button class="band' + (x === P.band ? ' on' : '') + '" data-band="' + x + '"><b>' + y.emoji + ' ' + y.name + '</b><small>' + y.level + '</small></button>'; }).join('') + '</div></div>';
-  if (!A.full) h += '<div class="card lockcta" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div><h3 style="font-size:22px">Odblokuj wszystkie ćwiczenia</h3><div class="pl">60 interaktywnych ćwiczeń w 3 poziomach · od 19 zł / miesiąc</div></div><div class="row"><button class="btn light" data-code>🔑 Mam kod</button><a class="btn" href="#plans">Zobacz plany</a></div></div></div>';
   $('#v-skill').innerHTML = h;
-  bindTodos($('#v-skill'));
+  bindTodos($('#v-skill')); showLevel($('#v-skill'));
   $$('[data-band]', $('#v-skill')).forEach(function (b) { b.onclick = function () { P.band = b.getAttribute('data-band'); save(); refresh(); }; });
 }
-
 /* ---------- parent ---------- */
 function viewParent() {
   var wk = weekLog(), mins = Math.round(wk.reduce(function (a, l) { return a + (l.secs || 0); }, 0) / 60), name = P.name || 'Twoje dziecko';
@@ -465,7 +509,7 @@ function viewPlans() {
     var p = CFG.plans[k], per = (p.price / p.months).toFixed(2).replace('.', ','), save = p.months > 1 ? Math.round((1 - p.price / (CFG.plans[kind === 'teacher' ? 'klasa-1m' : 'uczen-1m'].price * p.months)) * 100) : 0;
     var feats = kind === 'teacher'
       ? ['Do ' + CFG.seats + ' uczniów z jednym kodem klasy', 'Tabela postępów całej klasy', 'Zadania tygodniowe dla uczniów', 'Wiadomość dla rodziców gotowa do wklejenia', 'Ty też masz pełny dostęp']
-      : ['60 ćwiczeń · 4 umiejętności · 3 poziomy', 'Ćwiczenia mówienia z rozpoznawaniem mowy', 'Kącik rodzica z raportem do druku', 'Działa na telefonie, tablecie i komputerze', 'Gwiazdki, ogród i seria dni motywują do nauki'];
+      : [TOTAL + ' ćwiczeń · 4 umiejętności · ' + Object.keys(D.bands).length + ' poziomy', 'Ćwiczenia mówienia z rozpoznawaniem mowy', 'Kącik rodzica z raportem do druku', 'Działa na telefonie, tablecie i komputerze', 'Gwiazdki, ogród i seria dni motywują do nauki'];
     return '<div class="plan' + (p.best ? ' best' : '') + '">' + (p.best ? '<span class="flag">Najczęściej wybierany</span>' : '') + '<b style="font-size:18px">' + p.months + ' ' + (p.months === 1 ? 'miesiąc' : p.months < 5 ? 'miesiące' : 'miesięcy') + '</b><div class="price">' + p.price + ' zł</div><small class="pl">' + per + ' zł / mies.' + (save > 0 ? ' · oszczędzasz ' + save + '%' : '') + '</small><ul>' + feats.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul><button class="btn' + (p.best ? '' : ' light') + ' big" data-buy="' + k + '">Kupuję · Buy</button></div>';
   }).join('') + '</div>';
   h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn ghost" data-code>🔑 Mam już kod · I have a code</button></div>';
@@ -513,7 +557,7 @@ var CTX = null;
 function openAct(id) {
   var x = ALL[id]; if (!x) return;
   if (!canOpen(id)) {
-    openModal('<h2>To ćwiczenie jest w pełnej wersji 🔒</h2><p>Odblokuj wszystkie 60 ćwiczeń: czytanie, słuchanie, mówienie i pisanie, od 19 zł miesięcznie, bez automatycznego odnawiania.</p><div class="pl">Unlock all activities from 19 zł a month.</div><div class="grid" style="margin-top:16px"><a class="btn big" href="#plans" id="lp">Zobacz plany</a><button class="btn big light" id="lc">🔑 Mam kod</button></div>');
+    openModal('<h2>To ćwiczenie jest w pełnej wersji 🔒</h2><p>Odblokuj wszystkie ' + TOTAL + ' ćwiczeń: czytanie, słuchanie, mówienie i pisanie, od 19 zł miesięcznie, bez automatycznego odnawiania.</p><div class="pl">Unlock all activities from 19 zł a month.</div><div class="grid" style="margin-top:16px"><a class="btn big" href="#plans" id="lp">Zobacz plany</a><button class="btn big light" id="lc">🔑 Mam kod</button></div>');
     $('#lp').onclick = closeModal; $('#lc').onclick = codeModal; return;
   }
   var a = x.act, k = D.skills[x.skill], t = D.types[a.type];
