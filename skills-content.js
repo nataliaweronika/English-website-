@@ -12,7 +12,7 @@ bands: {
 },
 skills: {
   reading:   { en: 'Reading',   pl: 'Czytanie',  emoji: '📖', color: '#2f9e6e', soft: '#e3f6ec', tip: 'Read slowly. Tap any underlined word to see it in Polish.', tipPl: 'Czytaj powoli. Dotknij podkreślonego słowa, aby zobaczyć tłumaczenie.' },
-  listening: { en: 'Listening', pl: 'Słuchanie', emoji: '🎧', color: '#3577e0', soft: '#e3eefc', tip: 'Listen twice. Use the 🐢 button to slow it down.', tipPl: 'Posłuchaj dwa razy. Przycisk 🐢 zwalnia nagranie.' },
+  listening: { en: 'Listening', pl: 'Słuchanie', emoji: '🎧', color: '#8657c9', soft: '#f0e9fa', tip: 'Listen twice. Use the 🐢 button to slow it down.', tipPl: 'Posłuchaj dwa razy. Przycisk 🐢 zwalnia nagranie.' },
   speaking:  { en: 'Speaking',  pl: 'Mówienie',  emoji: '🗣️', color: '#e5625b', soft: '#fde8e6', tip: 'Speak loudly and clearly. Mistakes are fine - they help you learn!', tipPl: 'Mów głośno i wyraźnie. Błędy są w porządku - pomagają się uczyć!' },
   writing:   { en: 'Writing',   pl: 'Pisanie',   emoji: '✍️', color: '#d98a1c', soft: '#fdf1dc', tip: 'Start with a capital letter. End with a full stop.', tipPl: 'Zacznij wielką literą. Zakończ kropką.' }
 },

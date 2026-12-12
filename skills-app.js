@@ -674,7 +674,7 @@ function orderBoard(items, host, onDone) {
   host.appendChild(wrap);
   function draw() {
     $('#sAns', wrap).innerHTML = ans.map(function (i, k) { return '<button class="seqi" type="button" data-a="' + k + '"><span class="n">' + (k + 1) + '</span>' + esc(items[i]) + '</button>'; }).join('') || '<div class="pl" style="padding:10px;border:2px dashed var(--line);border-radius:14px;text-align:center">Tutaj pojawi się Twoja kolejność</div>';
-    $('#sPool', wrap).innerHTML = pool.map(function (i) { return '<button class="seqi" type="button" data-p="' + i + '"><span class="n" style="background:#c9cfe0">?</span>' + esc(items[i]) + '</button>'; }).join('');
+    $('#sPool', wrap).innerHTML = pool.map(function (i) { return '<button class="seqi" type="button" data-p="' + i + '"><span class="n" style="background:#d8d1c6">?</span>' + esc(items[i]) + '</button>'; }).join('');
     $$('[data-p]', wrap).forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-p'); pool.splice(pool.indexOf(i), 1); ans.push(i); draw(); }; });
     $$('[data-a]', wrap).forEach(function (b) { b.onclick = function () { var k = +b.getAttribute('data-a'); pool.push(ans.splice(k, 1)[0]); draw(); }; });
     $('#sCheck', wrap).disabled = pool.length > 0;
@@ -845,7 +845,7 @@ R.minimal = function (a, body) {
   });
 };
 function timerRing(sec) {
-  var c = 2 * Math.PI * 48, box = el('<div class="timer"><svg width="110" height="110"><circle cx="55" cy="55" r="48" fill="none" stroke="#eef0f5" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="var(--speaking)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="0" data-r/></svg><b>' + sec + '</b></div>').firstChild;
+  var c = 2 * Math.PI * 48, box = el('<div class="timer"><svg width="110" height="110"><circle cx="55" cy="55" r="48" fill="none" stroke="#f1efea" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="var(--speaking)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="0" data-r/></svg><b>' + sec + '</b></div>').firstChild;
   var t = null, left = sec;
   box.start = function (onEnd) { left = sec; clearInterval(t); t = setInterval(function () { left--; $('b', box).textContent = left; $('[data-r]', box).style.strokeDashoffset = c * (1 - left / sec); if (left <= 0) { clearInterval(t); onEnd && onEnd(); } }, 1000); };
   box.stop = function () { clearInterval(t); };
@@ -1034,7 +1034,7 @@ function finish(f, note) {
   if (stars === 3) confetti();
 }
 function confetti() {
-  var c = document.createElement('div'); c.className = 'confetti'; var cols = ['#5968e8', '#f2b632', '#e5625b', '#2f9e6e', '#3577e0'];
+  var c = document.createElement('div'); c.className = 'confetti'; var cols = ['#b4436c', '#f2b632', '#e5625b', '#2f9e6e', '#8657c9'];
   for (var i = 0; i < 60; i++) { var p = document.createElement('i'); p.style.left = Math.random() * 100 + '%'; p.style.background = cols[i % 5]; p.style.animationDelay = Math.random() * .6 + 's'; p.style.animationDuration = 1.4 + Math.random() + 's'; c.appendChild(p); }
   document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3200);
 }
