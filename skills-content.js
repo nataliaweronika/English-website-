@@ -5,14 +5,15 @@
    To add an activity: copy one block of the same "type" and change the text. */
 window.WB_SKILLS = {
 bands: {
-  k13: { name: 'Klasa 1-3', en: 'Little Learners', level: 'Pre-A1 · A1', emoji: '🐣' },
-  k46: { name: 'Klasa 4-6', en: 'Explorers', level: 'A1 · A2', emoji: '🧭' },
-  k78: { name: 'Klasa 7-8', en: 'Achievers · E8', level: 'A2 · B1', emoji: '🚀' },
-  adult: { name: 'Dorośli', en: 'Adults · Everyday English', level: 'A2 · B2', emoji: '☕' }
+  k13: { name: 'A1', en: 'Starter', level: 'Początkujący', emoji: '🐣' },
+  k46: { name: 'A2', en: 'Elementary', level: 'Podstawowy', emoji: '🧭' },
+  k78: { name: 'B1', en: 'Intermediate', level: 'Średniozaawansowany', emoji: '🚀' },
+  adult: { name: 'B2', en: 'Upper-intermediate · Everyday English', level: 'Codzienny angielski', emoji: '☕' },
+  c1: { name: 'C1', en: 'Advanced', level: 'Zaawansowany', emoji: '🎓' }
 },
 skills: {
   reading:   { en: 'Reading',   pl: 'Czytanie',  emoji: '📖', color: '#2f9e6e', soft: '#e3f6ec', tip: 'Read slowly. Tap any underlined word to see it in Polish.', tipPl: 'Czytaj powoli. Dotknij podkreślonego słowa, aby zobaczyć tłumaczenie.' },
-  listening: { en: 'Listening', pl: 'Słuchanie', emoji: '🎧', color: '#3577e0', soft: '#e3eefc', tip: 'Listen twice. Use the 🐢 button to slow it down.', tipPl: 'Posłuchaj dwa razy. Przycisk 🐢 zwalnia nagranie.' },
+  listening: { en: 'Listening', pl: 'Słuchanie', emoji: '🎧', color: '#c94f9a', soft: '#fbe8f3', tip: 'Listen twice. Use the Slow button to slow it down.', tipPl: 'Posłuchaj dwa razy. Przycisk „Wolniej” zwalnia nagranie.' },
   speaking:  { en: 'Speaking',  pl: 'Mówienie',  emoji: '🗣️', color: '#e5625b', soft: '#fde8e6', tip: 'Speak loudly and clearly. Mistakes are fine - they help you learn!', tipPl: 'Mów głośno i wyraźnie. Błędy są w porządku - pomagają się uczyć!' },
   writing:   { en: 'Writing',   pl: 'Pisanie',   emoji: '✍️', color: '#d98a1c', soft: '#fdf1dc', tip: 'Start with a capital letter. End with a full stop.', tipPl: 'Zacznij wielką literą. Zakończ kropką.' }
 },
@@ -239,7 +240,7 @@ speaking: [
  { id:'sad-3', type:'picture', title:'Describe the situation', pl:'Opisz sytuację', scene:'🏢 💻 ☕ 👩‍💼 👨‍💼 📊',
    prompts:['Describe what you can see.','What do you think the people are talking about?','Do you prefer working from home or in an office? Why?','What makes a good workplace?'], frames:['In the picture I can see…','It looks like they are…','They might be discussing…','Personally, I prefer… because…','For me, a good workplace is…'], seconds:90 },
  { id:'sad-4', type:'repeat', title:'Polite requests', pl:'Uprzejme prośby', items:['Would you mind opening the window?','Could I possibly leave a bit earlier today?','I was wondering if you could help me.','Do you think you could call me back later?'] },
- { id:'sad-5', type:'minimal', title:'Sounds Poles mix up', pl:'Dźwięki, które mylą Polacy', items:[['ship','sheep','🚢','🐑'],['think','sink','💭','🚰'],['live','leave','🏠','🚪'],['work','walk','💼','🚶']] }
+ { id:'sad-5', type:'minimal', title:'Sounds that are easy to mix up', pl:'Dźwięki, które łatwo pomylić', items:[['ship','sheep','🚢','🐑'],['think','sink','💭','🚰'],['live','leave','🏠','🚪'],['work','walk','💼','🚶']] }
 ],
 writing: [
  { id:'wad-1', type:'fix', title:'Typical mistakes of adult learners', pl:'Typowe błędy dorosłych',
@@ -253,11 +254,65 @@ writing: [
    frames:['Hi …,','I\'m sorry, but I won\'t be able to…','The reason is that…','Would … at … work for you?','Could you let me know if…?','Best regards,'], words:['sorry','would','could you'],
    model:'Hi Mark,\nI\'m sorry, but I won\'t be able to make our meeting on Thursday. The reason is that I have to visit a client in Kraków that day. Would Friday at 10 a.m. work for you instead? Could you let me know if that suits you?\nBest regards,\nEwa' }
 ]
+},
+/* ============================== C1 (ADVANCED) ============================== */
+c1: {
+reading: [
+ { id:'rc1-1', type:'story', title:'The four-day week', pl:'Czterodniowy tydzień pracy',
+   text:['When a software company in Manchester switched to a four-day week, few of its managers expected the experiment to last. Productivity, they assumed, would inevitably suffer if staff spent twenty per cent less time at their desks.','Six months later, the figures told a different story. Output had remained broadly stable, sick days had fallen sharply, and the firm found it considerably easier to attract experienced applicants.','Not everyone was convinced, however. Some employees admitted that cramming five days of work into four left them exhausted by Thursday evening, and customers occasionally complained that nobody answered the phone on Fridays. The company has since adopted a compromise: a rota that keeps a small team available every weekday.'],
+   gloss:{switched:'przeszła',inevitably:'nieuchronnie',assumed:'zakładali',output:'wydajność','broadly stable':'w zasadzie stabilna',sharply:'gwałtownie',considerably:'znacznie',applicants:'kandydaci',convinced:'przekonani',cramming:'upychanie',exhausted:'wyczerpani',occasionally:'od czasu do czasu',compromise:'kompromis',rota:'grafik dyżurów'},
+   q:[['What did most managers expect at first?',['Productivity would drop.','Staff would leave the company.','Customers would be happier.'],0],['What happened to sick days?',['They stayed the same.','They fell significantly.','They doubled.'],1],['What was one downside for employees?',['lower salaries','feeling exhausted by Thursday','longer commutes'],1],['How did the company solve the Friday problem?',['It hired new staff for Fridays.','It returned to a five-day week.','A small team works on a rota every weekday.'],2]] },
+ { id:'rc1-2', type:'match', title:'Idioms at work', pl:'Idiomy w pracy', pairs:[['to cut corners','iść na skróty (kosztem jakości)'],['to be on the same page','zgadzać się, mieć ten sam obraz sytuacji'],['to touch base','krótko się skontaktować'],['a ballpark figure','przybliżona kwota'],['to go the extra mile','dać z siebie więcej, niż trzeba'],['to call it a day','skończyć na dziś']] },
+ { id:'rc1-3', type:'tf', title:'Remote work policy', pl:'Zasady pracy zdalnej',
+   text:'With effect from 1 March, employees may work remotely for up to three days per week, subject to their line manager\'s approval. Core hours, during which all staff are expected to be available online, are 10 a.m. to 3 p.m. Requests to work from abroad must be submitted at least four weeks in advance and will be assessed individually, as they may have tax implications. Equipment provided by the company remains its property and must be returned upon leaving.',
+   items:[['Staff can work from home on any day without asking.',false],['Everyone should be available online between 10 and 3.',true],['Working from another country needs to be requested a month ahead.',true],['Employees may keep company laptops when they leave.',false],['Working abroad can have tax consequences.',true]] },
+ { id:'rc1-4', type:'gap', title:'A formal complaint', pl:'Formalna reklamacja',
+   text:'Dear Sir or Madam, I am writing to express my [dissatisfaction] with the service I received on 12 May. [Despite] having booked a quiet room well in advance, I was given one directly above the bar. When I raised the [issue] at reception, I was told that nothing could be done. I would therefore be grateful if you could [refund] the cost of the first night. I look forward to your prompt [response]. Yours faithfully, Joanna Wiśniewska',
+   extra:['although','problem','answer'] },
+ { id:'rc1-5', type:'order', title:'Building an argument', pl:'Budowanie argumentacji', intro:'Put the paragraph in a logical order. / Ułóż akapit w logicznej kolejności.',
+   items:['Many cities are considering banning private cars from their centres.','Supporters argue that this would significantly reduce air pollution.','Moreover, pedestrian zones tend to make streets safer and more pleasant.','On the other hand, local businesses fear losing customers who arrive by car.','Nevertheless, evidence from cities such as Oslo suggests these fears are often exaggerated.','On balance, a gradual ban seems the most sensible approach.'] }
+],
+listening: [
+ { id:'lc1-1', type:'lmcq', title:'A tricky negotiation', pl:'Trudne negocjacje',
+   script:[['Client','I\'ll be honest with you: your quote is considerably higher than we anticipated.'],['Supplier','I understand. Bear in mind, though, that it includes installation and two years of support.'],['Client','Even so, we\'d need at least a ten per cent reduction to get this past our finance team.'],['Supplier','Ten per cent is a stretch. I could go as far as seven if you commit to a three-year contract.'],['Client','Three years is a long time. Could we meet in the middle: eight per cent and a two-year contract?'],['Supplier','Let me run it by my manager, but I think we can make that work.']],
+   q:[['Why is the client unhappy?',['The delivery is late.','The price is higher than expected.','The product is faulty.'],1],['What does the quote include?',['installation and support','free training','a discount'],0],['What does the supplier first offer?',['ten per cent off','seven per cent off for a longer contract','free installation'],1],['How does the conversation end?',['They cancel the deal.','The supplier will check a compromise with his manager.','The client signs a three-year contract.'],1]] },
+ { id:'lc1-2', type:'ltf', title:'A podcast about sleep', pl:'Podcast o śnie',
+   script:'Most of us treat sleep as something we can cut back on when life gets busy. Yet researchers now believe that consistently sleeping fewer than six hours a night can affect memory, mood and even the immune system. Interestingly, it is not only the amount of sleep that matters but its regularity: going to bed at roughly the same time every night appears to be just as important. Experts also warn that catching up at the weekend only partly compensates for a sleep debt built up during the week.',
+   items:[['Short sleep may weaken the immune system.',true],['Only the number of hours matters.',false],['A regular bedtime is described as important.',true],['Sleeping longer at weekends fully solves the problem.',false]] },
+ { id:'lc1-3', type:'dict', title:'Advanced dictation', pl:'Dyktando zaawansowane', items:['Had I known about the delay, I would have taken an earlier train.','The proposal was rejected on the grounds that it was too expensive.','Not only did she finish the report, but she also presented it to the board.','It is widely believed that the policy will be reversed.'] },
+ { id:'lc1-4', type:'pick', title:'What do they mean?', pl:'Co mają na myśli?',
+   items:[{say:'I\'m not saying it\'s a bad idea, I\'m just not sure the timing is right.',a:'They have doubts about when.',opts:['They have doubts about when.','They think it\'s a terrible idea.','They agree completely.']},{say:'Well, that went about as well as I expected.',a:'It went badly.',opts:['It went brilliantly.','It went badly.','It hasn\'t happened yet.']},{say:'I\'d rather we didn\'t mention this to the client just yet.',a:'Keep it quiet for now.',opts:['Tell the client today.','Keep it quiet for now.','Cancel the project.']},{say:'You couldn\'t have chosen a better moment to call.',a:'The timing is perfect.',opts:['The timing is perfect.','Please call later.','The call is unwelcome.']},{say:'I could have sworn I left my keys on the table.',a:'They\'re surprised the keys aren\'t there.',opts:['They\'re surprised the keys aren\'t there.','They\'re promising something.','They found the keys.']}] },
+ { id:'lc1-5', type:'lorder', title:'A start-up story', pl:'Historia start-upu',
+   script:'Ania first came up with the idea while waiting for a delayed train. Back home, she spent several months researching the market before quitting her job. She then persuaded two former colleagues to join her, and together they built a simple prototype. After a disappointing first year, they changed their strategy completely. Eventually, an investor offered to fund their expansion abroad.',
+   items:['She came up with the idea','She researched the market','She quit her job','Two colleagues joined her','They built a prototype','They changed their strategy','An investor funded them'] }
+],
+speaking: [
+ { id:'sc1-1', type:'challenge', title:'Discuss and defend', pl:'Dyskutuj i broń zdania', seconds:90,
+   qs:['Should social media companies be responsible for what their users post?','Is it better to be a specialist or a generalist in today\'s job market?','How has technology changed the way people form friendships?','Would you support a law limiting working hours to 35 per week?'], frames:['From my point of view…','There\'s a strong case for… however…','It largely depends on…','One could argue that…','All things considered, I\'d say…'] },
+ { id:'sc1-2', type:'roleplay', title:'Handling a difficult client', pl:'Rozmowa z trudnym klientem', you:'B',
+   lines:[['A','This is the third time the delivery has been late. Frankly, I\'m running out of patience.'],['B','I completely understand your frustration, and I apologise for the inconvenience.'],['A','Apologies don\'t help me. My customers are waiting.'],['B','You\'re right. I\'ll personally make sure the order is dispatched today.'],['A','And what guarantee do I have that this won\'t happen again?'],['B','I\'ll arrange a priority service for your account at no extra cost.'],['A','Fine. But if it happens again, we\'ll have to reconsider our contract.'],['B','That\'s fair. I\'ll keep you updated every step of the way.']] },
+ { id:'sc1-3', type:'picture', title:'City of the future', pl:'Miasto przyszłości', scene:'🏙️ 🚲 🌳 🚇 ☀️ 🏗️',
+   prompts:['Describe how this city might look in 2050.','What problems could this kind of city solve?','What might residents miss about cities today?','Would you like to live there? Justify your answer.'], frames:['I imagine that by 2050…','This could go a long way towards solving…','On the downside, people might miss…','What appeals to me most is…','I\'m in two minds about…'], seconds:120 },
+ { id:'sc1-4', type:'repeat', title:'Diplomatic language', pl:'Język dyplomatyczny', items:['I see where you\'re coming from, but I\'m not entirely convinced.','Would it be possible to revisit this next week?','With all due respect, I think we may have overlooked something.','I wonder whether we could look at it from a different angle.'] },
+ { id:'sc1-5', type:'minimal', title:'Tricky sound pairs', pl:'Podchwytliwe pary dźwięków', items:[['desert','dessert','🏜️','🍰'],['pull','pool','🚪','🏊'],['full','fool','🍽️','🤡'],['thin','tin','🧍','🥫']] }
+],
+writing: [
+ { id:'wc1-1', type:'fix', title:'Advanced grammar traps', pl:'Pułapki gramatyczne na poziomie C1',
+   items:[['Hardly I had arrived when the phone rang.','Hardly had I arrived when the phone rang.','After "hardly" at the start, use inversion.'],['I suggest you to apply early.','I suggest that you apply early.','suggest + (that) + subject + verb, not "to".'],['It\'s high time we start the meeting.','It\'s high time we started the meeting.','"It\'s high time" + past simple.'],['Despite of the rain, we went out.','Despite the rain, we went out.','"despite" without "of" (or: in spite of).'],['If I would have known, I would have come.','If I had known, I would have come.','Third conditional: if + past perfect.']] },
+ { id:'wc1-2', type:'unscramble', title:'Inversion for emphasis', pl:'Inwersja dla podkreślenia', items:['Never have I seen such a beautiful view.','Not only is it cheaper, but it is faster too.','Rarely do we get the chance to travel abroad.','Only later did I realise my mistake.','Under no circumstances should you share your password.'] },
+ { id:'wc1-3', type:'wgap', title:'Collocations', pl:'Kolokacje', hint:'Write the missing word. / Wpisz brakujące słowo.',
+   items:[['We need to ___ a decision by Friday.','make|reach|take'],['She ___ a lot of attention to detail.','pays|paid'],['The new law will ___ into effect next year.','come'],['He ___ a strong argument against the plan.','made|put|presented'],['Let\'s ___ this issue at the next meeting.','raise|address|discuss']] },
+ { id:'wc1-4', type:'spell', title:'Commonly misspelt words', pl:'Słowa, w których łatwo o błąd', items:[['🤝','commitment'],['🏆','achievement'],['🔍','occurrence'],['📜','guarantee'],['🧠','conscientious'],['🏛️','government']] },
+ { id:'wc1-5', type:'guided', title:'Opinion essay: working from home', pl:'Rozprawka: praca zdalna', min:120,
+   prompt:'Write an opinion essay: "Working from home does more harm than good." Introduce the topic, give arguments for and against, and state your opinion with a clear conclusion.', promptPl:'Napisz rozprawkę: „Praca z domu przynosi więcej szkody niż pożytku.” Wprowadź temat, podaj argumenty za i przeciw i przedstaw swoją opinię z jasnym zakończeniem.',
+   frames:['In recent years, …','It is often argued that…','On the one hand, …','On the other hand, …','Furthermore, …','In my view, …','To sum up, …'], words:['however','furthermore','in my view'],
+   model:'In recent years, working from home has become common in many industries. It is often argued that it isolates employees and blurs the line between work and private life.\nOn the one hand, people who work remotely may feel lonely, and some find it difficult to switch off in the evening. Furthermore, younger staff can miss out on learning from experienced colleagues.\nOn the other hand, remote work saves hours of commuting, reduces stress and allows people to organise their day more flexibly. However, this only works when companies set clear rules and keep teams in touch.\nIn my view, working from home does more good than harm, provided that it is combined with regular time in the office. To sum up, the best solution seems to be a balance between the two.' }
+]
 }
 },
 parentTips: {
   reading: ['Poproś dziecko, by przeczytało Ci na głos jeden akapit: nawet jeśli nie znasz angielskiego, chwal za wysiłek, nie za perfekcję.','Zapytaj po polsku: „O czym był ten tekst?”. Opowiadanie po polsku też buduje rozumienie.','Przyklej w domu angielskie karteczki: door, window, fridge.'],
-  listening: ['Włączajcie angielskie piosenki lub bajki w aucie albo przy śniadaniu: 10 minut dziennie wystarczy.','Pozwól używać przycisku 🐢 (wolniej): to nie oszukiwanie, to budowanie pewności siebie.','Poproś dziecko, by codziennie nauczyło Cię jednego nowego słowa.'],
+  listening: ['Włączajcie angielskie piosenki lub bajki w aucie albo przy śniadaniu: 10 minut dziennie wystarczy.','Pozwól używać przycisku „Wolniej”: to nie oszukiwanie, to budowanie pewności siebie.','Poproś dziecko, by codziennie nauczyło Cię jednego nowego słowa.'],
   speaking: ['Ćwiczenia mówione najlepiej robić w cichym pokoju: mikrofon działa wtedy najlepiej.','Nigdy nie śmiej się z błędów w wymowie. Każdą próbę nagródź piątką!','Zadawaj przy obiedzie proste pytania po angielsku: „What is your favourite…?”'],
   writing: ['Sprawdzaj tylko dwie rzeczy: wielkie litery i kropki. Małe sukcesy są ważne.','Raz w tygodniu niech dziecko napisze listę zakupów po angielsku.','Wywieś udane teksty na lodówce - to ogromna motywacja.']
 }
