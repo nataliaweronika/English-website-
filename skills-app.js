@@ -47,6 +47,44 @@ function fmtDate(t) { try { return new Date(t).toLocaleDateString('pl-PL', { day
 function daysLeft(iso) { return Math.ceil((new Date(iso) - Date.now()) / 864e5); }
 function toast(t) { var el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('on'); }, 2400); }
 function copy(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('Skopiowano! · Copied!'); }).catch(function () { prompt('Skopiuj / Copy:', t); }); }
+/* line icons (one consistent set instead of emoji in the studio's menus and cards) */
+var ICO = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
+  reading: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+  listening: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  speaking: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v4"/>',
+  writing: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  parent: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  teacher: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  plans: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+  back: '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  star: '<path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  sprout: '<path d="M7 20h10"/><path d="M12 20v-8"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 12c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/>',
+  voice: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  bulb: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  chart: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  print: '<path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  pin: '<path d="M12 17v5"/><path d="M9 10.76V6h6v4.76l2 3.24H7z"/><path d="M8 3h8"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  trophy: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'
+};
+function ic(n, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || '') + '</svg>'; }
+function fillIcons(root) { $$('[data-ico]', root).forEach(function (el) { if (!el.firstChild || el.firstChild.nodeName !== 'svg') el.insertAdjacentHTML('afterbegin', ic(el.getAttribute('data-ico'))); }); }
 function starsHtml(n) { var h = ''; for (var i = 1; i <= 3; i++) h += i <= n ? '★' : '<span class="off">★</span>'; return '<span class="stars" aria-label="' + n + '/3">' + h + '</span>'; }
 function rpc(fn, body) {
   return fetch(CFG.supabase + fn, { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
@@ -269,11 +307,11 @@ function recorder() {
 var SKILLS = Object.keys(D.skills);
 function setTop() {
   var b = D.bands[P.band];
-  $('#bandChip').textContent = b.emoji + ' ' + b.name;
+  $('#bandChip').innerHTML = '<span class="lvdot" data-b="' + P.band + '"></span>' + esc(b.name) + ' <small class="hide-sm">' + b.level + '</small>';
   $('#starCount').textContent = totalStars();
   $('#streakCount').textContent = streak();
-  var label = A.kind === 'teacher' ? '👩‍🏫 ' + (A.name || 'Nauczyciel') : A.full ? '🌸 ' + (P.name || A.name || 'Pełny dostęp') : A.kind === 'expired' ? '⏳ Odnów dostęp' : '🔑 Mam kod';
-  $('#whoBtn').textContent = label;
+  var label = A.kind === 'teacher' ? ic('teacher') + esc(A.name || 'Nauczyciel') : A.full ? ic('user') + esc(P.name || A.name || 'Pełny dostęp') : A.kind === 'expired' ? ic('clock') + 'Odnów dostęp' : ic('key') + 'Mam kod';
+  $('#whoBtn').innerHTML = label;
   $$('[data-cnt]').forEach(function (c) { var st = skillStats(c.getAttribute('data-cnt')); c.textContent = st.done + '/' + st.total; c.classList.toggle('full', st.done === st.total); });
 }
 function route() {
@@ -297,17 +335,17 @@ function garden() {
 var LESSON_URL = 'mailto:rduchnatalia@gmail.com?subject=Chc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20online%201%3A1&body=Dzie%C5%84%20dobry%20Natalio%2C%0A%0Achc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20angielskiego%20online.%0A%0AD%C5%82ugo%C5%9B%C4%87%20lekcji%20%2830%20/%2045%20/%2060%20min%29%3A%0AM%C3%B3j%20poziom%20%28je%C5%9Bli%20wiem%29%3A%0ACo%20chc%C4%99%20%C4%87wiczy%C4%87%20%28rozmowa%2C%20praca%2C%20podr%C3%B3%C5%BCe%2C%20rozmowa%20o%20prac%C4%99%29%3A%0APasuj%C4%85ce%20dni%20i%20godziny%3A%0A%0APozdrawiam%2C%0A';
 function lessonCard() {
   if (P.band !== 'adult') return '';
-  return '<div class="lesson"><div class="e">📅</div><div class="tx"><b>Chcesz mówić swobodniej? Umów lekcję online</b>' +
+  return '<div class="lesson"><div class="e">' + ic('calendar') + '</div><div class="tx"><b>Chcesz mówić swobodniej? Umów lekcję online</b>' +
     '<p>Indywidualna lekcja angielskiego online (30, 45 lub 60 min): rozmowa, praca, podróże, rozmowy o pracę.</p></div>' +
     '<a class="btn" href="' + LESSON_URL + '">Chcę umówić lekcję</a>' +
-    '<a class="btn msgr" href="https://m.me/61594964039406" target="_blank" rel="noopener">💬 Messenger</a></div>';
+    '<a class="btn msgr" href="https://m.me/61594964039406" target="_blank" rel="noopener">' + ic('chat') + 'Messenger</a></div>';
 }
 var TOTAL = Object.keys(ALL).length;
 function plural(n, one, few, many) { return n === 1 ? one : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20)) ? few : many; }
 function ring(p, inner, cls, color) { return '<span class="ring' + (cls ? ' ' + cls : '') + '" style="--p:' + Math.max(0, Math.min(100, Math.round(p))) + (color ? ';--c:' + color : '') + '"><span>' + inner + '</span></span>'; }
 function showLevel(v) { var on = $('.lv.on', v); if (on) on.parentNode.scrollLeft = Math.max(0, on.offsetLeft - on.parentNode.offsetLeft - 16); }
 function levelRow() {
-  return '<div class="lvlrow"><b>Poziom</b><div class="lvls" role="group" aria-label="Poziom · Level">' + Object.keys(D.bands).map(function (k) { var x = D.bands[k]; return '<button type="button" class="lv' + (k === P.band ? ' on' : '') + '" data-band="' + k + '" aria-pressed="' + (k === P.band) + '">' + x.emoji + ' ' + x.name + ' <small>' + x.level + '</small></button>'; }).join('') + '</div></div>';
+  return '<div class="lvlrow"><b>Poziom</b><div class="lvls" role="group" aria-label="Poziom · Level">' + Object.keys(D.bands).map(function (k) { var x = D.bands[k]; return '<button type="button" class="lv' + (k === P.band ? ' on' : '') + '" data-band="' + k + '" aria-pressed="' + (k === P.band) + '">' + x.name + ' <small>' + x.level + '</small></button>'; }).join('') + '</div></div>';
 }
 /* the one activity the big "continue" button opens: homework first, then today's plan */
 function nextUp() {
@@ -319,47 +357,47 @@ function nextUp() {
 function viewHome() {
   var b = D.bands[P.band], wk = weekLog().length, name = P.name || (A.kind === 'pupil' ? A.name : ''), done = Object.keys(P.done).length;
   var h = '';
-  if (A.kind === 'expired') h += '<div class="banner warn">⏳ Twój dostęp wygasł ' + fmtDate(A.expires) + '. Darmowe ćwiczenia nadal działają. <a class="btn sm" href="#plans">Przedłuż · Renew</a></div>';
-  if (A.kind === 'preview') h += '<div class="banner info">👀 Tryb podglądu: wszystko odblokowane (strona testowa). Na wordbloom.ca obowiązują kody dostępu.</div>';
+  if (A.kind === 'expired') h += '<div class="banner warn">' + ic('clock') + 'Twój dostęp wygasł ' + fmtDate(A.expires) + '. Darmowe ćwiczenia nadal działają. <a class="btn sm" href="#plans">Przedłuż · Renew</a></div>';
+  if (A.kind === 'preview') h += '<div class="banner info">' + ic('shield') + 'Tryb podglądu: wszystko odblokowane (strona testowa). Na wordbloom.ca obowiązują kody dostępu.</div>';
 
   var nx = nextUp(), go;
-  if (nx) { var nk = D.skills[nx.skill]; go = '<button class="go" type="button" data-open="' + nx.act.id + '"><span class="gi" style="background:' + nk.soft + '">' + nk.emoji + '</span><span class="gt"><small>' + (done ? 'Kontynuuj' : 'Zacznij tutaj') + ' · ' + nk.pl + '</small><b>' + esc(nx.act.title) + '</b></span><span class="ga" aria-hidden="true">→</span></button>'; }
-  else if (!A.full) go = '<a class="go" href="#plans"><span class="gi" style="background:var(--brandsoft)">🔓</span><span class="gt"><small>Darmowe ćwiczenia zrobione</small><b>Odblokuj kolejne ćwiczenia</b></span><span class="ga" aria-hidden="true">→</span></a>';
-  else go = '<div class="go"><span class="gi" style="background:var(--oksoft)">🏆</span><span class="gt"><small>Brawo! · Well done!</small><b>Wszystko zrobione na tym poziomie</b></span></div>';
+  if (nx) { var nk = D.skills[nx.skill]; go = '<button class="go" type="button" data-open="' + nx.act.id + '"><span class="gi" style="background:' + nk.soft + ';color:' + nk.color + '">' + ic(nx.skill) + '</span><span class="gt"><small>' + (done ? 'Kontynuuj' : 'Zacznij tutaj') + ' · ' + nk.pl + '</small><b>' + esc(nx.act.title) + '</b></span><span class="ga" aria-hidden="true">' + ic('arrow') + '</span></button>'; }
+  else if (!A.full) go = '<a class="go" href="#plans"><span class="gi" style="background:var(--brandsoft);color:var(--brand2)">' + ic('lock') + '</span><span class="gt"><small>Darmowe ćwiczenia zrobione</small><b>Odblokuj kolejne ćwiczenia</b></span><span class="ga" aria-hidden="true">' + ic('arrow') + '</span></a>';
+  else go = '<div class="go"><span class="gi" style="background:var(--oksoft);color:var(--ok)">' + ic('trophy') + '</span><span class="gt"><small>Brawo! · Well done!</small><b>Wszystko zrobione na tym poziomie</b></span></div>';
 
   var acc;
-  if (A.kind === 'pupil') acc = '<span>🏫 ' + esc(A.className || 'Konto klasowe') + '</span>';
-  else if (A.kind === 'teacher') acc = '<span>👩‍🏫 Konto nauczyciela</span><a class="lnk" href="#teacher">Panel klasy →</a>';
-  else if (A.full) acc = '<span>✅ Pełny dostęp' + (A.expires ? ' do ' + fmtDate(A.expires) : '') + '</span>';
-  else acc = '<span>🆓 Wersja darmowa</span><a class="lnk solid" href="#plans">Odblokuj wszystko</a><button class="lnk" type="button" data-code>🔑 Mam kod</button>';
-  if (!name) acc += '<button class="lnk" type="button" id="setName">✏️ Jak masz na imię?</button>';
+  if (A.kind === 'pupil') acc = '<span>' + ic('teacher') + esc(A.className || 'Konto klasowe') + '</span>';
+  else if (A.kind === 'teacher') acc = '<span>' + ic('teacher') + 'Konto nauczyciela</span><a class="lnk" href="#teacher">Panel klasy →</a>';
+  else if (A.full) acc = '<span>' + ic('check') + 'Pełny dostęp' + (A.expires ? ' do ' + fmtDate(A.expires) : '') + '</span>';
+  else acc = '<span>' + ic('gift') + 'Wersja darmowa</span><a class="lnk solid" href="#plans">Odblokuj wszystko</a><button class="lnk" type="button" data-code>' + ic('key') + 'Mam kod</button>';
+  if (!name) acc += '<button class="lnk" type="button" id="setName">' + ic('writing') + 'Jak masz na imię?</button>';
 
   var left = Math.max(0, P.goal - wk);
-  h += '<div class="hx"><div class="hx-main"><div class="eyebrow">Skills Studio · ' + b.emoji + ' ' + esc(b.name) + ' · ' + b.level + '</div>' +
-    '<h1>' + (name ? 'Cześć, ' + esc(name) + '! 👋' : 'Cześć! Gotowy/a? 👋') + '</h1>' +
+  h += '<div class="hx"><div class="hx-main"><div class="eyebrow">Skills Studio · ' + esc(b.name) + ' · ' + b.level + '</div>' +
+    '<h1>' + (name ? 'Cześć, ' + esc(name) + '!' : 'Cześć! Gotowy/a?') + '</h1>' +
     '<p class="sub">Czytaj, słuchaj, mów i pisz po angielsku: po 5 minut dziennie.<small lang="en">Read, listen, speak and write in English: five minutes a day.</small></p>' +
     go + '<div class="acc">' + acc + '</div></div>' +
     '<div class="card hx-side"><div class="goal">' + ring(wk / P.goal * 100, '<b>' + wk + '/' + P.goal + '</b><small>tydzień</small>') +
-    '<div><h3>🎯 Cel tygodnia</h3><p class="pl">' + (left ? 'Jeszcze ' + left + ' ' + plural(left, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń') + ' do celu.<br><span lang="en">' + left + ' to go this week.</span>' : 'Cel osiągnięty! 🎉<br><span lang="en">Weekly goal reached.</span>') + '</p></div></div>' +
-    '<div class="minis"><div><b>' + totalStars() + '</b><small>⭐ gwiazdki</small></div><div><b>' + streak() + '</b><small>🔥 dni z rzędu</small></div><div><b>' + done + '</b><small>🌸 kwiatki</small></div></div>' +
+    '<div><h3>Cel tygodnia</h3><p class="pl">' + (left ? 'Jeszcze ' + left + ' ' + plural(left, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń') + ' do celu.<br><span lang="en">' + left + ' to go this week.</span>' : 'Cel osiągnięty!<br><span lang="en">Weekly goal reached.</span>') + '</p></div></div>' +
+    '<div class="minis"><div class="m-star">' + ic('star') + '<b>' + totalStars() + '</b><small>gwiazdki</small></div><div class="m-fire">' + ic('flame') + '<b>' + streak() + '</b><small>dni z rzędu</small></div><div class="m-flower">' + ic('sprout') + '<b>' + done + '</b><small>kwiatki</small></div></div>' +
     '<div class="garden2' + (done ? '' : ' empty') + '" aria-label="Twój ogród">' + garden() + '</div></div></div>';
   h += levelRow();
 
   if (A.assignment && A.assignment.ids && A.assignment.ids.length) {
-    h += '<div class="card assign" style="margin-top:22px"><div class="eyebrow" style="color:#9a5b00">📌 Zadanie od nauczyciela · Homework</div>' + (A.assignment.note ? '<p style="margin:6px 0 10px"><b>' + esc(A.assignment.note) + '</b></p>' : '') + '<div class="today">' +
+    h += '<div class="card assign" style="margin-top:22px"><div class="eyebrow" style="color:#9a5b00">' + ic('pin') + ' Zadanie od nauczyciela · Homework</div>' + (A.assignment.note ? '<p style="margin:6px 0 10px"><b>' + esc(A.assignment.note) + '</b></p>' : '') + '<div class="today">' +
       A.assignment.ids.filter(function (id) { return ALL[id]; }).map(function (id) { return todoRow(ALL[id].act, ALL[id].skill); }).join('') + '</div></div>';
   }
 
   h += '<div class="sec"><div class="sech"><div><h2>Twój plan na dziś <span class="en" lang="en">· Today</span></h2><p>Jedno ćwiczenie z każdej umiejętności, krok po kroku.</p></div></div><div class="steps">' + SKILLS.map(function (s, i) {
-    var k = D.skills[s], a = nextFor(s), st = skillStats(s), sty = ' style="--c:' + k.color + '"', n = '<span class="n">' + (i + 1) + ' · ' + k.emoji + ' ' + k.pl + '</span>';
-    if (a) { var t = D.types[a.type]; return '<button type="button" class="step" data-open="' + a.id + '"' + sty + '><span class="tx">' + n + '<b>' + esc(a.title) + '</b><small>' + t[1] + ' <span lang="en">· ' + t[0] + '</span></small></span><span class="st"><i>Start →</i></span></button>'; }
-    if (st.done === st.total) return '<a class="step done" href="#' + s + '"' + sty + '><span class="tx">' + n + '<b>Wszystko zrobione</b><small>' + st.done + '/' + st.total + ' ćwiczeń</small></span><span class="st"><i>✓ Gotowe</i></span></a>';
-    return '<a class="step lockd" href="#plans"' + sty + '><span class="tx">' + n + '<b>Kolejne ćwiczenia w pełnej wersji</b><small>' + st.done + '/' + st.total + ' zrobione</small></span><span class="st"><i>🔒 Odblokuj</i></span></a>';
+    var k = D.skills[s], a = nextFor(s), st = skillStats(s), sty = ' style="--c:' + k.color + '"', n = '<span class="n"><span class="sn">' + ic(s) + '</span>' + k.pl + '<em>' + (i + 1) + '/4</em></span>';
+    if (a) { var t = D.types[a.type]; return '<button type="button" class="step" data-open="' + a.id + '"' + sty + '><span class="tx">' + n + '<b>' + esc(a.title) + '</b><small>' + t[1] + ' <span lang="en">· ' + t[0] + '</span></small></span><span class="st"><i>Start ' + ic('arrow') + '</i></span></button>'; }
+    if (st.done === st.total) return '<a class="step done" href="#' + s + '"' + sty + '><span class="tx">' + n + '<b>Wszystko zrobione</b><small>' + st.done + '/' + st.total + ' ćwiczeń</small></span><span class="st"><i>' + ic('check') + 'Gotowe</i></span></a>';
+    return '<a class="step lockd" href="#plans"' + sty + '><span class="tx">' + n + '<b>Kolejne ćwiczenia w pełnej wersji</b><small>' + st.done + '/' + st.total + ' zrobione</small></span><span class="st"><i>' + ic('lock') + 'Odblokuj</i></span></a>';
   }).join('') + '</div></div>';
 
   h += '<div class="sec"><div class="sech"><h2>Umiejętności <span class="en" lang="en">· Skills</span></h2></div><div class="sk4">' + SKILLS.map(function (s) {
     var k = D.skills[s], st = skillStats(s), a = nextFor(s);
-    return '<a class="skc" href="#' + s + '">' + ring(st.done / st.total * 100, k.emoji, 'sm', k.color) + '<div class="tx"><h3>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h3><div class="meta">' + st.done + ' / ' + st.total + ' ćwiczeń' + (st.avg != null ? ' · średnio ' + Math.round(st.avg * 100) + '%' : '') + '</div>' + (a ? '<div class="nx">Dalej: ' + esc(a.title) + '</div>' : '') + '</div><span class="chev" aria-hidden="true">→</span></a>';
+    return '<a class="skc" href="#' + s + '" style="--c:' + k.color + ';--soft:' + k.soft + '">' + ring(st.done / st.total * 100, ic(s), 'sm', k.color) + '<div class="tx"><h3>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h3><div class="meta">' + st.done + ' / ' + st.total + ' ćwiczeń' + (st.avg != null ? ' · średnio ' + Math.round(st.avg * 100) + '%' : '') + '</div>' + (a ? '<div class="nx">Dalej: ' + esc(a.title) + '</div>' : '') + '</div><span class="chev" aria-hidden="true">' + ic('arrow') + '</span></a>';
   }).join('') + '</div></div>';
   h += lessonCard();
 
@@ -371,28 +409,29 @@ function viewHome() {
 }
 function todoRow(a, s) {
   var k = D.skills[s], d = P.done[a.id], t = D.types[a.type];
-  return '<button class="todo' + (d ? ' done' : '') + '" data-open="' + a.id + '"><span class="ic" style="background:' + k.soft + '">' + k.emoji + '</span><span><b>' + esc(a.title) + '</b><small class="pl">' + k.pl + ' · ' + t[1] + ' <span lang="en">· ' + t[0] + '</span></small></span><span class="chev">' + (d ? starsHtml(d.stars) : canOpen(a.id) ? '→' : '🔒') + '</span></button>';
+  return '<button class="todo' + (d ? ' done' : '') + '" data-open="' + a.id + '"><span class="ic" style="background:' + k.soft + ';color:' + k.color + '">' + ic(s) + '</span><span><b>' + esc(a.title) + '</b><small class="pl">' + k.pl + ' · ' + t[1] + ' <span lang="en">· ' + t[0] + '</span></small></span><span class="chev">' + (d ? starsHtml(d.stars) : canOpen(a.id) ? ic('arrow') : ic('lock')) + '</span></button>';
 }
 function bindTodos(root) { $$('[data-open]', root).forEach(function (b) { b.onclick = function () { openAct(b.getAttribute('data-open')); }; }); $$('[data-code]', root).forEach(function (b) { b.onclick = codeModal; }); }
 function askName() {
-  openModal('<h2>Jak masz na imię? ✏️</h2><p class="pl">What\'s your name?</p><form id="nmF"><input class="field" id="nm" maxlength="30" value="' + esc(P.name) + '" placeholder="np. Ola"><button class="btn big" style="width:100%;margin-top:12px">Zapisz · Save</button></form>');
+  openModal('<h2>Jak masz na imię?</h2><p class="pl">What\'s your name?</p><form id="nmF"><input class="field" id="nm" maxlength="30" value="' + esc(P.name) + '" placeholder="np. Ola"><button class="btn big" style="width:100%;margin-top:12px">Zapisz · Save</button></form>');
   $('#nm').focus(); $('#nmF').onsubmit = function (e) { e.preventDefault(); P.name = $('#nm').value.trim(); save(); closeModal(); refresh(); };
 }
 
 function viewSkill(s) {
   var k = D.skills[s], list = D.activities[P.band][s], st = skillStats(s), b = D.bands[P.band], cv = '--c:' + k.color + ';--soft:' + k.soft;
   var nextId = null; for (var j = 0; j < list.length; j++) if (!P.done[list[j].id] && canOpen(list[j].id)) { nextId = list[j].id; break; }
-  var h = '<div class="shd" style="' + cv + '"><div class="ic">' + k.emoji + '</div><div class="tx"><div class="eyebrow" style="color:' + k.color + '">' + b.emoji + ' ' + b.name + ' · ' + b.level + '</div><h1>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h1><p class="tip">💡 ' + k.tipPl + '<small lang="en">' + k.tip + '</small></p></div>' +
+  var h = '<div class="shd" style="' + cv + '"><div class="ic">' + ic(s) + '</div><div class="tx"><div class="eyebrow" style="color:' + k.color + '">' + b.name + ' · ' + b.level + '</div><h1>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h1><p class="tip">' + ic('bulb') + '<span>' + k.tipPl + '<small lang="en">' + k.tip + '</small></span></p></div>' +
     ring(st.done / st.total * 100, '<b>' + st.done + '/' + st.total + '</b><small>zrobione</small>', '', k.color) + '</div>';
   h += levelRow();
-  h += '<ol class="path">' + list.map(function (a, i) {
+  h += '<div class="sech pathh"><div><h2>Ćwiczenia <span class="en" lang="en">· Activities</span></h2><p>' + st.done + ' z ' + st.total + ' zrobione' + (st.avg != null ? ' · średni wynik ' + Math.round(st.avg * 100) + '%' : '') + '</p></div><div class="pbar" style="' + cv + '"><i style="width:' + Math.round(st.done / st.total * 100) + '%"></i></div></div>';
+  h += '<ol class="path" style="' + cv + '">' + list.map(function (a, i) {
     var t = D.types[a.type], d = P.done[a.id], open = canOpen(a.id), assigned = A.assignment && A.assignment.ids && A.assignment.ids.indexOf(a.id) > -1;
     var cls = d ? ' done' : !open ? ' locked' : a.id === nextId ? ' next' : '';
-    var badge = assigned ? '<span class="badge task">📌 zadanie</span>' : !A.full && i === 0 ? '<span class="badge free">Za darmo</span>' : '';
-    var cta = !open ? 'Pełna wersja' : d ? '↻ Powtórz' : 'Start →';
-    return '<li><button type="button" class="pi' + cls + '" data-open="' + a.id + '" style="' + cv + '"><span class="nd">' + (d ? '✓' : !open ? '🔒' : i + 1) + '</span><span class="tx"><span class="ty">' + t[1] + ' <span lang="en">· ' + t[0] + '</span></span><h3>' + esc(a.title) + '</h3><span class="pl sub">' + esc(a.pl || '') + '</span></span><span class="rt">' + (badge || (d ? starsHtml(d.stars) : '')) + '<span class="cta">' + cta + '</span></span></button></li>';
+    var badge = assigned ? '<span class="badge task">' + ic('pin') + 'zadanie</span>' : !A.full && i === 0 ? '<span class="badge free">Za darmo</span>' : '';
+    var cta = !open ? ic('lock') + 'Pełna wersja' : d ? ic('refresh') + 'Powtórz' : 'Start' + ic('arrow');
+    return '<li' + (d ? ' class="dn"' : '') + '><button type="button" class="pi' + cls + '" data-open="' + a.id + '" style="' + cv + '"><span class="nd">' + (d ? ic('check') : !open ? ic('lock') : i + 1) + '</span><span class="tx"><span class="ty">' + t[1] + ' <span lang="en">· ' + t[0] + '</span></span><h3>' + esc(a.title) + '</h3><span class="pl sub">' + esc(a.pl || '') + '</span></span><span class="rt">' + (badge || (d ? starsHtml(d.stars) : '')) + '<span class="cta">' + cta + '</span></span></button></li>';
   }).join('') + '</ol>';
-  if (!A.full) { var nb = Object.keys(D.bands).length; h += '<div class="unlock"><div><h3>Odblokuj wszystkie ćwiczenia</h3><div class="pl">' + TOTAL + ' interaktywnych ćwiczeń · ' + nb + ' ' + plural(nb, 'poziom', 'poziomy', 'poziomów') + ' · od ' + CFG.plans['uczen-1m'].price + ' zł / miesiąc</div></div><div class="row"><button class="btn light" type="button" data-code>🔑 Mam kod</button><a class="btn" href="#plans">Zobacz plany</a></div></div>'; }
+  if (!A.full) { var nb = Object.keys(D.bands).length; h += '<div class="unlock"><div><h3>Odblokuj wszystkie ćwiczenia</h3><div class="pl">' + TOTAL + ' interaktywnych ćwiczeń · ' + nb + ' ' + plural(nb, 'poziom', 'poziomy', 'poziomów') + ' · od ' + CFG.plans['uczen-1m'].price + ' zł / miesiąc</div></div><div class="row"><button class="btn light" type="button" data-code>' + ic('key') + 'Mam kod</button><a class="btn" href="#plans">Zobacz plany</a></div></div>'; }
   h += lessonCard();
   $('#v-skill').innerHTML = h;
   bindTodos($('#v-skill')); showLevel($('#v-skill'));
@@ -403,26 +442,26 @@ function viewParent() {
   var wk = weekLog(), mins = Math.round(wk.reduce(function (a, l) { return a + (l.secs || 0); }, 0) / 60), name = P.name || 'Twoje dziecko';
   var weakest = null; SKILLS.forEach(function (s) { var st = skillStats(s); var v = st.avg == null ? -1 : st.avg + st.done / 20; if (weakest == null || v < weakest.v) weakest = { s: s, v: v }; });
   var ws = D.skills[weakest.s];
-  var h = '<div class="eyebrow">👪 Kącik rodzica · Parent corner</div><h1 style="font-size:36px;margin:6px 0 4px">Postępy: ' + esc(name) + '</h1><p class="pl" style="margin:0 0 16px">Wszystko w jednym miejscu, po polsku. Nie musisz znać angielskiego, żeby pomagać. · Everything in one place.</p>';
+  var h = '<div class="eyebrow">Kącik rodzica · Parent corner</div><h1 style="font-size:36px;margin:6px 0 4px">Postępy: ' + esc(name) + '</h1><p class="pl" style="margin:0 0 16px">Wszystko w jednym miejscu, po polsku. Nie musisz znać angielskiego, żeby pomagać. · Everything in one place.</p>';
   h += '<div class="banner info noprint">' + accessLine() + '</div>';
-  h += '<div class="grid g4"><div class="stat"><b>' + wk.length + '</b><span>ćwiczeń w tym tygodniu</span></div><div class="stat"><b>' + (mins < 1 && wk.length ? '<1' : mins) + '</b><span>minut nauki (7 dni)</span></div><div class="stat"><b>' + totalStars() + '</b><span>⭐ gwiazdek</span></div><div class="stat"><b>' + streak() + '</b><span>🔥 dni z rzędu</span></div></div>';
-  h += '<div class="grid g2" style="margin-top:16px;align-items:start"><div class="card"><h3 style="font-size:22px">🎯 Cel tygodnia</h3><p class="pl">Ile ćwiczeń tygodniowo? Zalecamy 5 (ok. 5-10 minut dziennie).</p><div class="seg noprint" style="margin:8px 0 12px">' + [3, 5, 7, 10].map(function (g) { return '<button data-goal="' + g + '" class="' + (P.goal === g ? 'on' : '') + '">' + g + '</button>'; }).join('') + '</div>' +
-    '<div class="bar"><i style="width:' + Math.min(100, wk.length / P.goal * 100) + '%;background:var(--ok)"></i></div><p style="margin:8px 0 0;font-weight:700">' + wk.length + ' z ' + P.goal + (wk.length >= P.goal ? ' - cel osiągnięty! 🎉 Pochwal dziecko!' : '') + '</p></div>' +
-    '<div class="card"><h3 style="font-size:22px">💡 Co dalej?</h3><p>Warto teraz poćwiczyć: <b>' + ws.emoji + ' ' + ws.pl + '</b> (' + ws.en + ').</p><ul style="padding-left:18px;margin:8px 0 0">' + D.parentTips[weakest.s].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></div>';
-  h += '<div class="card" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:12px">Umiejętności · Skills <small class="pl">(' + D.bands[P.band].name + ')</small></h3><div class="grid g2">' + SKILLS.map(function (s) {
+  h += '<div class="grid g4"><div class="stat"><b>' + wk.length + '</b><span>ćwiczeń w tym tygodniu</span></div><div class="stat"><b>' + (mins < 1 && wk.length ? '<1' : mins) + '</b><span>minut nauki (7 dni)</span></div><div class="stat"><b>' + totalStars() + '</b><span>gwiazdek</span></div><div class="stat"><b>' + streak() + '</b><span>dni z rzędu</span></div></div>';
+  h += '<div class="grid g2" style="margin-top:16px;align-items:start"><div class="card"><h3 class="ch">' + ic('target') + 'Cel tygodnia</h3><p class="pl">Ile ćwiczeń tygodniowo? Zalecamy 5 (ok. 5-10 minut dziennie).</p><div class="seg noprint" style="margin:8px 0 12px">' + [3, 5, 7, 10].map(function (g) { return '<button data-goal="' + g + '" class="' + (P.goal === g ? 'on' : '') + '">' + g + '</button>'; }).join('') + '</div>' +
+    '<div class="bar"><i style="width:' + Math.min(100, wk.length / P.goal * 100) + '%;background:var(--ok)"></i></div><p style="margin:8px 0 0;font-weight:700">' + wk.length + ' z ' + P.goal + (wk.length >= P.goal ? ': cel osiągnięty! Pochwal dziecko!' : '') + '</p></div>' +
+    '<div class="card"><h3 class="ch">' + ic('bulb') + 'Co dalej?</h3><p>Warto teraz poćwiczyć: <b>' + ws.pl + '</b> (' + ws.en + ').</p><ul style="padding-left:18px;margin:8px 0 0">' + D.parentTips[weakest.s].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div></div>';
+  h += '<div class="card" style="margin-top:16px"><h3 class="ch">' + ic('chart') + 'Umiejętności <span class="pl">· Skills</span> <small class="pl">(' + D.bands[P.band].name + ')</small></h3><div class="grid g2">' + SKILLS.map(function (s) {
     var k = D.skills[s], st = skillStats(s);
-    return '<div><div class="row" style="justify-content:space-between"><b>' + k.emoji + ' ' + k.pl + ' <span class="pl">' + k.en + '</span></b><span class="pl">' + st.done + '/' + st.total + (st.avg != null ? ' · śr. wynik ' + Math.round(st.avg * 100) + '%' : '') + '</span></div><div class="bar" style="margin-top:6px"><i style="width:' + (st.done / st.total * 100) + '%;background:' + k.color + '"></i></div></div>';
+    return '<div><div class="row" style="justify-content:space-between"><b class="skl" style="color:' + k.color + '">' + ic(s) + '<span>' + k.pl + '</span>' + ' <span class="pl">' + k.en + '</span></b><span class="pl">' + st.done + '/' + st.total + (st.avg != null ? ' · śr. wynik ' + Math.round(st.avg * 100) + '%' : '') + '</span></div><div class="bar" style="margin-top:6px"><i style="width:' + (st.done / st.total * 100) + '%;background:' + k.color + '"></i></div></div>';
   }).join('') + '</div></div>';
   var recent = P.log.slice(-12).reverse();
-  h += '<div class="card" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">Ostatnie ćwiczenia</h3>' + (recent.length ? '<div class="tablewrap"><table class="rep"><tr><th>Data</th><th>Umiejętność</th><th>Ćwiczenie</th><th>Wynik</th></tr>' + recent.map(function (l) {
+  h += '<div class="card" style="margin-top:16px"><h3 class="ch">' + ic('clock') + 'Ostatnie ćwiczenia</h3>' + (recent.length ? '<div class="tablewrap"><table class="rep"><tr><th>Data</th><th>Umiejętność</th><th>Ćwiczenie</th><th>Wynik</th></tr>' + recent.map(function (l) {
     var x = ALL[l.id]; if (!x) return ''; var k = D.skills[x.skill];
-    return '<tr><td>' + fmtDate(l.at) + '</td><td>' + k.emoji + ' ' + k.pl + '</td><td><b>' + esc(x.act.title) + '</b><br><small class="pl">' + esc(x.act.pl || '') + '</small></td><td>' + starsHtml(l.stars) + ' <small class="pl">' + Math.round(l.score * 100) + '%</small></td></tr>';
+    return '<tr><td>' + fmtDate(l.at) + '</td><td><span class="skl" style="color:' + k.color + '">' + ic(x.skill) + '<span>' + k.pl + '</span></span></td><td><b>' + esc(x.act.title) + '</b><br><small class="pl">' + esc(x.act.pl || '') + '</small></td><td>' + starsHtml(l.stars) + ' <small class="pl">' + Math.round(l.score * 100) + '%</small></td></tr>';
   }).join('') + '</table></div>' : '<p class="pl">Jeszcze nic: zachęć dziecko do pierwszego ćwiczenia! Darmowe ćwiczenia są oznaczone „Za darmo”.</p>') + '</div>';
   var texts = Object.keys(P.texts);
-  if (texts.length) h += '<div class="card" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">✍️ Teksty dziecka</h3>' + texts.map(function (id) { var x = ALL[id]; return x ? '<details style="margin-bottom:8px"><summary><b>' + esc(x.act.title) + '</b> <small class="pl">' + fmtDate(P.texts[id].at) + '</small></summary><p style="white-space:pre-wrap;background:#faf9f5;border-radius:12px;padding:12px">' + esc(P.texts[id].text) + '</p></details>' : ''; }).join('') + '</div>';
-  h += '<div class="card noprint" style="margin-top:16px"><h3 style="font-size:22px;margin-bottom:10px">Jak pomagać w domu · How to help</h3><div class="grid g2">' + SKILLS.map(function (s) { var k = D.skills[s]; return '<div><b>' + k.emoji + ' ' + k.pl + '</b><ul style="padding-left:18px;margin:6px 0">' + D.parentTips[s].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></div>';
-  h += '<div class="row noprint" style="margin-top:16px"><button class="btn" id="printRep">🖨️ Drukuj raport</button><button class="btn light" id="editName">✏️ Zmień imię dziecka</button><a class="btn ghost" href="#plans">💳 Dostęp i ceny</a></div>';
-  h += '<p class="pl" style="margin-top:16px">🔒 Postępy zapisują się na tym urządzeniu. Nie zbieramy danych osobowych dziecka: w klasie nauczyciel widzi tylko imię i wyniki.</p>';
+  if (texts.length) h += '<div class="card" style="margin-top:16px"><h3 class="ch">' + ic('writing') + 'Teksty dziecka</h3>' + texts.map(function (id) { var x = ALL[id]; return x ? '<details style="margin-bottom:8px"><summary><b>' + esc(x.act.title) + '</b> <small class="pl">' + fmtDate(P.texts[id].at) + '</small></summary><p style="white-space:pre-wrap;background:#faf9f5;border-radius:12px;padding:12px">' + esc(P.texts[id].text) + '</p></details>' : ''; }).join('') + '</div>';
+  h += '<div class="card noprint" style="margin-top:16px"><h3 class="ch">' + ic('parent') + 'Jak pomagać w domu <span class="pl">· How to help</span></h3><div class="grid g2">' + SKILLS.map(function (s) { var k = D.skills[s]; return '<div><b class="skl" style="color:' + k.color + '">' + ic(s) + '<span>' + k.pl + '</span></b><ul style="padding-left:18px;margin:6px 0">' + D.parentTips[s].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></div>';
+  h += '<div class="row noprint" style="margin-top:16px"><button class="btn" id="printRep">' + ic('print') + 'Drukuj raport</button><button class="btn light" id="editName">' + ic('writing') + 'Zmień imię dziecka</button><a class="btn ghost" href="#plans">' + ic('plans') + 'Dostęp i ceny</a></div>';
+  h += '<p class="pl note">' + ic('lock') + '<span>Postępy zapisują się na tym urządzeniu. Nie zbieramy danych osobowych dziecka: w klasie nauczyciel widzi tylko imię i wyniki.</span></p>';
   var v = $('#v-parent'); v.innerHTML = h;
   $$('[data-goal]', v).forEach(function (b) { b.onclick = function () { P.goal = +b.getAttribute('data-goal'); save(); viewParent(); }; });
   $('#printRep').onclick = function () { v.classList.add('printme'); window.print(); setTimeout(function () { v.classList.remove('printme'); }, 500); };
@@ -430,38 +469,38 @@ function viewParent() {
   var cb = $('[data-code]', v); if (cb) cb.onclick = codeModal;
 }
 function accessLine() {
-  if (A.kind === 'preview') return '👀 Podgląd - wszystko odblokowane.';
-  if (A.kind === 'admin') return '🔐 Konto administratora - pełny dostęp.';
-  if (A.kind === 'client') return '✅ Pełny dostęp (kod klienta WordBloom).';
-  if (A.kind === 'pupil') return '🏫 Konto klasowe: <b>' + esc(A.className || '') + '</b>' + (A.teacher ? ' · nauczyciel: ' + esc(A.teacher) : '') + '. Dostęp zapewnia szkoła' + (A.expires ? ' do ' + fmtDate(A.expires) : '') + '.';
-  if (A.full && A.expires) { var d = daysLeft(A.expires); return '✅ Pełny dostęp do <b>' + fmtDate(A.expires) + '</b> (' + d + ' dni). ' + (d < 10 ? '<a class="btn sm" href="#plans">Przedłuż</a>' : '') + ' Bez automatycznego odnawiania.'; }
-  if (A.kind === 'expired') return '⏳ Dostęp wygasł ' + fmtDate(A.expires) + '. <a class="btn sm" href="#plans">Przedłuż</a>';
-  return '🆓 Wersja darmowa: 1 ćwiczenie w każdej umiejętności. <a class="btn sm" href="#plans">Odblokuj wszystko</a> <button class="btn sm light" data-code>🔑 Mam kod</button>';
+  if (A.kind === 'preview') return ic('shield') + 'Podgląd: wszystko odblokowane.';
+  if (A.kind === 'admin') return ic('shield') + 'Konto administratora: pełny dostęp.';
+  if (A.kind === 'client') return ic('check') + 'Pełny dostęp (kod klienta WordBloom).';
+  if (A.kind === 'pupil') return ic('teacher') + 'Konto klasowe: <b>' + esc(A.className || '') + '</b>' + (A.teacher ? ' · nauczyciel: ' + esc(A.teacher) : '') + '. Dostęp zapewnia szkoła' + (A.expires ? ' do ' + fmtDate(A.expires) : '') + '.';
+  if (A.full && A.expires) { var d = daysLeft(A.expires); return ic('check') + 'Pełny dostęp do <b>' + fmtDate(A.expires) + '</b> (' + d + ' dni). ' + (d < 10 ? '<a class="btn sm" href="#plans">Przedłuż</a>' : '') + ' Bez automatycznego odnawiania.'; }
+  if (A.kind === 'expired') return ic('clock') + 'Dostęp wygasł ' + fmtDate(A.expires) + '. <a class="btn sm" href="#plans">Przedłuż</a>';
+  return ic('gift') + 'Wersja darmowa: 1 ćwiczenie w każdej umiejętności. <a class="btn sm" href="#plans">Odblokuj wszystko</a> <button class="btn sm light" data-code>' + ic('key') + 'Mam kod</button>';
 }
 
 /* ---------- teacher ---------- */
 function viewTeacher() {
   var v = $('#v-teacher');
   if (A.kind !== 'teacher') {
-    var h = '<div class="eyebrow">👩‍🏫 Dla nauczyciela · For teachers</div><h1 style="font-size:36px;margin:6px 0 8px">Cała klasa w Skills Studio</h1><p style="max-width:640px">Kup plan klasowy, a dostaniesz <b>kod klasy</b>. Udostępnij go uczniom (np. w Librusie): każdy dołącza w 10 sekund, bez e-maili i haseł. Ty widzisz postępy całej klasy i zadajesz ćwiczenia na tydzień.</p><div class="pl">Buy a class plan, share one class code with up to ' + CFG.seats + ' pupils, follow progress and set weekly tasks.</div>';
-    h += '<div class="grid g3" style="margin-top:18px"><div class="card"><div style="font-size:34px">🔑</div><h3 style="font-size:21px;margin:6px 0">1. Kod klasy</h3><p class="pl">Po płatności od razu dostajesz kod nauczyciela i kod klasy.</p></div><div class="card"><div style="font-size:34px">📲</div><h3 style="font-size:21px;margin:6px 0">2. Uczniowie dołączają</h3><p class="pl">Wpisują kod klasy i imię: dostają własny kod do domu.</p></div><div class="card"><div style="font-size:34px">📊</div><h3 style="font-size:21px;margin:6px 0">3. Postępy i zadania</h3><p class="pl">Tabela wyników klasy, zadania tygodniowe, raport dla rodziców.</p></div></div>';
-    h += '<div class="row" style="margin-top:18px"><a class="btn big" href="#plans?teacher">Zobacz plany klasowe</a><button class="btn big light" data-code>🔑 Mam kod nauczyciela</button></div>';
-    h += '<div class="card" style="margin-top:18px"><h3 style="font-size:22px">Szkoła płaci fakturą?</h3><p class="pl" style="margin:6px 0 0">Napisz na <a href="mailto:' + CFG.contact + '?subject=WordBloom%20Skills%20Studio%20 - %20faktura">' + CFG.contact + '</a> - wystawię fakturę i przygotuję kody ręcznie.</p></div>';
+    var h = '<div class="eyebrow">Dla nauczyciela · For teachers</div><h1 style="font-size:36px;margin:6px 0 8px">Cała klasa w Skills Studio</h1><p style="max-width:640px">Kup plan klasowy, a dostaniesz <b>kod klasy</b>. Udostępnij go uczniom (np. w Librusie): każdy dołącza w 10 sekund, bez e-maili i haseł. Ty widzisz postępy całej klasy i zadajesz ćwiczenia na tydzień.</p><div class="pl">Buy a class plan, share one class code with up to ' + CFG.seats + ' pupils, follow progress and set weekly tasks.</div>';
+    h += '<div class="grid g3" style="margin-top:18px"><div class="card how"><span class="hi">' + ic('key') + '</span><h3><em>1</em>Kod klasy</h3><p class="pl">Po płatności od razu dostajesz kod nauczyciela i kod klasy.</p></div><div class="card how"><span class="hi">' + ic('phone') + '</span><h3><em>2</em>Uczniowie dołączają</h3><p class="pl">Wpisują kod klasy i imię: dostają własny kod do domu.</p></div><div class="card how"><span class="hi">' + ic('chart') + '</span><h3><em>3</em>Postępy i zadania</h3><p class="pl">Tabela wyników klasy, zadania tygodniowe, raport dla rodziców.</p></div></div>';
+    h += '<div class="row" style="margin-top:18px"><a class="btn big" href="#plans?teacher">Zobacz plany klasowe</a><button class="btn big light" data-code>' + ic('key') + 'Mam kod nauczyciela</button></div>';
+    h += '<div class="card" style="margin-top:18px"><h3 style="font-size:22px">Szkoła płaci fakturą?</h3><p class="pl" style="margin:6px 0 0">Napisz na <a href="mailto:' + CFG.contact + '?subject=WordBloom%20Skills%20Studio%20 - %20faktura">' + CFG.contact + '</a>: wystawię fakturę i przygotuję kody ręcznie.</p></div>';
     if (A.kind === 'admin' || A.kind === 'preview') h += adminIssueHtml();
     v.innerHTML = h; bindTodos(v); bindAdmin(v); return;
   }
   var share = 'Dzień dobry! Zapraszam do ćwiczeń z angielskiego w WordBloom Skills Studio.\n1) Wejdź na: https://wordbloom.ca/skills.html\n2) Kliknij „Mam kod” i wpisz kod klasy: ' + A.classCode + '\n3) Wpisz imię i pierwszą literę nazwiska.\nUczeń dostanie własny kod: warto go zapisać.\n\nHello! Join our English practice at https://wordbloom.ca/skills.html: click "I have a code" and type the class code ' + A.classCode + '.';
-  var h = '<div class="eyebrow">👩‍🏫 Panel nauczyciela · Teacher dashboard</div><h1 style="font-size:36px;margin:6px 0 4px">' + esc(A.className || 'Moja klasa') + '</h1><p class="pl">Dostęp do ' + fmtDate(A.expires) + ' (' + daysLeft(A.expires) + ' dni) · ' + (A.used || 0) + '/' + (A.seats || CFG.seats) + ' uczniów</p>';
-  h += '<div class="grid g2" style="margin-top:14px;align-items:start"><div class="card"><b>Kod klasy · Class code</b><div class="codebox">' + esc(A.classCode) + '</div><div class="row"><button class="btn" id="cpCode">📋 Kopiuj kod</button><button class="btn light" id="cpMsg">✉️ Kopiuj wiadomość dla rodziców</button></div><p class="pl" style="margin-top:10px">Wklej wiadomość do Librusa, Teams lub e-maila. Uczniowie nie potrzebują e-maili ani haseł.</p></div>' +
-    '<div class="card"><b>Zadanie na ten tydzień · Weekly task</b><p class="pl" style="margin:4px 0 10px">Zaznacz ćwiczenia: uczniowie zobaczą je na górze strony startowej.</p><select class="field" id="asBand">' + Object.keys(D.bands).map(function (k) { return '<option value="' + k + '"' + (k === P.band ? ' selected' : '') + '>' + D.bands[k].emoji + ' ' + D.bands[k].name + ' · ' + D.bands[k].level + '</option>'; }).join('') + '</select><div id="asList" class="grid" style="gap:6px;margin:10px 0;max-height:300px;overflow:auto"></div><input class="field" id="asNote" maxlength="140" placeholder="Notatka, np. Na piątek - 3 ćwiczenia" value="' + esc(A.assignment && A.assignment.note || '') + '"><div class="row" style="margin-top:10px"><button class="btn" id="asSave">Zapisz zadanie</button><button class="btn ghost" id="asClear">Wyczyść</button></div></div></div>';
-  h += '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px">Postępy klasy · Class progress</h3><button class="btn sm light" id="repRefresh">↻ Odśwież</button></div><div id="rep" class="tablewrap" style="margin-top:10px"><p class="pl">Ładuję…</p></div></div>';
+  var h = '<div class="eyebrow">Panel nauczyciela · Teacher dashboard</div><h1 style="font-size:36px;margin:6px 0 4px">' + esc(A.className || 'Moja klasa') + '</h1><p class="pl">Dostęp do ' + fmtDate(A.expires) + ' (' + daysLeft(A.expires) + ' dni) · ' + (A.used || 0) + '/' + (A.seats || CFG.seats) + ' uczniów</p>';
+  h += '<div class="grid g2" style="margin-top:14px;align-items:start"><div class="card"><b>Kod klasy · Class code</b><div class="codebox">' + esc(A.classCode) + '</div><div class="row"><button class="btn" id="cpCode">' + ic('copy') + 'Kopiuj kod</button><button class="btn light" id="cpMsg">' + ic('mail') + 'Kopiuj wiadomość dla rodziców</button></div><p class="pl" style="margin-top:10px">Wklej wiadomość do Librusa, Teams lub e-maila. Uczniowie nie potrzebują e-maili ani haseł.</p></div>' +
+    '<div class="card"><b>Zadanie na ten tydzień · Weekly task</b><p class="pl" style="margin:4px 0 10px">Zaznacz ćwiczenia: uczniowie zobaczą je na górze strony startowej.</p><select class="field" id="asBand">' + Object.keys(D.bands).map(function (k) { return '<option value="' + k + '"' + (k === P.band ? ' selected' : '') + '>' + D.bands[k].name + ' · ' + D.bands[k].level + '</option>'; }).join('') + '</select><div id="asList" class="grid" style="gap:6px;margin:10px 0;max-height:300px;overflow:auto"></div><input class="field" id="asNote" maxlength="140" placeholder="Notatka, np. Na piątek - 3 ćwiczenia" value="' + esc(A.assignment && A.assignment.note || '') + '"><div class="row" style="margin-top:10px"><button class="btn" id="asSave">Zapisz zadanie</button><button class="btn ghost" id="asClear">Wyczyść</button></div></div></div>';
+  h += '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px">Postępy klasy · Class progress</h3><button class="btn sm light" id="repRefresh">' + ic('refresh') + 'Odśwież</button></div><div id="rep" class="tablewrap" style="margin-top:10px"><p class="pl">Ładuję…</p></div></div>';
   h += '<p class="pl" style="margin-top:14px">Sam/a też możesz robić ćwiczenia: jako nauczyciel masz pełny dostęp.</p>';
   v.innerHTML = h;
   $('#cpCode').onclick = function () { copy(A.classCode); };
   $('#cpMsg').onclick = function () { copy(share); };
   var drawList = function () {
     var band = $('#asBand').value, sel = (A.assignment && A.assignment.ids) || [];
-    $('#asList').innerHTML = SKILLS.map(function (s) { return D.activities[band][s].map(function (a) { return '<label class="pick"><input type="checkbox" value="' + a.id + '"' + (sel.indexOf(a.id) > -1 ? ' checked' : '') + '> ' + D.skills[s].emoji + ' ' + esc(a.title) + ' <small class="pl">· ' + D.types[a.type][1] + '</small></label>'; }).join(''); }).join('');
+    $('#asList').innerHTML = SKILLS.map(function (s) { return D.activities[band][s].map(function (a) { return '<label class="pick"><input type="checkbox" value="' + a.id + '"' + (sel.indexOf(a.id) > -1 ? ' checked' : '') + '> <span class="skl" style="color:' + D.skills[s].color + '">' + ic(s) + '</span>' + esc(a.title) + ' <small class="pl">· ' + D.types[a.type][1] + '</small></label>'; }).join(''); }).join('');
   };
   $('#asBand').onchange = drawList; drawList();
   var saveAs = function (ids, note) {
@@ -478,7 +517,7 @@ function loadReport() {
     if (!r || !r.ok) { box.innerHTML = '<p class="pl">Nie udało się pobrać wyników.</p>'; return; }
     A.used = (r.pupils || []).length;
     if (!A.used) { box.innerHTML = '<p>Jeszcze nikt nie dołączył. Udostępnij uczniom kod klasy <b>' + esc(A.classCode) + '</b>.</p>'; return; }
-    box.innerHTML = '<table class="rep"><tr><th>Uczeń</th><th>Kod</th><th>Ćw.</th><th>⭐</th>' + SKILLS.map(function (s) { return '<th>' + D.skills[s].emoji + '</th>'; }).join('') + '<th>Ostatnio</th><th></th></tr>' + r.pupils.map(function (p) {
+    box.innerHTML = '<table class="rep"><tr><th>Uczeń</th><th>Kod</th><th>Ćw.</th><th title="Gwiazdki">' + ic('star') + '</th>' + SKILLS.map(function (s) { return '<th title="' + D.skills[s].pl + '" style="color:' + D.skills[s].color + '">' + ic(s) + '</th>'; }).join('') + '<th>Ostatnio</th><th></th></tr>' + r.pupils.map(function (p) {
       var g = p.progress || {}, sk = g.skills || {};
       return '<tr><td><b>' + esc(p.name) + '</b></td><td><code>' + esc(p.code) + '</code></td><td>' + (g.total || 0) + '</td><td>' + (g.stars || 0) + '</td>' + SKILLS.map(function (s) { var x = sk[s] || {}; return '<td title="' + D.skills[s].pl + ': ' + (x.done || 0) + ' ćw. śr. ' + (x.avg == null ? '-' : x.avg + '%') + '"><span class="mini"><i style="width:' + Math.min(100, (x.done || 0) * 20) + '%;background:' + D.skills[s].color + '"></i></span></td>'; }).join('') + '<td>' + (g.last ? fmtDate(g.last) : '-') + '</td><td><button class="btn sm ghost" data-rm="' + esc(p.code) + '" title="Usuń ucznia">✕</button></td></tr>';
     }).join('') + '</table>';
@@ -486,7 +525,7 @@ function loadReport() {
   }).catch(function () { box.innerHTML = '<p class="pl">Błąd połączenia: spróbuj odświeżyć.</p>'; });
 }
 function adminIssueHtml() {
-  return '<div class="card" style="margin-top:18px;border:2px solid var(--brandsoft)"><h3 style="font-size:22px">🔐 Admin: wystaw kod ręcznie</h3><p class="pl">Dla faktur, przelewów lub prezentów. Widoczne tylko dla Ciebie.</p><form id="admF" class="grid g2" style="margin-top:10px"><select class="field" id="admPlan">' + Object.keys(CFG.plans).map(function (k) { var p = CFG.plans[k]; return '<option value="' + k + '">' + (p.kind === 'teacher' ? 'Klasa' : 'Uczeń') + ' · ' + p.months + ' mies.</option>'; }).join('') + '</select><input class="field" id="admName" placeholder="Imię / nazwa klasy" maxlength="80"><input class="field" id="admEmail" placeholder="E-mail (opcjonalnie)" maxlength="120"><button class="btn">Utwórz kod</button></form><div class="msg" id="admMsg"></div></div>';
+  return '<div class="card" style="margin-top:18px;border:2px solid var(--brandsoft)"><h3 class="ch">' + ic('shield') + 'Admin: wystaw kod ręcznie</h3><p class="pl">Dla faktur, przelewów lub prezentów. Widoczne tylko dla Ciebie.</p><form id="admF" class="grid g2" style="margin-top:10px"><select class="field" id="admPlan">' + Object.keys(CFG.plans).map(function (k) { var p = CFG.plans[k]; return '<option value="' + k + '">' + (p.kind === 'teacher' ? 'Klasa' : 'Uczeń') + ' · ' + p.months + ' mies.</option>'; }).join('') + '</select><input class="field" id="admName" placeholder="Imię / nazwa klasy" maxlength="80"><input class="field" id="admEmail" placeholder="E-mail (opcjonalnie)" maxlength="120"><button class="btn">Utwórz kod</button></form><div class="msg" id="admMsg"></div></div>';
 }
 function bindAdmin(v) {
   var f = $('#admF', v); if (!f) return;
@@ -504,7 +543,7 @@ function viewPlans() {
   var teacher = /teacher/.test(location.hash) || viewPlans.t === 'teacher';
   var kind = teacher ? 'teacher' : 'student';
   var h = '<div style="text-align:center;max-width:680px;margin:0 auto"><div class="eyebrow">Dostęp i ceny · Plans</div><h1 style="font-size:40px;margin:6px 0 8px">Wybierz swój plan</h1><p>Wszystkie ćwiczenia: czytanie, słuchanie, mówienie i pisanie dla klas 1-8. <b>Płatność jednorazowa: bez automatycznego odnawiania.</b></p><div class="pl">One-off payment, no auto-renewal. Access starts right after payment.</div>' +
-    '<div class="seg" style="margin-top:16px"><button data-k="student" class="' + (kind === 'student' ? 'on' : '') + '">🎓 Uczeń / Rodzic</button><button data-k="teacher" class="' + (kind === 'teacher' ? 'on' : '') + '">👩‍🏫 Nauczyciel / Klasa</button></div></div>';
+    '<div class="seg" style="margin-top:16px"><button data-k="student" class="' + (kind === 'student' ? 'on' : '') + '">' + ic('user') + 'Uczeń / Rodzic</button><button data-k="teacher" class="' + (kind === 'teacher' ? 'on' : '') + '">' + ic('teacher') + 'Nauczyciel / Klasa</button></div></div>';
   h += '<div class="grid g3" style="margin-top:28px">' + Object.keys(CFG.plans).filter(function (k) { return CFG.plans[k].kind === kind; }).map(function (k) {
     var p = CFG.plans[k], per = (p.price / p.months).toFixed(2).replace('.', ','), save = p.months > 1 ? Math.round((1 - p.price / (CFG.plans[kind === 'teacher' ? 'klasa-1m' : 'uczen-1m'].price * p.months)) * 100) : 0;
     var feats = kind === 'teacher'
@@ -512,7 +551,7 @@ function viewPlans() {
       : [TOTAL + ' ćwiczeń · 4 umiejętności · ' + Object.keys(D.bands).length + ' poziomy', 'Ćwiczenia mówienia z rozpoznawaniem mowy', 'Kącik rodzica z raportem do druku', 'Działa na telefonie, tablecie i komputerze', 'Gwiazdki, ogród i seria dni motywują do nauki'];
     return '<div class="plan' + (p.best ? ' best' : '') + '">' + (p.best ? '<span class="flag">Najczęściej wybierany</span>' : '') + '<b style="font-size:18px">' + p.months + ' ' + (p.months === 1 ? 'miesiąc' : p.months < 5 ? 'miesiące' : 'miesięcy') + '</b><div class="price">' + p.price + ' zł</div><small class="pl">' + per + ' zł / mies.' + (save > 0 ? ' · oszczędzasz ' + save + '%' : '') + '</small><ul>' + feats.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul><button class="btn' + (p.best ? '' : ' light') + ' big" data-buy="' + k + '">Kupuję · Buy</button></div>';
   }).join('') + '</div>';
-  h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn ghost" data-code>🔑 Mam już kod · I have a code</button></div>';
+  h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn ghost" data-code>' + ic('key') + 'Mam już kod · I have a code</button></div>';
   h += '<div class="grid g2" style="margin-top:30px;align-items:start"><div class="card"><h3 style="font-size:24px;margin-bottom:12px">Jak to działa?</h3><div class="steps3">' + (kind === 'teacher'
     ? '<div><span><b>Płacisz kartą, BLIK-iem lub przelewem.</b><br><span class="pl">Faktura? Napisz: przygotuję kody ręcznie.</span></span></div><div><span><b>Dostajesz kod nauczyciela i kod klasy.</b><br><span class="pl">Wpisz kod nauczyciela w „Mam kod”.</span></span></div><div><span><b>Udostępniasz kod klasy uczniom.</b><br><span class="pl">Każdy uczeń dostaje własny kod do domu: rodzice widzą postępy.</span></span></div>'
     : '<div><span><b>Płacisz online (karta, BLIK).</b><br><span class="pl">Bezpieczna płatność przez Stripe.</span></span></div><div><span><b>Od razu dostajesz osobisty kod.</b><br><span class="pl">Pojawi się na ekranie: zapisz go lub zrób zdjęcie.</span></span></div><div><span><b>Wpisujesz kod i uczysz się.</b><br><span class="pl">Na dowolnym urządzeniu: kod działa wszędzie.</span></span></div>') + '</div></div>' +
@@ -525,7 +564,7 @@ function viewPlans() {
 function buy(k) {
   var link = CFG.payLinks[k], p = CFG.plans[k];
   if (link) { location.href = link + (link.indexOf('?') > -1 ? '&' : '?') + 'locale=pl'; return; }
-  openModal('<h2>Prawie gotowe 🌱</h2><p>Płatności online dla tego planu uruchamiamy w tych dniach. Napisz: wyślę link do płatności lub fakturę i kod od razu po wpłacie.</p><a class="btn big" style="width:100%" href="mailto:' + CFG.contact + '?subject=' + encodeURIComponent('WordBloom Skills Studio: ' + (p.kind === 'teacher' ? 'plan klasowy' : 'plan ucznia') + ' ' + p.months + ' mies. (' + p.price + ' zł)') + '">✉️ Napisz do Natalii</a>');
+  openModal('<h2>Prawie gotowe</h2><p>Płatności online dla tego planu uruchamiamy w tych dniach. Napisz: wyślę link do płatności lub fakturę i kod od razu po wpłacie.</p><a class="btn big" style="width:100%" href="mailto:' + CFG.contact + '?subject=' + encodeURIComponent('WordBloom Skills Studio: ' + (p.kind === 'teacher' ? 'plan klasowy' : 'plan ucznia') + ' ' + p.months + ' mies. (' + p.price + ' zł)') + '">' + ic('mail') + 'Napisz do Natalii</a>');
 }
 
 /* ---------- modals ---------- */
@@ -533,14 +572,14 @@ function openModal(html) { $('#mbox').innerHTML = '<button class="x" type="butto
 function closeModal() { $('#modal').classList.remove('on'); }
 $('#modal').addEventListener('click', function (e) { if (e.target.id === 'modal') closeModal(); });
 function codeModal() {
-  openModal('<h2>Wpisz kod 🔑</h2><p class="pl">Kod ucznia, kod klasy od nauczyciela lub kod nauczyciela. · Your student code, class code or teacher code.</p><form id="cdF"><input class="field" id="cd" autocomplete="off" autocapitalize="characters" placeholder="np. WB-7K2P-9QXM" style="text-align:center;font-size:20px;letter-spacing:.06em"><button class="btn big" style="width:100%;margin-top:12px">Odblokuj · Unlock</button></form><div class="msg" id="cdMsg"></div><p class="pl" style="margin-top:12px">Nie masz kodu? <a href="#plans" id="toPlans">Zobacz plany</a></p>');
+  openModal('<h2>Wpisz kod</h2><p class="pl">Kod ucznia, kod klasy od nauczyciela lub kod nauczyciela. · Your student code, class code or teacher code.</p><form id="cdF"><input class="field" id="cd" autocomplete="off" autocapitalize="characters" placeholder="np. WB-7K2P-9QXM" style="text-align:center;font-size:20px;letter-spacing:.06em"><button class="btn big" style="width:100%;margin-top:12px">Odblokuj · Unlock</button></form><div class="msg" id="cdMsg"></div><p class="pl" style="margin-top:12px">Nie masz kodu? <a href="#plans" id="toPlans">Zobacz plany</a></p>');
   $('#cd').focus(); $('#toPlans').onclick = closeModal;
   $('#cdF').onsubmit = function (e) { e.preventDefault(); redeem($('#cd').value, $('#cdMsg')); };
 }
 function accountModal() {
   if (!A.full && A.kind !== 'expired') return codeModal();
   var code = ls('wbPlanCode') || ls('wbClientCode') || '';
-  openModal('<h2>' + (A.kind === 'teacher' ? '👩‍🏫 ' : '🌸 ') + esc(P.name || A.name || 'Moje konto') + '</h2><p>' + accessLine() + '</p>' + (code ? '<p class="pl">Twój kod (zapisz go):</p><div class="codebox" style="font-size:22px">' + esc(code) + '</div>' : '') +
+  openModal('<h2>' + esc(P.name || A.name || 'Moje konto') + '</h2><p>' + accessLine() + '</p>' + (code ? '<p class="pl">Twój kod (zapisz go):</p><div class="codebox" style="font-size:22px">' + esc(code) + '</div>' : '') +
     '<div class="row"><button class="btn light" id="chName">✏️ Zmień imię</button><button class="btn light" id="chCode">🔑 Inny kod</button><button class="btn ghost" id="logout">Wyloguj na tym urządzeniu</button></div>');
   $('#chName').onclick = askName; $('#chCode').onclick = codeModal;
   $('#logout').onclick = function () { if (!confirm('Wylogować? Postępy zostaną na tym urządzeniu.')) return; ['wbPlanCode', 'wbPlanCache', 'wbClientCode', 'wbClientName', 'wbClientOkAt'].forEach(function (k) { ls(k, null); }); A = { full: false, kind: 'free' }; closeModal(); refresh(); };
@@ -548,7 +587,7 @@ function accountModal() {
 $('#whoBtn').onclick = accountModal;
 $('#voiceBtn').onclick = voiceModal;
 $('#bandChip').onclick = function () {
-  openModal('<h2>Wybierz poziom</h2><p class="pl">Choose your level</p><div class="grid" style="margin-top:12px">' + Object.keys(D.bands).map(function (k) { var b = D.bands[k]; return '<button class="band' + (k === P.band ? ' on' : '') + '" data-b="' + k + '" style="width:100%"><b>' + b.emoji + ' ' + b.name + '</b><small>' + b.en + ' · ' + b.level + '</small></button>'; }).join('') + '</div>');
+  openModal('<h2>Wybierz poziom</h2><p class="pl">Choose your level</p><div class="grid" style="margin-top:12px">' + Object.keys(D.bands).map(function (k) { var b = D.bands[k]; return '<button class="band' + (k === P.band ? ' on' : '') + '" data-b="' + k + '" style="width:100%"><b>' + b.name + '</b><small>' + b.en + ' · ' + b.level + '</small></button>'; }).join('') + '</div>');
   $$('[data-b]', $('#mbox')).forEach(function (b) { b.onclick = function () { P.band = b.getAttribute('data-b'); save(); closeModal(); refresh(); }; });
 };
 
@@ -1007,6 +1046,7 @@ window.WBSkills = { open: openAct };
 window.addEventListener('hashchange', route);
 var q = new URLSearchParams(location.search), band = q.get('band'), codeQ = q.get('code');
 if (band && D.bands[band]) { P.band = band; save(); }
+fillIcons(document);
 route();
 checkAccess().then(function () {
   route();

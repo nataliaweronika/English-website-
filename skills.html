@@ -405,6 +405,132 @@ html{overflow-x:clip}
 .unlock{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#eef0fe,#fff);border:1px solid #dfe3fd;border-radius:22px;padding:18px 20px}
 .unlock h3{font-size:22px}
 @media(max-width:560px){.hx-main{padding:24px 20px 20px;border-radius:24px}.hx-main h1{font-size:31px}.hx-side{padding:14px;gap:10px}.hx-side .ring{width:72px;height:72px}.hx-side .ring>span{width:58px;height:58px}.ring b{font-size:18px}.goal h3{font-size:19px}.minis b{font-size:19px}.garden2.empty{display:none}}
+
+/* =================== polish pass (2026-12-12): one icon set, grouped menu, tidier lists =================== */
+svg.i{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
+.btn svg.i{width:17px;height:17px}.btn.sm svg.i{width:15px;height:15px}
+.seg button{display:inline-flex;align-items:center;gap:7px}.seg button svg.i{width:16px;height:16px}
+.badge svg.i{width:12px;height:12px}
+.banner svg.i{width:18px;height:18px}
+/* top bar */
+.top .chip{gap:7px;font-size:13.5px}
+.chip .ci{display:inline-flex}.chip .ci svg.i{width:16px;height:16px}
+.chip.gold{color:#7a5600}.chip.gold svg.i{color:#d99a00;fill:#f6c444}
+.chip.fire svg.i{color:#e5625b}
+.chip.cbtn svg.i{color:var(--ink2)}
+.who{gap:7px}.who svg.i{width:16px;height:16px;color:#c9d0ee}
+.lvlchip{gap:8px}.lvlchip small{font-weight:700;color:var(--muted);font-size:12px}
+.lvdot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+.lvdot[data-b=k13]{background:#f2b632}.lvdot[data-b=k46]{background:#2f9e6e}.lvdot[data-b=k78]{background:#e5625b}
+/* sidebar: one panel, grouped */
+.wrap{grid-template-columns:232px minmax(0,1fr);gap:28px}
+.side{top:74px;gap:8px}
+.sidecard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.sidecard .sidelabel{margin:14px 10px 6px;font-size:10.5px;letter-spacing:.12em}
+.nav{gap:11px;padding:7px 10px;border-radius:13px;font-size:14.5px;color:var(--ink2);transition:background .15s}
+.nav .ni{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#f3f1eb;color:var(--ink2);flex:none;transition:background .15s,color .15s}
+.nav .ni svg.i{width:17px;height:17px}
+.nav.sk .ni{background:var(--soft);color:var(--c)}
+.nav:hover{background:#f7f5ef}
+.nav.on{background:#f3f1eb;box-shadow:none;color:var(--ink)}
+.nav.on .ni{background:var(--ink);color:#fff}
+.nav.sk.on{background:var(--soft)}.nav.sk.on .ni{background:var(--c);color:#fff}
+.nav.sk.on .cnt{background:#fff;color:var(--c)}
+.nav .cnt{background:#f3f1eb}
+.backlink{color:var(--muted);font-size:14px;margin-top:0!important}
+.backlink .ni{background:transparent;width:24px}
+.backlink:hover{background:transparent;color:var(--ink)}
+@media(max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .bottom a span svg.i{width:22px;height:22px}
+  .bottom a{gap:3px}
+  .bottom a.on{color:var(--c,var(--ink));background:transparent}
+  .bottom a.on span{background:var(--brandsoft);border-radius:999px;padding:3px 14px;transform:none}
+  .bottom a[style].on span{background:color-mix(in srgb,var(--c) 14%,#fff)}
+}
+/* hero */
+.go .gi svg.i{width:26px;height:26px}
+.go .ga svg.i{width:18px;height:18px}
+.acc>span{display:inline-flex;align-items:center;gap:6px}
+.acc .lnk{display:inline-flex;align-items:center;gap:6px}.acc .lnk svg.i{width:15px;height:15px}
+.minis div{display:flex;flex-direction:column;align-items:center;gap:1px}
+.minis svg.i{width:18px;height:18px;margin-bottom:2px}
+.m-star svg.i{color:#d99a00;fill:#f6c444}.m-fire svg.i{color:#e5625b}.m-flower svg.i{color:#2f9e6e}
+/* level switcher as one toolbar */
+.lvlrow{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 6px 6px 16px;margin-top:16px}
+.lvlrow>b{font:800 11px var(--sans);text-transform:uppercase;letter-spacing:.12em}
+.lv{border:0;background:transparent;padding:9px 15px;border-radius:13px}
+.lv:hover{background:#f3f1eb}
+.lv.on{background:var(--ink);color:#fff}
+@media(max-width:560px){.lvlrow{margin-left:0;margin-right:0;padding:5px}}
+/* sections */
+.sec{margin-top:34px}
+.sech{margin-bottom:14px}
+.sech h2{font-size:26px}
+/* today's plan */
+.step::before{height:4px}
+.step .n{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--c)}
+.step .n .sn{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c) 13%,#fff);display:grid;place-items:center;flex:none}
+.step .n .sn svg.i{width:16px;height:16px}
+.step .n em{margin-left:auto;font-style:normal;color:var(--muted);font-size:12px;font-weight:700}
+.step b{margin-top:4px}
+.step .st i{display:inline-flex;align-items:center;gap:6px}.step .st i svg.i{width:14px;height:14px}
+@media(max-width:560px){.step .n em{display:none}.step .n{margin-bottom:2px}}
+/* skill cards */
+.skc{gap:14px}
+.skc .ring>span{color:var(--c)}.skc .ring svg.i{width:22px;height:22px}
+.skc .chev{width:34px;height:34px;border-radius:50%;background:#f3f1eb;display:grid;place-items:center;color:var(--ink2);flex:none;transition:background .15s,color .15s}
+.skc .chev svg.i{width:16px;height:16px}
+.skc:hover .chev{background:var(--c);color:#fff}
+.todo .ic svg.i{width:20px;height:20px}.todo .chev svg.i{width:16px;height:16px}
+/* lesson card */
+.lesson .e{width:56px;height:56px;border-radius:16px;background:#fff;color:#d98a1c;display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(217,138,28,.15)}
+.lesson .e svg.i{width:26px;height:26px}
+/* skill page */
+.shd .ic{color:var(--c)}.shd .ic svg.i{width:34px;height:34px}
+.shd .tip{display:flex;gap:8px;align-items:flex-start}.shd .tip>svg.i{color:var(--c);margin-top:3px}
+.pathh{margin-top:28px;margin-bottom:10px;align-items:center}
+.pathh h2{font-size:24px}
+.pbar{width:200px;max-width:40%;height:8px;border-radius:99px;background:#ecebe5;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--c);border-radius:99px;min-width:0}
+.path{margin-top:0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:8px;gap:0}
+.path li{position:relative}
+.path li+li::before{content:'';position:absolute;left:74px;right:16px;top:0;height:1px;background:var(--line);z-index:3;pointer-events:none}
+.path li:not(:last-child)::after{content:'';position:absolute;left:37px;width:2px;top:calc(50% + 24px);height:calc(100% - 48px);background:var(--line);z-index:3;pointer-events:none;border-radius:2px}
+.path li.dn:not(:last-child)::after{background:var(--c)}
+.path .pi{border:0;border-radius:16px;background:transparent;padding:14px 16px}
+.path .pi:hover{transform:none;box-shadow:none;background:#faf9f5}
+.path .pi.next{box-shadow:none;background:var(--soft)}
+.path .pi.next .nd{background:var(--c);color:#fff}
+.path .pi.locked{background:transparent}.path .pi.locked:hover{background:#faf9f5}
+.pi .nd svg.i{width:18px;height:18px}
+.pi h3{font-size:20px}
+.pi .cta{display:inline-flex;align-items:center;gap:5px}.pi .cta svg.i{width:14px;height:14px}
+.pi.done .cta{background:#f3f1eb}
+@media(max-width:560px){
+  .pathh .pbar{display:none}
+  .path{padding:6px}
+  .path .pi{padding:12px}
+  .path li+li::before{left:62px}
+  .path li:not(:last-child)::after{left:30px;top:calc(50% + 21px);height:calc(100% - 42px)}
+}
+/* parent, teacher, plans */
+h3.ch{display:flex;align-items:center;gap:10px;font-size:21px;margin-bottom:12px}
+h3.ch svg.i{width:34px;height:34px;padding:8px;border-radius:11px;background:var(--brandsoft);color:var(--brand2)}
+h3.ch .pl{font:600 14px var(--sans)}
+.skl{display:inline-flex;align-items:center;gap:7px}.skl>span{color:var(--ink)}.skl>span.pl{color:var(--muted)}.skl svg.i{width:17px;height:17px}
+.pick .skl svg.i{width:15px;height:15px}
+table.rep th svg.i{width:16px;height:16px}
+.note{display:flex;gap:8px;align-items:flex-start;margin-top:16px}.note svg.i{margin-top:3px}
+.how{display:flex;flex-direction:column;align-items:flex-start}
+.how .hi{width:48px;height:48px;border-radius:14px;background:var(--brandsoft);color:var(--brand2);display:grid;place-items:center}
+.how .hi svg.i{width:22px;height:22px}
+.how h3{font-size:20px;margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+.how h3 em{font:800 12px var(--sans);font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.how p{margin:0}
+.mbox .btn svg.i{width:17px;height:17px}
+.plan{border:1px solid var(--line);box-shadow:none}.plan.best{border:2px solid var(--brand);box-shadow:0 10px 30px rgba(89,104,232,.12)}
+.faq details{border:1px solid var(--line);box-shadow:none}
 </style>
 <!-- seo-2026-10-28 -->
 <meta property="og:title" content="Skills Studio: czytanie, słuchanie, mówienie, pisanie | WordBloom">
@@ -423,26 +549,28 @@ html{overflow-x:clip}
     <a class="logo" href="/" title="WordBloom"><img src="/img/wordbloom-badge.png" alt=""><span>WordBloom</span><small>Skills Studio</small></a>
     <button class="chip cbtn lvlchip" id="bandChip" type="button" title="Zmień poziom / Change level"></button>
     <div class="topsp"></div>
-    <span class="chip gold" title="Gwiazdki / Stars">⭐ <b id="starCount">0</b></span>
-    <span class="chip hide-sm" title="Seria dni / Day streak">🔥 <b id="streakCount">0</b></span>
-    <button class="chip cbtn" id="voiceBtn" type="button" title="Głos lektora · Voice" aria-label="Wybierz głos lektora">🔊<span class="hide-sm"> Głos</span></button>
+    <span class="chip gold" title="Gwiazdki / Stars"><span class="ci" data-ico="star"></span><b id="starCount">0</b></span>
+    <span class="chip fire hide-sm" title="Seria dni / Day streak"><span class="ci" data-ico="flame"></span><b id="streakCount">0</b></span>
+    <button class="chip cbtn" id="voiceBtn" type="button" title="Głos lektora · Voice" aria-label="Wybierz głos lektora"><span class="ci" data-ico="voice"></span><span class="hide-sm">Głos</span></button>
     <button class="chip cbtn who" id="whoBtn" type="button"></button>
   </div>
 </header>
 
 <div class="wrap">
   <nav class="side" aria-label="Menu">
-    <a class="nav" href="#home" data-v="home">🏠 Start</a>
-    <div class="sidelabel">Umiejętności · Skills</div>
-    <a class="nav" href="#reading" data-v="reading">📖 Czytanie <span class="cnt" data-cnt="reading"></span></a>
-    <a class="nav" href="#listening" data-v="listening">🎧 Słuchanie <span class="cnt" data-cnt="listening"></span></a>
-    <a class="nav" href="#speaking" data-v="speaking">🗣️ Mówienie <span class="cnt" data-cnt="speaking"></span></a>
-    <a class="nav" href="#writing" data-v="writing">✍️ Pisanie <span class="cnt" data-cnt="writing"></span></a>
-    <div class="sidelabel">Rodzice i nauczyciele · Parents &amp; teachers</div>
-    <a class="nav" href="#parent" data-v="parent">👪 Dla rodzica</a>
-    <a class="nav" href="#teacher" data-v="teacher">👩‍🏫 Dla nauczyciela</a>
-    <a class="nav" href="#plans" data-v="plans">💳 Dostęp i ceny</a>
-    <a class="nav" href="/" style="margin-top:12px">← WordBloom</a>
+    <div class="sidecard">
+      <a class="nav" href="#home" data-v="home"><span class="ni" data-ico="home"></span>Start</a>
+      <div class="sidelabel">Umiejętności</div>
+      <a class="nav sk" href="#reading" data-v="reading" style="--c:#2f9e6e;--soft:#e3f6ec"><span class="ni" data-ico="reading"></span>Czytanie <span class="cnt" data-cnt="reading"></span></a>
+      <a class="nav sk" href="#listening" data-v="listening" style="--c:#3577e0;--soft:#e3eefc"><span class="ni" data-ico="listening"></span>Słuchanie <span class="cnt" data-cnt="listening"></span></a>
+      <a class="nav sk" href="#speaking" data-v="speaking" style="--c:#e5625b;--soft:#fde8e6"><span class="ni" data-ico="speaking"></span>Mówienie <span class="cnt" data-cnt="speaking"></span></a>
+      <a class="nav sk" href="#writing" data-v="writing" style="--c:#d98a1c;--soft:#fdf1dc"><span class="ni" data-ico="writing"></span>Pisanie <span class="cnt" data-cnt="writing"></span></a>
+      <div class="sidelabel">Rodzice i nauczyciele</div>
+      <a class="nav" href="#parent" data-v="parent"><span class="ni" data-ico="parent"></span>Dla rodzica</a>
+      <a class="nav" href="#teacher" data-v="teacher"><span class="ni" data-ico="teacher"></span>Dla nauczyciela</a>
+      <a class="nav" href="#plans" data-v="plans"><span class="ni" data-ico="plans"></span>Dostęp i ceny</a>
+    </div>
+    <a class="nav backlink" href="/"><span class="ni" data-ico="back"></span>Wróć do WordBloom</a>
   </nav>
 
   <main>
@@ -456,12 +584,12 @@ html{overflow-x:clip}
 </div>
 
 <nav class="bottom" aria-label="Menu">
-  <a href="#home" data-v="home"><span>🏠</span>Start</a>
-  <a href="#reading" data-v="reading"><span>📖</span>Czytaj</a>
-  <a href="#listening" data-v="listening"><span>🎧</span>Słuchaj</a>
-  <a href="#speaking" data-v="speaking"><span>🗣️</span>Mów</a>
-  <a href="#writing" data-v="writing"><span>✍️</span>Pisz</a>
-  <a href="#parent" data-v="parent"><span>👪</span>Rodzic</a>
+  <a href="#home" data-v="home"><span data-ico="home"></span>Start</a>
+  <a href="#reading" data-v="reading" style="--c:#2f9e6e"><span data-ico="reading"></span>Czytaj</a>
+  <a href="#listening" data-v="listening" style="--c:#3577e0"><span data-ico="listening"></span>Słuchaj</a>
+  <a href="#speaking" data-v="speaking" style="--c:#e5625b"><span data-ico="speaking"></span>Mów</a>
+  <a href="#writing" data-v="writing" style="--c:#d98a1c"><span data-ico="writing"></span>Pisz</a>
+  <a href="#parent" data-v="parent"><span data-ico="parent"></span>Rodzic</a>
 </nav>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
