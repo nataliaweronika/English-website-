@@ -81,6 +81,7 @@ var ICO = {
   pin: '<path d="M12 17v5"/><path d="M9 10.76V6h6v4.76l2 3.24H7z"/><path d="M8 3h8"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
   trophy: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'
 };
 function ic(n, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || '') + '</svg>'; }
@@ -317,10 +318,10 @@ function setTop() {
 function route() {
   stopSpeak();
   var h = (location.hash || '#home').slice(1).split('?')[0];
-  var v = SKILLS.indexOf(h) > -1 ? 'skill' : (['home', 'parent', 'teacher', 'plans'].indexOf(h) > -1 ? h : 'home');
+  var v = SKILLS.indexOf(h) > -1 ? 'skill' : (['home', 'parent', 'teacher', 'plans', 'lessons'].indexOf(h) > -1 ? h : 'home');
   $$('.view').forEach(function (s) { s.classList.toggle('on', s.id === 'v-' + v); });
   $$('[data-v]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-v') === (v === 'skill' ? h : v)); });
-  ({ home: viewHome, skill: function () { viewSkill(h); }, parent: viewParent, teacher: viewTeacher, plans: viewPlans })[v]();
+  ({ home: viewHome, skill: function () { viewSkill(h); }, parent: viewParent, teacher: viewTeacher, plans: viewPlans, lessons: viewLessons })[v]();
   setTop(); window.scrollTo(0, 0);
 }
 function refresh() { route(); }
@@ -333,12 +334,34 @@ function garden() {
   return s + (n > 24 ? ' <span style="font-size:15px">+' + (n - 24) + '</span>' : '');
 }
 var LESSON_URL = 'mailto:rduchnatalia@gmail.com?subject=Chc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20online%201%3A1&body=Dzie%C5%84%20dobry%20Natalio%2C%0A%0Achc%C4%99%20um%C3%B3wi%C4%87%20lekcj%C4%99%20angielskiego%20online.%0A%0AD%C5%82ugo%C5%9B%C4%87%20lekcji%20%2830%20/%2045%20/%2060%20min%29%3A%0AM%C3%B3j%20poziom%20%28je%C5%9Bli%20wiem%29%3A%0ACo%20chc%C4%99%20%C4%87wiczy%C4%87%20%28rozmowa%2C%20praca%2C%20podr%C3%B3%C5%BCe%2C%20rozmowa%20o%20prac%C4%99%29%3A%0APasuj%C4%85ce%20dni%20i%20godziny%3A%0A%0APozdrawiam%2C%0A';
+var MSGR_URL = 'https://m.me/61594964039406';
 function lessonCard() {
-  if (P.band !== 'adult') return '';
   return '<div class="lesson"><div class="e">' + ic('calendar') + '</div><div class="tx"><b>Chcesz mówić swobodniej? Umów lekcję online</b>' +
-    '<p>Indywidualna lekcja angielskiego online (30, 45 lub 60 min): rozmowa, praca, podróże, rozmowy o pracę.</p></div>' +
-    '<a class="btn" href="' + LESSON_URL + '">Chcę umówić lekcję</a>' +
-    '<a class="btn msgr" href="https://m.me/61594964039406" target="_blank" rel="noopener">' + ic('chat') + 'Messenger</a></div>';
+    '<p>Lekcja angielskiego online 1:1 lub w małej grupie (30, 45 lub 60 min): rozmowa, praca, podróże, egzaminy.</p></div>' +
+    '<a class="btn" href="#lessons">Zobacz lekcje</a></div>';
+}
+/* shop, individual plans and online lessons: shown on the start page for every level */
+function moreBlock() {
+  var from = CFG.plans['uczen-1m'].price;
+  return '<div class="sec"><div class="sech"><div><h2>Ucz się dalej z WordBloom <span class="en" lang="en">· More</span></h2><p>Plan indywidualny, lekcje z lektorką i gotowe materiały.</p></div></div><div class="more3">' +
+    '<a class="mc" href="#plans" style="--c:var(--brand);--soft:var(--brandsoft)"><span class="mi">' + ic('user') + '</span><b>Plan indywidualny</b><p>Wszystkie ćwiczenia na każdym poziomie, od A1 do B2. Płatność jednorazowa, bez odnawiania.</p><span class="mf">od ' + from + ' zł / miesiąc ' + ic('arrow') + '</span></a>' +
+    '<a class="mc" href="#lessons" style="--c:#d98a1c;--soft:#fdf1dc"><span class="mi">' + ic('calendar') + '</span><b>Lekcje online</b><p>Rozmowa z lektorką 1:1 lub w małej grupie: 30, 45 lub 60 minut.</p><span class="mf">Umów lekcję ' + ic('arrow') + '</span></a>' +
+    '<a class="mc" href="/materials.html" style="--c:#2f9e6e;--soft:#e3f6ec"><span class="mi">' + ic('bag') + '</span><b>Sklep z materiałami</b><p>E8, matura, konwersacje i karty pracy do pobrania od razu po zakupie.</p><span class="mf">Przejdź do sklepu ' + ic('arrow') + '</span></a>' +
+    '</div><div class="minor">Dla rodziców i nauczycieli: <a href="#parent">' + ic('parent') + 'Kącik rodzica</a><a href="#teacher">' + ic('teacher') + 'Plan dla klasy</a></div></div>';
+}
+/* ---------- online lessons ---------- */
+function viewLessons() {
+  var h = '<div class="lhero"><div class="tx"><div class="eyebrow">Lekcje online · Online lessons</div><h1>Mów po angielsku z lektorką</h1>' +
+    '<p>Lekcje na żywo przez internet, dopasowane do Twojego poziomu i celu. Ćwiczenia w Skills Studio uzupełniają zajęcia między lekcjami.</p>' +
+    '<div class="row" style="margin-top:16px"><a class="btn big" href="' + LESSON_URL + '">' + ic('mail') + 'Chcę umówić lekcję</a><a class="btn big msgr" href="' + MSGR_URL + '" target="_blank" rel="noopener">' + ic('chat') + 'Messenger</a></div></div>' +
+    '<div class="lprice"><small>Cena</small><b>80 zł</b><span>za 60 minut</span></div></div>';
+  h += '<div class="grid g3" style="margin-top:18px">' +
+    '<div class="card how"><span class="hi">' + ic('user') + '</span><h3>Lekcja 1:1</h3><p class="pl">Tylko Ty i lektorka: tempo i tematy ustalamy razem.</p></div>' +
+    '<div class="card how"><span class="hi">' + ic('parent') + '</span><h3>Mała grupa</h3><p class="pl">Rozmowa w kilka osób: więcej mówienia w dobrej atmosferze.</p></div>' +
+    '<div class="card how"><span class="hi">' + ic('clock') + '</span><h3>30, 45 lub 60 min</h3><p class="pl">Wybierz długość, która pasuje do Twojego dnia.</p></div></div>';
+  h += '<div class="grid g2" style="margin-top:16px;align-items:start"><div class="card"><h3 class="ch">' + ic('target') + 'Co możemy ćwiczyć?</h3><ul class="ticks"><li>Swobodna rozmowa na co dzień</li><li>Angielski w pracy i rozmowy o pracę</li><li>Podróże i sytuacje za granicą</li><li>Egzamin ósmoklasisty i matura</li><li>Wymowa i pewność siebie</li></ul></div>' +
+    '<div class="card"><h3 class="ch">' + ic('calendar') + 'Jak się umówić?</h3><div class="steps3"><div><span><b>Napisz wiadomość.</b><br><span class="pl">Podaj długość lekcji, swój poziom i pasujące dni.</span></span></div><div><span><b>Ustalamy termin.</b><br><span class="pl">Odpiszę z propozycją godziny i linkiem do lekcji.</span></span></div><div><span><b>Rozmawiamy po angielsku.</b><br><span class="pl">Między lekcjami ćwiczysz w Skills Studio.</span></span></div></div></div></div>';
+  $('#v-lessons').innerHTML = h;
 }
 var TOTAL = Object.keys(ALL).length;
 function plural(n, one, few, many) { return n === 1 ? one : (n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20)) ? few : many; }
@@ -399,7 +422,7 @@ function viewHome() {
     var k = D.skills[s], st = skillStats(s), a = nextFor(s);
     return '<a class="skc" href="#' + s + '" style="--c:' + k.color + ';--soft:' + k.soft + '">' + ring(st.done / st.total * 100, ic(s), 'sm', k.color) + '<div class="tx"><h3>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h3><div class="meta">' + st.done + ' / ' + st.total + ' ćwiczeń' + (st.avg != null ? ' · średnio ' + Math.round(st.avg * 100) + '%' : '') + '</div>' + (a ? '<div class="nx">Dalej: ' + esc(a.title) + '</div>' : '') + '</div><span class="chev" aria-hidden="true">' + ic('arrow') + '</span></a>';
   }).join('') + '</div></div>';
-  h += lessonCard();
+  h += moreBlock();
 
   $('#v-home').innerHTML = h;
   $$('[data-band]', $('#v-home')).forEach(function (b) { b.onclick = function () { P.band = b.getAttribute('data-band'); save(); refresh(); }; });
@@ -542,13 +565,13 @@ function bindAdmin(v) {
 function viewPlans() {
   var teacher = /teacher/.test(location.hash) || viewPlans.t === 'teacher';
   var kind = teacher ? 'teacher' : 'student';
-  var h = '<div style="text-align:center;max-width:680px;margin:0 auto"><div class="eyebrow">Dostęp i ceny · Plans</div><h1 style="font-size:40px;margin:6px 0 8px">Wybierz swój plan</h1><p>Wszystkie ćwiczenia: czytanie, słuchanie, mówienie i pisanie dla klas 1-8. <b>Płatność jednorazowa: bez automatycznego odnawiania.</b></p><div class="pl">One-off payment, no auto-renewal. Access starts right after payment.</div>' +
-    '<div class="seg" style="margin-top:16px"><button data-k="student" class="' + (kind === 'student' ? 'on' : '') + '">' + ic('user') + 'Uczeń / Rodzic</button><button data-k="teacher" class="' + (kind === 'teacher' ? 'on' : '') + '">' + ic('teacher') + 'Nauczyciel / Klasa</button></div></div>';
+  var h = '<div style="text-align:center;max-width:680px;margin:0 auto"><div class="eyebrow">Dostęp i ceny · Plans</div><h1 style="font-size:40px;margin:6px 0 8px">Wybierz swój plan</h1><p>Wszystkie ćwiczenia: czytanie, słuchanie, mówienie i pisanie na poziomach A1, A2, B1 i B2. <b>Płatność jednorazowa: bez automatycznego odnawiania.</b></p><div class="pl">One-off payment, no auto-renewal. Access starts right after payment.</div>' +
+    '<div class="seg" style="margin-top:16px"><button data-k="student" class="' + (kind === 'student' ? 'on' : '') + '">' + ic('user') + 'Plan indywidualny</button><button data-k="teacher" class="' + (kind === 'teacher' ? 'on' : '') + '">' + ic('teacher') + 'Plan dla klasy</button></div></div>';
   h += '<div class="grid g3" style="margin-top:28px">' + Object.keys(CFG.plans).filter(function (k) { return CFG.plans[k].kind === kind; }).map(function (k) {
     var p = CFG.plans[k], per = (p.price / p.months).toFixed(2).replace('.', ','), save = p.months > 1 ? Math.round((1 - p.price / (CFG.plans[kind === 'teacher' ? 'klasa-1m' : 'uczen-1m'].price * p.months)) * 100) : 0;
     var feats = kind === 'teacher'
       ? ['Do ' + CFG.seats + ' uczniów z jednym kodem klasy', 'Tabela postępów całej klasy', 'Zadania tygodniowe dla uczniów', 'Wiadomość dla rodziców gotowa do wklejenia', 'Ty też masz pełny dostęp']
-      : [TOTAL + ' ćwiczeń · 4 umiejętności · ' + Object.keys(D.bands).length + ' poziomy', 'Ćwiczenia mówienia z rozpoznawaniem mowy', 'Kącik rodzica z raportem do druku', 'Działa na telefonie, tablecie i komputerze', 'Gwiazdki, ogród i seria dni motywują do nauki'];
+      : [TOTAL + ' ćwiczeń · 4 umiejętności · poziomy A1-B2', 'Ćwiczenia mówienia z rozpoznawaniem mowy', 'Kącik rodzica z raportem do druku', 'Działa na telefonie, tablecie i komputerze', 'Gwiazdki, ogród i seria dni motywują do nauki'];
     return '<div class="plan' + (p.best ? ' best' : '') + '">' + (p.best ? '<span class="flag">Najczęściej wybierany</span>' : '') + '<b style="font-size:18px">' + p.months + ' ' + (p.months === 1 ? 'miesiąc' : p.months < 5 ? 'miesiące' : 'miesięcy') + '</b><div class="price">' + p.price + ' zł</div><small class="pl">' + per + ' zł / mies.' + (save > 0 ? ' · oszczędzasz ' + save + '%' : '') + '</small><ul>' + feats.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul><button class="btn' + (p.best ? '' : ' light') + ' big" data-buy="' + k + '">Kupuję · Buy</button></div>';
   }).join('') + '</div>';
   h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn ghost" data-code>' + ic('key') + 'Mam już kod · I have a code</button></div>';

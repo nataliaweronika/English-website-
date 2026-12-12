@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skills Studio: czytanie, słuchanie, mówienie, pisanie | WordBloom</title>
-<meta name="description" content="Skills Studio: interaktywne ćwiczenia z angielskiego dla klas 1-8 i dorosłych, czytanie, słuchanie, mówienie, pisanie. Kody klasowe i raport dla rodzica.">
+<meta name="description" content="Skills Studio: interaktywne ćwiczenia z angielskiego na poziomach A1-B2: czytanie, słuchanie, mówienie, pisanie. Plan indywidualny, lekcje online i sklep z materiałami.">
 <link rel="canonical" href="https://wordbloom.ca/skills.html">
 <link rel="icon" href="/img/wordbloom-badge.png">
 <meta name="theme-color" content="#2b2830">
@@ -552,12 +552,37 @@ body{font-size:15.5px}
 .mbox h2{font-size:24px}
 .banner.info{background:#f8eef2;color:#963457}
 @media(max-width:560px){.hx-main h1{font-size:27px}.shd h1{font-size:25px}}
+/* levels, shop, individual plans, online lessons (2026-12-12) */
+.nav.sm{font-size:13.5px;padding:5px 10px}.nav.sm .ni{width:26px;height:26px;border-radius:8px}.nav.sm .ni svg.i{width:14px;height:14px}
+.more3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.more3{grid-template-columns:minmax(0,1fr)}}
+.mc{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.mc:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.mc .mi{width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--c);display:grid;place-items:center;margin-bottom:6px}
+.mc .mi svg.i{width:22px;height:22px}
+.mc b{font-size:18px}.mc p{margin:0;color:var(--muted);font-size:14px;font-weight:600}
+.mc .mf{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--c)}
+.mc .mf svg.i{width:15px;height:15px}
+.minor{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}
+.minor a{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);text-decoration:none;font-weight:700}.minor a:hover{color:var(--brand2)}
+.minor svg.i{width:15px;height:15px}
+.lesson .btn{background:var(--ink)}
+.lhero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:#fdf3e0;border:1px solid #f0d6a4;border-radius:28px;padding:28px}
+.lhero .tx{flex:1;min-width:260px}.lhero .eyebrow{color:#9a5b00}
+.lhero h1{font-size:30px;margin:6px 0 8px}.lhero p{margin:0;max-width:560px}
+.lhero .btn.msgr{background:#fff;color:var(--brand2);border:2px solid var(--brand2)}
+.lprice{background:#fff;border-radius:22px;padding:20px 26px;text-align:center;display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 14px rgba(217,138,28,.15)}
+.lprice small{font:800 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lprice b{font-size:36px;letter-spacing:-.02em}.lprice span{font-size:14px;font-weight:700;color:var(--muted)}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.ticks li{padding-left:26px;position:relative;font-weight:600}ul.ticks li::before{content:'✓';position:absolute;left:0;color:var(--ok);font-weight:900}
+@media(max-width:560px){.lhero{padding:20px}.lhero h1{font-size:25px}.lprice{width:100%}}
 </style>
 <!-- seo-2026-10-28 -->
 <meta property="og:title" content="Skills Studio: czytanie, słuchanie, mówienie, pisanie | WordBloom">
 <meta property="og:url" content="https://wordbloom.ca/skills.html">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Skills Studio: interaktywne ćwiczenia z angielskiego dla klas 1-8 i dorosłych, czytanie, słuchanie, mówienie, pisanie. Kody klasowe i raport dla rodzica.">
+<meta property="og:description" content="Skills Studio: interaktywne ćwiczenia z angielskiego na poziomach A1-B2: czytanie, słuchanie, mówienie, pisanie. Plan indywidualny, lekcje online i sklep z materiałami.">
 <meta property="og:site_name" content="WordBloom">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:image" content="https://wordbloom.ca/img/wordbloom-badge.png">
@@ -586,10 +611,13 @@ body{font-size:15.5px}
       <a class="nav sk" href="#listening" data-v="listening" style="--c:#8657c9;--soft:#f0e9fa"><span class="ni" data-ico="listening"></span>Słuchanie <span class="cnt" data-cnt="listening"></span></a>
       <a class="nav sk" href="#speaking" data-v="speaking" style="--c:#e5625b;--soft:#fde8e6"><span class="ni" data-ico="speaking"></span>Mówienie <span class="cnt" data-cnt="speaking"></span></a>
       <a class="nav sk" href="#writing" data-v="writing" style="--c:#d98a1c;--soft:#fdf1dc"><span class="ni" data-ico="writing"></span>Pisanie <span class="cnt" data-cnt="writing"></span></a>
+      <div class="sidelabel">Ucz się dalej</div>
+      <a class="nav" href="#plans" data-v="plans"><span class="ni" data-ico="user"></span>Plan indywidualny</a>
+      <a class="nav" href="#lessons" data-v="lessons"><span class="ni" data-ico="calendar"></span>Lekcje online</a>
+      <a class="nav" href="/materials.html"><span class="ni" data-ico="bag"></span>Sklep z materiałami</a>
       <div class="sidelabel">Rodzice i nauczyciele</div>
-      <a class="nav" href="#parent" data-v="parent"><span class="ni" data-ico="parent"></span>Dla rodzica</a>
-      <a class="nav" href="#teacher" data-v="teacher"><span class="ni" data-ico="teacher"></span>Dla nauczyciela</a>
-      <a class="nav" href="#plans" data-v="plans"><span class="ni" data-ico="plans"></span>Dostęp i ceny</a>
+      <a class="nav sm" href="#parent" data-v="parent"><span class="ni" data-ico="parent"></span>Kącik rodzica</a>
+      <a class="nav sm" href="#teacher" data-v="teacher"><span class="ni" data-ico="teacher"></span>Plan dla klasy</a>
     </div>
     <a class="nav backlink" href="/"><span class="ni" data-ico="back"></span>Wróć do WordBloom</a>
   </nav>
@@ -601,6 +629,7 @@ body{font-size:15.5px}
     <section class="view" id="v-parent"></section>
     <section class="view" id="v-teacher"></section>
     <section class="view" id="v-plans"></section>
+    <section class="view" id="v-lessons"></section>
   </main>
 </div>
 
@@ -610,7 +639,7 @@ body{font-size:15.5px}
   <a href="#listening" data-v="listening" style="--c:#8657c9"><span data-ico="listening"></span>Słuchaj</a>
   <a href="#speaking" data-v="speaking" style="--c:#e5625b"><span data-ico="speaking"></span>Mów</a>
   <a href="#writing" data-v="writing" style="--c:#d98a1c"><span data-ico="writing"></span>Pisz</a>
-  <a href="#parent" data-v="parent"><span data-ico="parent"></span>Rodzic</a>
+  <a href="#lessons" data-v="lessons"><span data-ico="calendar"></span>Lekcje</a>
 </nav>
 
 <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">

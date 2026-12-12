@@ -5,10 +5,10 @@
    To add an activity: copy one block of the same "type" and change the text. */
 window.WB_SKILLS = {
 bands: {
-  k13: { name: 'Klasa 1-3', en: 'Little Learners', level: 'Pre-A1 · A1', emoji: '🐣' },
-  k46: { name: 'Klasa 4-6', en: 'Explorers', level: 'A1 · A2', emoji: '🧭' },
-  k78: { name: 'Klasa 7-8', en: 'Achievers · E8', level: 'A2 · B1', emoji: '🚀' },
-  adult: { name: 'Dorośli', en: 'Adults · Everyday English', level: 'A2 · B2', emoji: '☕' }
+  k13: { name: 'A1', en: 'Starter', level: 'Początkujący', emoji: '🐣' },
+  k46: { name: 'A2', en: 'Elementary', level: 'Podstawowy', emoji: '🧭' },
+  k78: { name: 'B1', en: 'Intermediate', level: 'Średniozaawansowany', emoji: '🚀' },
+  adult: { name: 'B2', en: 'Upper-intermediate · Everyday English', level: 'Codzienny angielski', emoji: '☕' }
 },
 skills: {
   reading:   { en: 'Reading',   pl: 'Czytanie',  emoji: '📖', color: '#2f9e6e', soft: '#e3f6ec', tip: 'Read slowly. Tap any underlined word to see it in Polish.', tipPl: 'Czytaj powoli. Dotknij podkreślonego słowa, aby zobaczyć tłumaczenie.' },
