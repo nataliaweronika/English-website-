@@ -207,7 +207,7 @@ function askPupilName(classCode, className, teacher) {
 /* ====================== audio: text-to-speech (shared British voices: wordbloom-voice.js) ====================== */
 var V = window.WBVoice;
 /* calmer speed for the youngest learners, natural speed for adults */
-function bandRate() { return { k13: 0.85, k46: 0.9, k78: 0.95, adult: 1 }[P.band] || 0.92; }
+function bandRate() { return { k13: 0.85, k46: 0.9, k78: 0.95, adult: 1, c1: 1.05 }[P.band] || 0.92; }
 function speak(text, opt) {
   opt = opt || {};
   if (!V || !V.supported) { toast('Ta przeglądarka nie odtwarza dźwięku. Spróbuj Chrome, Edge lub Safari.'); return Promise.resolve(); }
@@ -351,9 +351,9 @@ function lessonCard() {
 function moreBlock() {
   var from = CFG.plans['uczen-1m'].price;
   return '<div class="sec"><div class="sech"><div><h2>Ucz się dalej z WordBloom <span class="en" lang="en">· More</span></h2><p>Plan indywidualny, lekcje z lektorką i gotowe materiały.</p></div></div><div class="more3">' +
-    '<a class="mc" href="#plans" style="--c:var(--brand);--soft:var(--brandsoft)"><span class="mi">' + ic('user') + '</span><b>Plan indywidualny</b><p>Wszystkie ćwiczenia na każdym poziomie, od A1 do B2. Płatność jednorazowa, bez odnawiania.</p><span class="mf">od ' + from + ' zł / miesiąc ' + ic('arrow') + '</span></a>' +
+    '<a class="mc" href="#plans" style="--c:var(--brand);--soft:var(--brandsoft)"><span class="mi">' + ic('user') + '</span><b>Plan indywidualny</b><p>Wszystkie ćwiczenia na każdym poziomie, od A1 do C1. Płatność jednorazowa, bez odnawiania.</p><span class="mf">od ' + from + ' zł / miesiąc ' + ic('arrow') + '</span></a>' +
     '<a class="mc" href="#lessons" style="--c:#d98a1c;--soft:#fdf1dc"><span class="mi">' + ic('calendar') + '</span><b>Lekcje online</b><p>Rozmowa z lektorką 1:1 lub w małej grupie: 30, 45 lub 60 minut.</p><span class="mf">Umów lekcję ' + ic('arrow') + '</span></a>' +
-    '<a class="mc" href="/materials.html" style="--c:#2f9e6e;--soft:#e3f6ec"><span class="mi">' + ic('bag') + '</span><b>Sklep z materiałami</b><p>E8, matura, konwersacje i karty pracy do pobrania od razu po zakupie.</p><span class="mf">Przejdź do sklepu ' + ic('arrow') + '</span></a>' +
+    '<a class="mc" href="/materials.html" style="--c:#2f9e6e;--soft:#e3f6ec"><span class="mi">' + ic('bag') + '</span><b>Sklep z materiałami</b><p>Matura, egzamin ósmoklasisty i konwersacje: zeszyty PDF do pobrania od razu.</p><span class="mf">Przejdź do sklepu ' + ic('arrow') + '</span></a>' +
     '</div><div class="minor">Dla rodziców i nauczycieli: <a href="#parent">' + ic('parent') + 'Kącik rodzica</a><a href="#teacher">' + ic('teacher') + 'Plan dla klasy</a></div></div>';
 }
 /* ---------- online lessons ---------- */
@@ -482,7 +482,7 @@ function viewParent() {
     return '<tr><td>' + fmtDate(l.at) + '</td><td><span class="skl" style="color:' + k.color + '">' + ic(x.skill) + '<span>' + k.pl + '</span></span></td><td><b>' + esc(x.act.title) + '</b><br><small class="pl">' + esc(x.act.pl || '') + '</small></td><td>' + starsHtml(l.stars) + ' <small class="pl">' + Math.round(l.score * 100) + '%</small></td></tr>';
   }).join('') + '</table></div>' : '<p class="pl">Jeszcze nic: zachęć dziecko do pierwszego ćwiczenia! Darmowe ćwiczenia są oznaczone „Za darmo”.</p>') + '</div>';
   var texts = Object.keys(P.texts);
-  if (texts.length) h += '<div class="card" style="margin-top:16px"><h3 class="ch">' + ic('writing') + 'Teksty dziecka</h3>' + texts.map(function (id) { var x = ALL[id]; return x ? '<details style="margin-bottom:8px"><summary><b>' + esc(x.act.title) + '</b> <small class="pl">' + fmtDate(P.texts[id].at) + '</small></summary><p style="white-space:pre-wrap;background:#faf9f5;border-radius:12px;padding:12px">' + esc(P.texts[id].text) + '</p></details>' : ''; }).join('') + '</div>';
+  if (texts.length) h += '<div class="card" style="margin-top:16px"><h3 class="ch">' + ic('writing') + 'Teksty dziecka</h3>' + texts.map(function (id) { var x = ALL[id]; return x ? '<details style="margin-bottom:8px"><summary><b>' + esc(x.act.title) + '</b> <small class="pl">' + fmtDate(P.texts[id].at) + '</small></summary><p style="white-space:pre-wrap;background:#fbf9fd;border-radius:12px;padding:12px">' + esc(P.texts[id].text) + '</p></details>' : ''; }).join('') + '</div>';
   h += '<div class="card noprint" style="margin-top:16px"><h3 class="ch">' + ic('parent') + 'Jak pomagać w domu <span class="pl">· How to help</span></h3><div class="grid g2">' + SKILLS.map(function (s) { var k = D.skills[s]; return '<div><b class="skl" style="color:' + k.color + '">' + ic(s) + '<span>' + k.pl + '</span></b><ul style="padding-left:18px;margin:6px 0">' + D.parentTips[s].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></div>';
   h += '<div class="row noprint" style="margin-top:16px"><button class="btn" id="printRep">' + ic('print') + 'Drukuj raport</button><button class="btn light" id="editName">' + ic('writing') + 'Zmień imię dziecka</button><a class="btn ghost" href="#plans">' + ic('plans') + 'Dostęp i ceny</a></div>';
   h += '<p class="pl note">' + ic('lock') + '<span>Postępy zapisują się na tym urządzeniu. Nie zbieramy danych osobowych dziecka: w klasie nauczyciel widzi tylko imię i wyniki.</span></p>';
@@ -566,13 +566,13 @@ function bindAdmin(v) {
 function viewPlans() {
   var teacher = /teacher/.test(location.hash) || viewPlans.t === 'teacher';
   var kind = teacher ? 'teacher' : 'student';
-  var h = '<div style="text-align:center;max-width:680px;margin:0 auto"><div class="eyebrow">Dostęp i ceny · Plans</div><h1 style="font-size:40px;margin:6px 0 8px">Wybierz swój plan</h1><p>Wszystkie ćwiczenia: czytanie, słuchanie, mówienie i pisanie na poziomach A1, A2, B1 i B2. <b>Płatność jednorazowa: bez automatycznego odnawiania.</b></p><div class="pl">One-off payment, no auto-renewal. Access starts right after payment.</div>' +
+  var h = '<div style="text-align:center;max-width:680px;margin:0 auto"><div class="eyebrow">Dostęp i ceny · Plans</div><h1 style="font-size:40px;margin:6px 0 8px">Wybierz swój plan</h1><p>Wszystkie ćwiczenia: czytanie, słuchanie, mówienie i pisanie na poziomach A1, A2, B1, B2 i C1. <b>Płatność jednorazowa: bez automatycznego odnawiania.</b></p><div class="pl">One-off payment, no auto-renewal. Access starts right after payment.</div>' +
     '<div class="seg" style="margin-top:16px"><button data-k="student" class="' + (kind === 'student' ? 'on' : '') + '">' + ic('user') + 'Plan indywidualny</button><button data-k="teacher" class="' + (kind === 'teacher' ? 'on' : '') + '">' + ic('teacher') + 'Plan dla klasy</button></div></div>';
   h += '<div class="grid g3" style="margin-top:28px">' + Object.keys(CFG.plans).filter(function (k) { return CFG.plans[k].kind === kind; }).map(function (k) {
     var p = CFG.plans[k], per = (p.price / p.months).toFixed(2).replace('.', ','), save = p.months > 1 ? Math.round((1 - p.price / (CFG.plans[kind === 'teacher' ? 'klasa-1m' : 'uczen-1m'].price * p.months)) * 100) : 0;
     var feats = kind === 'teacher'
       ? ['Do ' + CFG.seats + ' uczniów z jednym kodem klasy', 'Tabela postępów całej klasy', 'Zadania tygodniowe dla uczniów', 'Wiadomość dla rodziców gotowa do wklejenia', 'Ty też masz pełny dostęp']
-      : [TOTAL + ' ćwiczeń · 4 umiejętności · poziomy A1-B2', 'Ćwiczenia mówienia z rozpoznawaniem mowy', 'Kącik rodzica z raportem do druku', 'Działa na telefonie, tablecie i komputerze', 'Gwiazdki, ogród i seria dni motywują do nauki'];
+      : [TOTAL + ' ćwiczeń · 4 umiejętności · poziomy A1-C1', 'Ćwiczenia mówienia z rozpoznawaniem mowy', 'Kącik rodzica z raportem do druku', 'Działa na telefonie, tablecie i komputerze', 'Gwiazdki, ogród i seria dni motywują do nauki'];
     return '<div class="plan' + (p.best ? ' best' : '') + '">' + (p.best ? '<span class="flag">Najczęściej wybierany</span>' : '') + '<b style="font-size:18px">' + p.months + ' ' + (p.months === 1 ? 'miesiąc' : p.months < 5 ? 'miesiące' : 'miesięcy') + '</b><div class="price">' + p.price + ' zł</div><small class="pl">' + per + ' zł / mies.' + (save > 0 ? ' · oszczędzasz ' + save + '%' : '') + '</small><ul>' + feats.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul><button class="btn' + (p.best ? '' : ' light') + ' big" data-buy="' + k + '">Kupuję · Buy</button></div>';
   }).join('') + '</div>';
   h += '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn ghost" data-code>' + ic('key') + 'Mam już kod · I have a code</button></div>';
@@ -661,6 +661,7 @@ function stepper(n, top, render) {
     host.appendChild(el('<div class="qstep"><span>Pytanie ' + (i + 1) + ' z ' + n + '</span><span class="dots">' + dots + '</span></div>'));
     render(i, host, function (ok, extra) {
       if (ok) CTX.right += ok === true ? 1 : ok;
+      burst(ok === true || ok >= .8);
       var fb = el('<div class="feedback on ' + (ok === true || ok >= .8 ? 'good' : 'bad') + '">' + praise(ok === true || ok >= .8) + (extra ? '<div style="font-weight:600;margin-top:4px">' + extra + '</div>' : '') + '</div>');
       host.appendChild(fb); host.appendChild(el(nextBtn(i + 1 >= n ? 'Zakończ · Finish' + ic('check') : null)));
       var nb = $('[data-next]', host); nb.onclick = function () { stopSpeak(); i++; go(); }; nb.focus({ preventScroll: true }); fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -702,7 +703,7 @@ function orderBoard(items, host, onDone) {
   host.appendChild(wrap);
   function draw() {
     $('#sAns', wrap).innerHTML = ans.map(function (i, k) { return '<button class="seqi" type="button" data-a="' + k + '"><span class="n">' + (k + 1) + '</span>' + esc(items[i]) + '</button>'; }).join('') || '<div class="pl" style="padding:10px;border:2px dashed var(--line);border-radius:14px;text-align:center">Tutaj pojawi się Twoja kolejność</div>';
-    $('#sPool', wrap).innerHTML = pool.map(function (i) { return '<button class="seqi" type="button" data-p="' + i + '"><span class="n" style="background:#d8d1c6">?</span>' + esc(items[i]) + '</button>'; }).join('');
+    $('#sPool', wrap).innerHTML = pool.map(function (i) { return '<button class="seqi" type="button" data-p="' + i + '"><span class="n" style="background:#d6cee3">?</span>' + esc(items[i]) + '</button>'; }).join('');
     $$('[data-p]', wrap).forEach(function (b) { b.onclick = function () { var i = +b.getAttribute('data-p'); pool.splice(pool.indexOf(i), 1); ans.push(i); draw(); }; });
     $$('[data-a]', wrap).forEach(function (b) { b.onclick = function () { var k = +b.getAttribute('data-a'); pool.push(ans.splice(k, 1)[0]); draw(); }; });
     $('#sCheck', wrap).disabled = pool.length > 0;
@@ -873,7 +874,7 @@ R.minimal = function (a, body) {
   });
 };
 function timerRing(sec) {
-  var c = 2 * Math.PI * 48, box = el('<div class="timer"><svg width="110" height="110"><circle cx="55" cy="55" r="48" fill="none" stroke="#f1efea" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="var(--speaking)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="0" data-r/></svg><b>' + sec + '</b></div>').firstChild;
+  var c = 2 * Math.PI * 48, box = el('<div class="timer"><svg width="110" height="110"><circle cx="55" cy="55" r="48" fill="none" stroke="#f3eff8" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="var(--speaking)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + c + '" stroke-dashoffset="0" data-r/></svg><b>' + sec + '</b></div>').firstChild;
   var t = null, left = sec;
   box.start = function (onEnd) { left = sec; clearInterval(t); t = setInterval(function () { left--; $('b', box).textContent = left; $('[data-r]', box).style.strokeDashoffset = c * (1 - left / sec); if (left <= 0) { clearInterval(t); onEnd && onEnd(); } }, 1000); };
   box.stop = function () { clearInterval(t); };
@@ -1062,12 +1063,42 @@ function finish(f, note) {
   if (stars === 3) confetti();
 }
 function confetti() {
-  var c = document.createElement('div'); c.className = 'confetti'; var cols = ['#b4436c', '#f2b632', '#e5625b', '#2f9e6e', '#8657c9'];
+  var c = document.createElement('div'); c.className = 'confetti'; var cols = ['#8b6cc9', '#f2b632', '#e5625b', '#2f9e6e', '#c94f9a'];
   for (var i = 0; i < 60; i++) { var p = document.createElement('i'); p.style.left = Math.random() * 100 + '%'; p.style.background = cols[i % 5]; p.style.animationDelay = Math.random() * .6 + 's'; p.style.animationDuration = 1.4 + Math.random() + 's'; c.appendChild(p); }
   document.body.appendChild(c); setTimeout(function () { c.remove(); }, 3200);
 }
 var syncT = null;
 function sync() { if (A.kind !== 'pupil' || !A.code) return; clearTimeout(syncT); syncT = setTimeout(function () { rpc('wb_progress_save', { p_code: A.code, p_progress: summary() }).catch(function () {}); }, 800); }
+
+/* ====================== tap & click feedback ====================== */
+var TAPPABLE = '.btn,.opt,.tile,.nav,.lv,.skgo,.mc,.go,.chip.cbtn,.pi,.seqi,.skt,.lnk,.frame,button.gap,.play,.slow,.mic,.bottom a,.seg button,.vsel,.vtry,.wfoot button,.band,.todo,.step,.skc';
+var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ripple(e) {
+  if (REDUCED) return;
+  var t = e.target.closest && e.target.closest(TAPPABLE); if (!t || t.disabled) return;
+  var r = t.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, cs = getComputedStyle(t);
+  if (cs.position === 'static') t.style.position = 'relative';
+  if (cs.overflow === 'visible') t.style.overflow = 'hidden';
+  var s = document.createElement('span'); s.className = 'rip';
+  s.style.width = s.style.height = d + 'px';
+  s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+  t.appendChild(s); setTimeout(function () { s.remove(); }, 650);
+}
+document.addEventListener('pointerdown', ripple, { passive: true });
+/* a little burst of petals where a correct answer was tapped */
+var lastTap = { x: innerWidth / 2, y: innerHeight / 2 };
+document.addEventListener('pointerdown', function (e) { lastTap = { x: e.clientX, y: e.clientY }; }, { passive: true, capture: true });
+function burst(ok) {
+  try { if (navigator.vibrate) navigator.vibrate(ok ? 12 : [25, 40, 25]); } catch (e) {}
+  if (!ok || REDUCED) return;
+  var cols = ['#8b6cc9', '#f3a6c8', '#c9b3ee', '#f6c444', CTX ? D.skills[CTX.skill].color : '#8b6cc9'];
+  for (var i = 0; i < 12; i++) {
+    var p = document.createElement('i'), a = (Math.PI * 2 * i) / 12 + Math.random() * .4, dist = 40 + Math.random() * 46;
+    p.className = 'petal'; p.style.left = lastTap.x + 'px'; p.style.top = lastTap.y + 'px'; p.style.background = cols[i % cols.length];
+    p.style.setProperty('--dx', Math.cos(a) * dist + 'px'); p.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+    document.body.appendChild(p); (function (q) { setTimeout(function () { q.remove(); }, 700); })(p);
+  }
+}
 
 /* ====================== start ====================== */
 window.WBSkills = { open: openAct };

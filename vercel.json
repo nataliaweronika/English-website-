@@ -2,18 +2,191 @@
   "headers": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "(?<sub>.*)\\.vercel\\.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ],
   "rewrites": [
-    { "source": "/pobierz", "destination": "/api/pobierz" },
-    { "source": "/e8-level-up-darmowa-probka.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/e8-level-up-darmowa-probka.pdf" },
-    { "source": "/sample-grades-13.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/sample-grades-13.pdf" },
-    { "source": "/sample-grades-48.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/sample-grades-48.pdf" },
-    { "source": "/4-Sample_A4_print-bfa68ee1.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/4-Sample_A4_print-bfa68ee1.pdf" },
-    { "source": "/4-WordBloom-Speaking-Sample-iPad-REFINED.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/4-WordBloom-Speaking-Sample-iPad-REFINED.pdf" },
-    { "source": "/5-WordBloom-Speaking-Sample-phone-REFINED.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/5-WordBloom-Speaking-Sample-phone-REFINED.pdf" },
-    { "source": "/6-WordBloom-Speaking-Sample-desktop-REFINED.pdf", "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/6-WordBloom-Speaking-Sample-desktop-REFINED.pdf" }
+    {
+      "source": "/pobierz",
+      "destination": "/api/pobierz"
+    },
+    {
+      "source": "/e8-level-up-darmowa-probka.pdf",
+      "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/e8-level-up-darmowa-probka.pdf"
+    },
+    {
+      "source": "/4-Sample_A4_print-bfa68ee1.pdf",
+      "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/4-Sample_A4_print-bfa68ee1.pdf"
+    },
+    {
+      "source": "/4-WordBloom-Speaking-Sample-iPad-REFINED.pdf",
+      "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/4-WordBloom-Speaking-Sample-iPad-REFINED.pdf"
+    },
+    {
+      "source": "/5-WordBloom-Speaking-Sample-phone-REFINED.pdf",
+      "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/5-WordBloom-Speaking-Sample-phone-REFINED.pdf"
+    },
+    {
+      "source": "/6-WordBloom-Speaking-Sample-desktop-REFINED.pdf",
+      "destination": "https://j5svubndmhemfeau.public.blob.vercel-storage.com/6-WordBloom-Speaking-Sample-desktop-REFINED.pdf"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/karty-pracy-angielski-klasa-1",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-2",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-3",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-4",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-5",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-6",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-7",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-8",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-1/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-2/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-3/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-4/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-5/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-6/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-7/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/karty-pracy-angielski-klasa-8/",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/esl-worksheets",
+      "destination": "/esl-speaking-activities/",
+      "permanent": true
+    },
+    {
+      "source": "/esl-worksheets/",
+      "destination": "/esl-speaking-activities/",
+      "permanent": true
+    },
+    {
+      "source": "/look-inside-grades-1-3-term1.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/look-inside-grades-1-3-term2.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/look-inside-grades-1-3-term3.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/look-inside-grades-1-3-year.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/look-inside-grades-4-8-term1.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/look-inside-grades-4-8-term2.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/look-inside-grades-4-8-year.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/sample-grades-1-3.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/sample-grades-4-8.html",
+      "destination": "/materials.html",
+      "permanent": true
+    },
+    {
+      "source": "/sample-grades-13.pdf",
+      "destination": "/materials.html",
+      "permanent": false
+    },
+    {
+      "source": "/sample-grades-48.pdf",
+      "destination": "/materials.html",
+      "permanent": false
+    }
   ]
 }
