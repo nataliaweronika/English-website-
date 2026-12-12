@@ -239,7 +239,7 @@ speaking: [
  { id:'sad-3', type:'picture', title:'Describe the situation', pl:'Opisz sytuację', scene:'🏢 💻 ☕ 👩‍💼 👨‍💼 📊',
    prompts:['Describe what you can see.','What do you think the people are talking about?','Do you prefer working from home or in an office? Why?','What makes a good workplace?'], frames:['In the picture I can see…','It looks like they are…','They might be discussing…','Personally, I prefer… because…','For me, a good workplace is…'], seconds:90 },
  { id:'sad-4', type:'repeat', title:'Polite requests', pl:'Uprzejme prośby', items:['Would you mind opening the window?','Could I possibly leave a bit earlier today?','I was wondering if you could help me.','Do you think you could call me back later?'] },
- { id:'sad-5', type:'minimal', title:'Sounds Poles mix up', pl:'Dźwięki, które mylą Polacy', items:[['ship','sheep','🚢','🐑'],['think','sink','💭','🚰'],['live','leave','🏠','🚪'],['work','walk','💼','🚶']] }
+ { id:'sad-5', type:'minimal', title:'Sounds that are easy to mix up', pl:'Dźwięki, które łatwo pomylić', items:[['ship','sheep','🚢','🐑'],['think','sink','💭','🚰'],['live','leave','🏠','🚪'],['work','walk','💼','🚶']] }
 ],
 writing: [
  { id:'wad-1', type:'fix', title:'Typical mistakes of adult learners', pl:'Typowe błędy dorosłych',

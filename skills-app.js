@@ -394,22 +394,19 @@ function viewHome() {
   else if (!A.full) go = '<a class="go" href="#plans"><span class="gi" style="background:var(--brandsoft);color:var(--brand2)">' + ic('lock') + '</span><span class="gt"><small>Darmowe ćwiczenia zrobione</small><b>Odblokuj kolejne ćwiczenia</b></span><span class="ga" aria-hidden="true">' + ic('arrow') + '</span></a>';
   else go = '<div class="go"><span class="gi" style="background:var(--oksoft);color:var(--ok)">' + ic('trophy') + '</span><span class="gt"><small>Brawo! · Well done!</small><b>Wszystko zrobione na tym poziomie</b></span></div>';
 
-  var acc;
-  if (A.kind === 'pupil') acc = '<span>' + ic('teacher') + esc(A.className || 'Konto klasowe') + '</span>';
-  else if (A.kind === 'teacher') acc = '<span>' + ic('teacher') + 'Konto nauczyciela</span><a class="lnk" href="#teacher">Panel klasy →</a>';
-  else if (A.full) acc = '<span>' + ic('check') + 'Pełny dostęp' + (A.expires ? ' do ' + fmtDate(A.expires) : '') + '</span>';
-  else acc = '<span>' + ic('gift') + 'Wersja darmowa</span><a class="lnk solid" href="#plans">Odblokuj wszystko</a><button class="lnk" type="button" data-code>' + ic('key') + 'Mam kod</button>';
-  if (!name) acc += '<button class="lnk" type="button" id="setName">' + ic('writing') + 'Jak masz na imię?</button>';
+  var foot = '';
+  if (A.kind === 'pupil') foot = '<span>' + ic('teacher') + esc(A.className || 'Konto klasowe') + '</span>';
+  else if (A.kind === 'teacher') foot = '<a href="#teacher">' + ic('teacher') + 'Panel klasy</a>';
+  else if (!A.full) foot = '<span>' + ic('gift') + 'Wersja darmowa</span><button type="button" data-code>' + ic('key') + 'Mam kod</button>';
 
-  var left = Math.max(0, P.goal - wk);
-  h += '<div class="hx"><div class="hx-main"><div class="eyebrow">Skills Studio · ' + esc(b.name) + ' · ' + b.level + '</div>' +
-    '<h1>' + (name ? 'Cześć, ' + esc(name) + '!' : 'Cześć! Gotowy/a?') + '</h1>' +
-    '<p class="sub">Czytaj, słuchaj, mów i pisz po angielsku: po 5 minut dziennie.<small lang="en">Read, listen, speak and write in English: five minutes a day.</small></p>' +
-    go + '<div class="acc">' + acc + '</div></div>' +
-    '<div class="card hx-side"><div class="goal">' + ring(wk / P.goal * 100, '<b>' + wk + '/' + P.goal + '</b><small>tydzień</small>') +
-    '<div><h3>Cel tygodnia</h3><p class="pl">' + (left ? 'Jeszcze ' + left + ' ' + plural(left, 'ćwiczenie', 'ćwiczenia', 'ćwiczeń') + ' do celu.<br><span lang="en">' + left + ' to go this week.</span>' : 'Cel osiągnięty!<br><span lang="en">Weekly goal reached.</span>') + '</p></div></div>' +
-    '<div class="minis"><div class="m-star">' + ic('star') + '<b>' + totalStars() + '</b><small>gwiazdki</small></div><div class="m-fire">' + ic('flame') + '<b>' + streak() + '</b><small>dni z rzędu</small></div><div class="m-flower">' + ic('sprout') + '<b>' + done + '</b><small>kwiatki</small></div></div>' +
-    '<div class="garden2' + (done ? '' : ' empty') + '" aria-label="Twój ogród">' + garden() + '</div></div></div>';
+  /* 1. welcome: one action and this week's progress */
+  h += '<div class="wel"><div class="wl"><div class="eyebrow">Poziom ' + esc(b.name) + ' · ' + esc(b.level) + '</div>' +
+    '<h1>' + (name ? 'Cześć, ' + esc(name) + '!' : 'Cześć! Zaczynamy?') + '</h1><p class="sub">5 minut angielskiego dziennie: czytanie, słuchanie, mówienie i pisanie.</p>' +
+    go + (foot ? '<div class="wfoot">' + foot + '</div>' : '') + '</div>' +
+    '<div class="wr">' + ring(wk / P.goal * 100, '<b>' + wk + '/' + P.goal + '</b><small>w tygodniu</small>') +
+    '<div class="wst"><span>' + ic('star') + '<b>' + totalStars() + '</b> gwiazdki</span><span>' + ic('flame') + '<b>' + streak() + '</b> dni z rzędu</span></div></div></div>';
+
+  /* 2. level */
   h += levelRow();
 
   if (A.assignment && A.assignment.ids && A.assignment.ids.length) {
@@ -417,23 +414,21 @@ function viewHome() {
       A.assignment.ids.filter(function (id) { return ALL[id]; }).map(function (id) { return todoRow(ALL[id].act, ALL[id].skill); }).join('') + '</div></div>';
   }
 
-  h += '<div class="sec"><div class="sech"><div><h2>Twój plan na dziś <span class="en" lang="en">· Today</span></h2><p>Jedno ćwiczenie z każdej umiejętności, krok po kroku.</p></div></div><div class="steps">' + SKILLS.map(function (s, i) {
-    var k = D.skills[s], a = nextFor(s), st = skillStats(s), sty = ' style="--c:' + k.color + '"', n = '<span class="n"><span class="sn">' + ic(s) + '</span>' + k.pl + '<em>' + (i + 1) + '/4</em></span>';
-    if (a) { var t = D.types[a.type]; return '<button type="button" class="step" data-open="' + a.id + '"' + sty + '><span class="tx">' + n + '<b>' + esc(a.title) + '</b><small>' + t[1] + ' <span lang="en">· ' + t[0] + '</span></small></span><span class="st"><i>Start ' + ic('arrow') + '</i></span></button>'; }
-    if (st.done === st.total) return '<a class="step done" href="#' + s + '"' + sty + '><span class="tx">' + n + '<b>Wszystko zrobione</b><small>' + st.done + '/' + st.total + ' ćwiczeń</small></span><span class="st"><i>' + ic('check') + 'Gotowe</i></span></a>';
-    return '<a class="step lockd" href="#plans"' + sty + '><span class="tx">' + n + '<b>Kolejne ćwiczenia w pełnej wersji</b><small>' + st.done + '/' + st.total + ' zrobione</small></span><span class="st"><i>' + ic('lock') + 'Odblokuj</i></span></a>';
+  /* 3. the four skills, each with its next exercise */
+  h += '<div class="sec"><div class="sech"><h2>Umiejętności <span class="en" lang="en">· Skills</span></h2></div><div class="sk4">' + SKILLS.map(function (s) {
+    var k = D.skills[s], st = skillStats(s), a = nextFor(s), cv = '--c:' + k.color + ';--soft:' + k.soft;
+    var next = a ? '<button type="button" class="skgo" data-open="' + a.id + '"><span><small>Dalej</small>' + esc(a.title) + '</span><i>Start' + ic('arrow') + '</i></button>'
+      : st.done === st.total ? '<a class="skgo done" href="#' + s + '"><span><small>Gotowe</small>Wszystko zrobione</span><i>' + ic('check') + '</i></a>'
+      : '<a class="skgo lk" href="#plans"><span><small>Pełna wersja</small>Odblokuj kolejne ćwiczenia</span><i>' + ic('lock') + '</i></a>';
+    return '<div class="skc2" style="' + cv + '"><a class="skt" href="#' + s + '"><span class="si">' + ic(s) + '</span><span class="tx"><h3>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h3><span class="meta">' + st.done + ' / ' + st.total + ' ćwiczeń</span></span><span class="pb"><i style="width:' + Math.round(st.done / st.total * 100) + '%"></i></span></a>' + next + '</div>';
   }).join('') + '</div></div>';
 
-  h += '<div class="sec"><div class="sech"><h2>Umiejętności <span class="en" lang="en">· Skills</span></h2></div><div class="sk4">' + SKILLS.map(function (s) {
-    var k = D.skills[s], st = skillStats(s), a = nextFor(s);
-    return '<a class="skc" href="#' + s + '" style="--c:' + k.color + ';--soft:' + k.soft + '">' + ring(st.done / st.total * 100, ic(s), 'sm', k.color) + '<div class="tx"><h3>' + k.pl + ' <span lang="en">· ' + k.en + '</span></h3><div class="meta">' + st.done + ' / ' + st.total + ' ćwiczeń' + (st.avg != null ? ' · średnio ' + Math.round(st.avg * 100) + '%' : '') + '</div>' + (a ? '<div class="nx">Dalej: ' + esc(a.title) + '</div>' : '') + '</div><span class="chev" aria-hidden="true">' + ic('arrow') + '</span></a>';
-  }).join('') + '</div></div>';
+  /* 4. plans, lessons, shop */
   h += moreBlock();
 
   $('#v-home').innerHTML = h;
   $$('[data-band]', $('#v-home')).forEach(function (b) { b.onclick = function () { P.band = b.getAttribute('data-band'); save(); refresh(); }; });
   bindTodos($('#v-home'));
-  var sn = $('#setName'); if (sn) sn.onclick = askName;
   showLevel($('#v-home'));
 }
 function todoRow(a, s) {
