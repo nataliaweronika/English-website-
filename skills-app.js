@@ -353,8 +353,7 @@ function moreBlock() {
 function viewLessons() {
   var h = '<div class="lhero"><div class="tx"><div class="eyebrow">Lekcje online · Online lessons</div><h1>Mów po angielsku z lektorką</h1>' +
     '<p>Lekcje na żywo przez internet, dopasowane do Twojego poziomu i celu. Ćwiczenia w Skills Studio uzupełniają zajęcia między lekcjami.</p>' +
-    '<div class="row" style="margin-top:16px"><a class="btn big" href="' + LESSON_URL + '">' + ic('mail') + 'Chcę umówić lekcję</a><a class="btn big msgr" href="' + MSGR_URL + '" target="_blank" rel="noopener">' + ic('chat') + 'Messenger</a></div></div>' +
-    '<div class="lprice"><small>Cena</small><b>80 zł</b><span>za 60 minut</span></div></div>';
+    '<div class="row" style="margin-top:16px"><a class="btn big" href="' + LESSON_URL + '">' + ic('mail') + 'Chcę umówić lekcję</a><a class="btn big msgr" href="' + MSGR_URL + '" target="_blank" rel="noopener">' + ic('chat') + 'Messenger</a></div></div>' + '</div>';
   h += '<div class="grid g3" style="margin-top:18px">' +
     '<div class="card how"><span class="hi">' + ic('user') + '</span><h3>Lekcja 1:1</h3><p class="pl">Tylko Ty i lektorka: tempo i tematy ustalamy razem.</p></div>' +
     '<div class="card how"><span class="hi">' + ic('parent') + '</span><h3>Mała grupa</h3><p class="pl">Rozmowa w kilka osób: więcej mówienia w dobrej atmosferze.</p></div>' +
