@@ -82,6 +82,13 @@ var ICO = {
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
   gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
   bag: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  play: '<path d="M7 4v16l13-8z"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  slow: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  undo: '<path d="M20 5H9l-7 7 7 7h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m18 9-6 6M12 9l6 6"/>',
   trophy: '<path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'
 };
 function ic(n, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || '') + '</svg>'; }
@@ -212,12 +219,12 @@ function stopSpeak() { if (V) V.stop(); }
 function audioBox(getText, opts) {
   opts = opts || {};
   var box = document.createElement('div'); box.className = 'audio';
-  box.innerHTML = '<button class="play" type="button" aria-label="Odtwórz / Play">▶</button><button class="slow" type="button">🐢 Wolniej · Slow</button><div style="flex:1;min-width:140px"><b>' + (opts.label || 'Posłuchaj · Listen') + '</b><div class="pl">' + (opts.sub || 'Możesz słuchać wiele razy. · Play as many times as you like.') + '</div></div><button class="slow vpick" type="button" title="Zmień głos · Change voice" aria-label="Zmień głos">🔊 Głos</button>';
+  box.innerHTML = '<button class="play" type="button" aria-label="Odtwórz / Play">' + ic('play') + '</button><button class="slow" type="button">' + ic('slow') + 'Wolniej · Slow</button><div style="flex:1;min-width:140px"><b>' + (opts.label || 'Posłuchaj · Listen') + '</b><div class="pl">' + (opts.sub || 'Możesz słuchać wiele razy. · Play as many times as you like.') + '</div></div><button class="slow vpick" type="button" title="Zmień głos · Change voice" aria-label="Zmień głos">' + ic('voice') + 'Głos</button>';
   var play = $('.play', box), slow = $('.slow', box), busy = false, runId = 0;
-  function reset() { busy = false; play.classList.remove('on'); play.textContent = '▶'; }
+  function reset() { busy = false; play.classList.remove('on'); play.innerHTML = ic('play'); }
   function run(slowMode) {
     if (busy) { speakLines.stop = true; stopSpeak(); reset(); return; }
-    var id = ++runId; busy = true; play.classList.add('on'); play.textContent = '■';
+    var id = ++runId; busy = true; play.classList.add('on'); play.innerHTML = ic('stop');
     var rate = slowMode ? bandRate() * 0.75 : bandRate();
     var t = getText(); var p = Array.isArray(t) ? speakLines(t, rate) : V.speak(t, { rate: rate });
     p.then(function () { if (id !== runId) return; reset(); if (opts.onPlayed) opts.onPlayed(); });
@@ -248,8 +255,8 @@ function voiceModal() {
     var sample = 'Hello! I\'m your WordBloom voice. Let\'s practise English together.';
     function row(v) { var on = cur && v.voiceURI === cur.voiceURI; return '<div class="vrow' + (on ? ' on' : '') + '"><button type="button" class="vsel" data-uri="' + esc(v.voiceURI) + '">' + (on ? '✓ ' : '') + esc(V.label(v)) + '</button><button type="button" class="vtry" data-try="' + esc(v.voiceURI) + '" aria-label="Posłuchaj próbki">▶</button></div>'; }
     var sp = V.getSpeed();
-    openModal('<h2>Wybierz głos 🔊</h2><p class="pl">Lektor czyta ćwiczenia po angielsku z akcentem brytyjskim. Wybór zapisze się na tym urządzeniu. · Choose a voice.</p>' +
-      '<div style="margin:14px 0 6px"><b>Tempo · Speed</b></div><div class="seg" id="vSpeed">' + [[0.85, '🐢 Wolniej'], [1, 'Normalnie'], [1.12, '🐇 Szybciej']].map(function (x) { return '<button type="button" data-sp="' + x[0] + '" class="' + (Math.abs(sp - x[0]) < .01 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    openModal('<h2>Wybierz głos</h2><p class="pl">Lektor czyta ćwiczenia po angielsku z akcentem brytyjskim. Wybór zapisze się na tym urządzeniu. · Choose a voice.</p>' +
+      '<div style="margin:14px 0 6px"><b>Tempo · Speed</b></div><div class="seg" id="vSpeed">' + [[0.85, 'Wolniej'], [1, 'Normalnie'], [1.12, 'Szybciej']].map(function (x) { return '<button type="button" data-sp="' + x[0] + '" class="' + (Math.abs(sp - x[0]) < .01 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       (gb.length ? '<div style="margin:16px 0 6px"><b>🇬🇧 Brytyjskie · British</b></div><div class="vlist">' + gb.map(row).join('') + '</div>' : '<div class="banner warn" style="margin-top:14px">Na tym urządzeniu nie ma brytyjskiego głosu. W Chrome lub Edge będzie ich więcej. Możesz też dodać głos „English (UK)” w ustawieniach systemu.</div>') +
       (other.length ? '<details style="margin-top:12px"><summary style="font-weight:800;cursor:pointer">Inne akcenty · Other accents (' + other.length + ')</summary><div class="vlist" style="margin-top:8px">' + other.map(row).join('') + '</div></details>' : '') +
       '<button class="btn big" type="button" style="width:100%;margin-top:16px" data-close>Gotowe · Done</button>' +
@@ -618,14 +625,16 @@ var CTX = null;
 function openAct(id) {
   var x = ALL[id]; if (!x) return;
   if (!canOpen(id)) {
-    openModal('<h2>To ćwiczenie jest w pełnej wersji 🔒</h2><p>Odblokuj wszystkie ' + TOTAL + ' ćwiczeń: czytanie, słuchanie, mówienie i pisanie, od 19 zł miesięcznie, bez automatycznego odnawiania.</p><div class="pl">Unlock all activities from 19 zł a month.</div><div class="grid" style="margin-top:16px"><a class="btn big" href="#plans" id="lp">Zobacz plany</a><button class="btn big light" id="lc">🔑 Mam kod</button></div>');
+    openModal('<h2>To ćwiczenie jest w pełnej wersji</h2><p>Odblokuj wszystkie ' + TOTAL + ' ćwiczeń: czytanie, słuchanie, mówienie i pisanie, od 19 zł miesięcznie, bez automatycznego odnawiania.</p><div class="pl">Unlock all activities from 19 zł a month.</div><div class="grid" style="margin-top:16px"><a class="btn big" href="#plans" id="lp">Zobacz plany</a><button class="btn big light" id="lc">' + ic('key') + 'Mam kod</button></div>');
     $('#lp').onclick = closeModal; $('#lc').onclick = codeModal; return;
   }
   var a = x.act, k = D.skills[x.skill], t = D.types[a.type];
   CTX = { id: id, act: a, skill: x.skill, start: Date.now(), right: 0, n: 0 };
-  $('#pTitle').textContent = k.emoji + ' ' + a.title;
-  $('#pSub').textContent = t[1] + ' · ' + t[0];
-  $('#pBar').style.background = k.color; setBar(0);
+  $('#pTitle').textContent = a.title;
+  $('#pSub').textContent = k.pl + ' · ' + t[1];
+  $('#pIc').innerHTML = ic(x.skill);
+  var pl = $('#player'); pl.style.setProperty('--c', k.color); pl.style.setProperty('--soft', k.soft);
+  $('#pBar').style.background = k.color; setBar(0); $('#pCount').textContent = '';
   $('#player').classList.add('on'); document.body.style.overflow = 'hidden';
   var body = $('#pBody'); body.innerHTML = '';
   R[a.type](a, body);
@@ -638,25 +647,27 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && !/TEXTAREA|INPUT/.test(document.activeElement.tagName)) { var n = $('#pBody [data-next]'); if (n) { e.preventDefault(); n.click(); } }
 });
 function setBar(f) { $('#pBar').style.width = Math.round(f * 100) + '%'; }
-function instr(en, pl, ic) { return '<div class="instr"><span class="ic">' + (ic || '💡') + '</span><div><b>' + (pl || en) + '</b>' + (pl ? '<div class="pl" lang="en">' + en + '</div>' : '') + '</div></div>'; }
+function setCount(i, n) { $('#pCount').textContent = n > 1 ? Math.min(i + 1, n) + ' / ' + n : ''; }
+function instr(en, pl) { return '<div class="instr"><span class="ic">' + ic(CTX ? CTX.skill : 'bulb') + '</span><div><b>' + (pl || en) + '</b>' + (pl ? '<div class="pl" lang="en">' + en + '</div>' : '') + '</div></div>'; }
 function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d; }
-function praise(ok) { var g = ['Brawo! Great job! 🎉', 'Super! Well done! ⭐', 'Świetnie! Excellent! 🌟', 'Tak jest! That\'s right! ✅'], b = ['Prawie! Not quite. 💪', 'Spróbuj jeszcze! Keep going! 🌱']; var l = ok ? g : b; return l[Math.floor(Math.random() * l.length)]; }
-function nextBtn(label) { return '<div class="pfoot"><button class="btn big" data-next type="button">' + (label || 'Dalej · Next →') + '</button></div>'; }
+function praise(ok) { var g = ['Brawo! Great job!', 'Super! Well done!', 'Świetnie! Excellent!', 'Tak jest! That\'s right!'], b = ['Prawie! Not quite.', 'Spróbuj jeszcze! Keep going!']; var l = ok ? g : b; return '<span class="fbh">' + ic(ok ? 'check' : 'x') + l[Math.floor(Math.random() * l.length)] + '</span>'; }
+function nextBtn(label) { return '<div class="pfoot"><button class="btn big" data-next type="button">' + (label || 'Dalej · Next' + ic('arrow')) + '</button></div>'; }
 
 /* generic stepper: render(i, host, done(correct)) */
 function stepper(n, top, render) {
   var i = 0, body = $('#pBody');
   CTX.n = n;
   function go() {
-    setBar(i / n);
+    setBar(i / n); setCount(i, n);
     if (i >= n) return finish(CTX.right / n);
     body.innerHTML = ''; if (top) body.appendChild(top);
     var host = el(''); body.appendChild(host);
-    host.appendChild(el('<div class="pl" style="font-weight:800;margin-bottom:6px">' + (i + 1) + ' / ' + n + '</div>'));
+    var dots = ''; for (var d = 0; d < n; d++) dots += '<i class="' + (d < i ? 'dn' : d === i ? 'on' : '') + '"></i>';
+    host.appendChild(el('<div class="qstep"><span>Pytanie ' + (i + 1) + ' z ' + n + '</span><span class="dots">' + dots + '</span></div>'));
     render(i, host, function (ok, extra) {
       if (ok) CTX.right += ok === true ? 1 : ok;
       var fb = el('<div class="feedback on ' + (ok === true || ok >= .8 ? 'good' : 'bad') + '">' + praise(ok === true || ok >= .8) + (extra ? '<div style="font-weight:600;margin-top:4px">' + extra + '</div>' : '') + '</div>');
-      host.appendChild(fb); host.appendChild(el(nextBtn(i + 1 >= n ? 'Zakończ · Finish ✓' : null)));
+      host.appendChild(fb); host.appendChild(el(nextBtn(i + 1 >= n ? 'Zakończ · Finish' + ic('check') : null)));
       var nb = $('[data-next]', host); nb.onclick = function () { stopSpeak(); i++; go(); }; nb.focus({ preventScroll: true }); fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }
@@ -708,7 +719,7 @@ function orderBoard(items, host, onDone) {
     $('#sReset', wrap).remove(); this.remove();
     var f = right / items.length;
     host.appendChild(el('<div class="feedback on ' + (f === 1 ? 'good' : 'bad') + '">' + (f === 1 ? praise(true) : 'Dobrze: ' + right + ' z ' + items.length + '. Poprawna kolejność:<ol style="margin:6px 0 0">' + items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>') + '</div>'));
-    host.appendChild(el(nextBtn('Zakończ · Finish ✓'))); $('[data-next]', host).onclick = function () { onDone(f); };
+    host.appendChild(el(nextBtn('Zakończ · Finish' + ic('check')))); $('[data-next]', host).onclick = function () { onDone(f); };
   };
 }
 
@@ -727,7 +738,7 @@ R.tf = function (a, body) {
 };
 function tfStep(host, s, val, done) {
   host.appendChild(el('<div class="q">' + esc(s) + '</div>'));
-  var box = el('<div class="tfbtns"><button class="opt" type="button" data-v="1">✅ True · Prawda</button><button class="opt" type="button" data-v="0">❌ False · Fałsz</button></div>').firstChild;
+  var box = el('<div class="tfbtns"><button class="opt" type="button" data-v="1">' + ic('check') + 'True · Prawda</button><button class="opt" type="button" data-v="0">' + ic('x') + 'False · Fałsz</button></div>').firstChild;
   host.appendChild(box);
   $$('.opt', box).forEach(function (b) { b.onclick = function () { $$('.opt', box).forEach(function (x) { x.disabled = true; }); var ok = (b.getAttribute('data-v') === '1') === val; b.classList.add(ok ? 'right' : 'wrong'); if (!ok) $('[data-v="' + (val ? 1 : 0) + '"]', box).classList.add('right'); done(ok, ok ? '' : 'To zdanie jest ' + (val ? '<b>prawdziwe</b> (true).' : '<b>fałszywe</b> (false).')); }; });
 }
@@ -746,7 +757,7 @@ R.match = function (a, body) {
     if (x.classList.contains('done')) return;
     if (!sel) { toast('Najpierw wybierz kartę po lewej · Pick a left card first'); return; }
     if (sel.dataset.i === x.dataset.i) { sel.classList.remove('sel'); sel.classList.add('done'); x.classList.add('done'); sel.disabled = x.disabled = true; speak(x.textContent, { rate: .9 }); sel = null; found++; setBar(found / a.pairs.length);
-      if (found === a.pairs.length) { var f = a.pairs.length / (a.pairs.length + miss); body.appendChild(el('<div class="feedback on good">' + praise(true) + (miss ? ' (pomyłki: ' + miss + ')' : ' Bez pomyłek!') + '</div>' + nextBtn('Zakończ · Finish ✓'))); $('[data-next]', body).onclick = function () { finish(f); }; }
+      if (found === a.pairs.length) { var f = a.pairs.length / (a.pairs.length + miss); body.appendChild(el('<div class="feedback on good">' + praise(true) + (miss ? ' (pomyłki: ' + miss + ')' : ' Bez pomyłek!') + '</div>' + nextBtn('Zakończ · Finish' + ic('check')))); $('[data-next]', body).onclick = function () { finish(f); }; }
     } else { miss++; x.classList.add('shake', 'wrong'); setTimeout(function () { x.classList.remove('shake', 'wrong'); }, 400); }
   }; });
 };
@@ -766,7 +777,7 @@ R.gap = function (a, body) {
   $('#gCheck', g).onclick = function () {
     var right = 0; $$('.gap', g).forEach(function (x, i) { var ok = bank[fill[i]] === answers[i]; if (ok) right++; else x.innerHTML = '<s>' + esc(bank[fill[i]]) + '</s> ' + esc(answers[i]); x.classList.add(ok ? 'right' : 'wrong'); x.disabled = true; });
     this.remove(); $('#bank', g).remove();
-    body.appendChild(el('<div class="feedback on ' + (right === answers.length ? 'good' : 'bad') + '">' + (right === answers.length ? praise(true) : 'Dobrze: ' + right + ' z ' + answers.length + '. Sprawdź poprawki powyżej.') + '</div>' + nextBtn('Zakończ · Finish ✓')));
+    body.appendChild(el('<div class="feedback on ' + (right === answers.length ? 'good' : 'bad') + '">' + (right === answers.length ? praise(true) : 'Dobrze: ' + right + ' z ' + answers.length + '. Sprawdź poprawki powyżej.') + '</div>' + nextBtn('Zakończ · Finish' + ic('check'))));
     $('[data-next]', body).onclick = function () { finish(right / answers.length); };
     speak(a.text.replace(/[\[\]]/g, ''), { rate: .9 });
   };
@@ -779,21 +790,21 @@ R.pick = function (a, body) {
   var text = a.items.some(function (it) { return it.a.length > 4; });
   stepper(a.items.length, top, function (i, host, done) {
     cur = i; var it = a.items[i], opts = shuffle(it.opts.slice()); ab.autoplay();
-    mcq(host, 'Co słyszysz? · What do you hear?', opts, opts.indexOf(it.a), function (ok, ex) { done(ok, (ok ? '' : ex + '<br>') + '🔊 „' + esc(it.say) + '”'); }, 'opts emojis' + (text ? ' text' : ''));
+    mcq(host, 'Co słyszysz? · What do you hear?', opts, opts.indexOf(it.a), function (ok, ex) { done(ok, (ok ? '' : ex + '<br>') + 'Nagranie: „' + esc(it.say) + '”'); }, 'opts emojis' + (text ? ' text' : ''));
   });
 };
 R.lmcq = function (a, body) {
   var played = false;
   var top = el(instr('Listen to the conversation. Then answer the questions.', 'Posłuchaj rozmowy, a potem odpowiedz na pytania.', '🎧'));
   top.appendChild(audioBox(function () { return a.script; }, { label: 'Rozmowa · Conversation', onPlayed: function () { played = true; } }));
-  var tr = el('<details class="card" style="padding:12px 16px;margin-bottom:16px"><summary><b>📝 Pokaż tekst · Show transcript</b> <small class="pl">(najpierw spróbuj bez!)</small></summary><div style="margin-top:8px">' + a.script.map(function (l) { return '<p style="margin:4px 0"><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') + '</div></details>');
+  var tr = el('<details class="card" style="padding:12px 16px;margin-bottom:16px"><summary><b>' + ic('eye') + ' Pokaż tekst · Show transcript</b> <small class="pl">(najpierw spróbuj bez!)</small></summary><div style="margin-top:8px">' + a.script.map(function (l) { return '<p style="margin:4px 0"><b>' + esc(l[0]) + ':</b> ' + esc(l[1]) + '</p>'; }).join('') + '</div></details>');
   top.appendChild(tr);
   stepper(a.q.length, top, function (i, host, done) { mcq(host, a.q[i][0], a.q[i][1], a.q[i][2], done); });
 };
 R.ltf = function (a, body) {
   var top = el(instr('Listen. Are the sentences true or false?', 'Posłuchaj. Czy zdania są prawdziwe, czy fałszywe?', '🎧'));
   top.appendChild(audioBox(function () { return a.script; }));
-  top.appendChild(el('<details class="card" style="padding:12px 16px;margin-bottom:16px"><summary><b>📝 Pokaż tekst · Show transcript</b></summary><p>' + esc(a.script) + '</p></details>'));
+  top.appendChild(el('<details class="card" style="padding:12px 16px;margin-bottom:16px"><summary><b>' + ic('eye') + ' Pokaż tekst · Show transcript</b></summary><p>' + esc(a.script) + '</p></details>'));
   stepper(a.items.length, top, function (i, host, done) { tfStep(host, a.items[i][0], a.items[i][1], done); });
 };
 R.lorder = function (a, body) {
@@ -814,7 +825,7 @@ R.dict = function (a, body) {
       var exp = words(a.items[i]), got = words(inp.value), pool = got.slice(), html = exp.map(function (w) { var k = pool.indexOf(w); if (k > -1) { pool.splice(k, 1); return '<span class="ok">' + esc(w) + '</span>'; } return '<span class="miss">' + esc(w) + '</span>'; }).join(' ');
       var right = exp.length - $$('.miss', el(html)).length, extra = pool.length, score = Math.max(0, (right - extra * .5) / exp.length);
       inp.disabled = true; $('button', f).remove();
-      done(score >= .999 ? true : score, '<div class="diff" style="margin-top:6px">' + html + '</div><div style="margin-top:6px">✔ ' + esc(a.items[i]) + '</div>');
+      done(score >= .999 ? true : score, '<div class="diff" style="margin-top:6px">' + html + '</div><div style="margin-top:6px">' + ic('check') + ' ' + esc(a.items[i]) + '</div>');
     };
   });
 };
@@ -822,10 +833,10 @@ R.dict = function (a, body) {
 /* ---------- SPEAKING ---------- */
 function micUI(host, expected, done, opts) {
   opts = opts || {};
-  var box = el('<div style="text-align:center"><button class="mic" type="button" aria-label="Nagrywaj / Speak">🎙️</button><div class="pl" style="margin-top:8px;font-weight:700" data-hint>' + (SR ? 'Dotknij mikrofonu i powiedz · Tap and speak' : 'Powiedz na głos, potem oceń się · Say it aloud, then rate yourself') + '</div><div class="heard" style="margin-top:10px"></div></div>');
+  var box = el('<div style="text-align:center"><button class="mic" type="button" aria-label="Nagrywaj / Speak">' + ic('speaking') + '</button><div class="pl" style="margin-top:8px;font-weight:700" data-hint>' + (SR ? 'Dotknij mikrofonu i powiedz · Tap and speak' : 'Powiedz na głos, potem oceń się · Say it aloud, then rate yourself') + '</div><div class="heard" style="margin-top:10px"></div></div>');
   host.appendChild(box);
   var mic = $('.mic', box), heard = $('.heard', box), tries = 0;
-  if (!SR) { selfRate(host, done); mic.onclick = function () { speak(expected, { rate: .9 }); }; mic.textContent = '🔊'; return; }
+  if (!SR) { selfRate(host, done); mic.onclick = function () { speak(expected, { rate: .9 }); }; mic.innerHTML = ic('voice'); return; }
   mic.onclick = function () {
     if (mic.classList.contains('on')) { try { recognise.current.stop(); } catch (e) {} return; }
     stopSpeak(); mic.classList.add('on'); heard.textContent = 'Słucham… · Listening…';
@@ -843,7 +854,7 @@ function micUI(host, expected, done, opts) {
   };
 }
 function selfRate(host, done) {
-  var b = el('<div style="margin-top:14px"><div class="q" style="text-align:center;font-size:18px">Jak poszło? · How did it go?</div><div class="tfbtns" style="grid-template-columns:repeat(3,1fr)"><button class="opt" data-s="1" type="button">😀 Dobrze</button><button class="opt" data-s=".7" type="button">🙂 Prawie</button><button class="opt" data-s=".4" type="button">😐 Trudno</button></div></div>');
+  var b = el('<div style="margin-top:14px"><div class="q" style="text-align:center;font-size:18px">Jak poszło? · How did it go?</div><div class="tfbtns" style="grid-template-columns:repeat(3,1fr)"><button class="opt" data-s="1" type="button">' + ic('check') + 'Dobrze</button><button class="opt" data-s=".7" type="button">' + ic('refresh') + 'Prawie</button><button class="opt" data-s=".4" type="button">' + ic('help') + 'Trudno</button></div></div>');
   host.appendChild(b);
   $$('[data-s]', b).forEach(function (x) { x.onclick = function () { $$('[data-s]', b).forEach(function (y) { y.disabled = true; }); x.classList.add('right'); var s = +x.getAttribute('data-s'); done(s === 1 ? true : s, ''); }; });
 }
@@ -863,7 +874,7 @@ R.minimal = function (a, body) {
     var it = items[i], w = it.p[it.which];
     var ab = audioBox(function () { return w; }, { label: 'Które słowo? · Which word?' }); host.appendChild(ab); ab.autoplay();
     var opts = [it.p[2] + ' ' + it.p[0], it.p[3] + ' ' + it.p[1]];
-    mcq(host, 'Wybierz obrazek · Choose', opts, it.which, function (ok, ex) { done(ok, (ex ? ex + '<br>' : '') + 'Teraz powiedz oba: <b>' + esc(it.p[0]) + '</b>-<b>' + esc(it.p[1]) + '</b> 🗣️'); }, 'emojis text');
+    mcq(host, 'Wybierz obrazek · Choose', opts, it.which, function (ok, ex) { done(ok, (ex ? ex + '<br>' : '') + 'Teraz powiedz oba: <b>' + esc(it.p[0]) + '</b> - <b>' + esc(it.p[1]) + '</b>'); }, 'emojis text');
   });
 };
 function timerRing(sec) {
@@ -875,13 +886,13 @@ function timerRing(sec) {
 }
 function talkPanel(host, sec, onDone) {
   var rec = recorder(), ring = timerRing(sec), url = null;
-  var p = el('<div class="card" style="text-align:center"><div class="row" style="justify-content:center;gap:24px;align-items:center"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn big" style="background:var(--speaking)" type="button" data-rec>🎙️ Start</button><button class="btn big light" type="button" data-play style="display:none">▶ Odsłuchaj się</button></div><p class="pl" data-tip style="margin:10px 0 0">Mów, aż skończy się czas. Nagranie zostaje tylko na Twoim urządzeniu. · Talk until the time is up.</p></div>');
+  var p = el('<div class="card" style="text-align:center"><div class="row" style="justify-content:center;gap:24px;align-items:center"></div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn big" style="background:var(--speaking)" type="button" data-rec>' + ic('speaking') + 'Start</button><button class="btn big light" type="button" data-play style="display:none">' + ic('play') + 'Odsłuchaj się</button></div><p class="pl" data-tip style="margin:10px 0 0">Mów, aż skończy się czas. Nagranie zostaje tylko na Twoim urządzeniu. · Talk until the time is up.</p></div>');
   $('.row', p).appendChild(ring); host.appendChild(p);
   var recBtn = $('[data-rec]', p), playBtn = $('[data-play]', p), recording = false, rated = false;
-  function stopRec() { if (!recording) return; recording = false; ring.stop(); rec.stop().then(function (u) { url = u; if (u) playBtn.style.display = ''; }); recBtn.textContent = '↺ Jeszcze raz'; if (!rated) { rated = true; selfRate(host, onDone); } }
+  function stopRec() { if (!recording) return; recording = false; ring.stop(); rec.stop().then(function (u) { url = u; if (u) playBtn.style.display = ''; }); recBtn.innerHTML = ic('refresh') + 'Jeszcze raz'; if (!rated) { rated = true; selfRate(host, onDone); } }
   recBtn.onclick = function () {
     if (recording) return stopRec();
-    stopSpeak(); recording = true; recBtn.textContent = '■ Stop'; ring.start(stopRec);
+    stopSpeak(); recording = true; recBtn.innerHTML = ic('stop') + 'Stop'; ring.start(stopRec);
     rec.start().catch(function () { $('[data-tip]', p).textContent = 'Bez nagrywania: po prostu mów na głos. · Speak aloud (no recording).'; });
   };
   playBtn.onclick = function () { if (url) new Audio(url).play(); };
@@ -890,13 +901,13 @@ R.picture = function (a, body) {
   CTX.n = 1;
   body.appendChild(el(instr('Look at the picture and talk about it. Use the questions and sentence starters.', 'Popatrz na obrazek i opowiedz o nim. Skorzystaj z pytań i początków zdań.', '🖼️')));
   body.appendChild(el('<div class="scene" aria-label="obrazek">' + a.scene + '</div>'));
-  var g = el('<div class="grid g2" style="margin:16px 0"><div class="card" style="padding:16px"><b>❓ Pytania · Questions</b><ol style="margin:8px 0 0;padding-left:20px">' + a.prompts.map(function (q) { return '<li style="margin-bottom:4px">' + esc(q) + ' <button class="slow" style="padding:3px 8px" type="button" data-say="' + esc(q) + '">🔊</button></li>'; }).join('') + '</ol></div><div class="card" style="padding:16px"><b>🧱 Pomocne zwroty · Sentence starters</b><div class="frames">' + a.frames.map(function (f) { return '<span class="frame">' + esc(f) + '</span>'; }).join('') + '</div></div></div>');
+  var g = el('<div class="grid g2" style="margin:16px 0"><div class="card" style="padding:16px"><b class="cardh">' + ic('help') + 'Pytania · Questions</b><ol style="margin:8px 0 0;padding-left:20px">' + a.prompts.map(function (q) { return '<li style="margin-bottom:4px">' + esc(q) + ' <button class="slow" style="padding:3px 8px" type="button" data-say="' + esc(q) + '">' + ic('voice') + '</button></li>'; }).join('') + '</ol></div><div class="card" style="padding:16px"><b class="cardh">' + ic('chat') + 'Pomocne zwroty · Sentence starters</b><div class="frames">' + a.frames.map(function (f) { return '<span class="frame">' + esc(f) + '</span>'; }).join('') + '</div></div></div>');
   body.appendChild(g); $$('[data-say]', g).forEach(function (b) { b.onclick = function () { speak(b.getAttribute('data-say')); }; });
-  talkPanel(body, a.seconds || 60, function (ok) { body.appendChild(el(nextBtn('Zakończ · Finish ✓'))); $('[data-next]', body).onclick = function () { finish(ok === true ? 1 : ok); }; });
+  talkPanel(body, a.seconds || 60, function (ok) { body.appendChild(el(nextBtn('Zakończ · Finish' + ic('check')))); $('[data-next]', body).onclick = function () { finish(ok === true ? 1 : ok); }; });
 };
 R.challenge = function (a, body) {
   var top = el(instr('Answer each question. Try to speak until the time runs out!', 'Odpowiedz na każde pytanie. Spróbuj mówić do końca czasu!', '⏱️'));
-  top.appendChild(el('<div class="card" style="padding:14px 16px;margin-bottom:14px"><b>🧱 Pomocne zwroty</b><div class="frames">' + a.frames.map(function (f) { return '<span class="frame">' + esc(f) + '</span>'; }).join('') + '</div></div>'));
+  top.appendChild(el('<div class="card" style="padding:14px 16px;margin-bottom:14px"><b class="cardh">' + ic('chat') + 'Pomocne zwroty</b><div class="frames">' + a.frames.map(function (f) { return '<span class="frame">' + esc(f) + '</span>'; }).join('') + '</div></div>'));
   stepper(a.qs.length, top, function (i, host, done) {
     host.appendChild(el('<div class="say">' + esc(a.qs[i]) + '</div>'));
     speak(a.qs[i]);
@@ -906,15 +917,15 @@ R.challenge = function (a, body) {
 R.roleplay = function (a, body) {
   CTX.n = 1; var i = 0, scores = [], hide = false;
   body.appendChild(el(instr('Have a conversation! The app speaks the other person. You say the lines in pink.', 'Rozmowa! Aplikacja mówi za drugą osobę, a Ty mówisz różowe kwestie.', '🎭')));
-  var opt = el('<label class="pick" style="margin-bottom:14px"><input type="checkbox"> 🙈 Ukryj moje kwestie (trudniej!) · Hide my lines</label>'); body.appendChild(opt);
+  var opt = el('<label class="pick" style="margin-bottom:14px"><input type="checkbox"> Ukryj moje kwestie (trudniej!) · Hide my lines</label>'); body.appendChild(opt);
   $('input', opt).onchange = function () { hide = this.checked; };
   var chat = el('<div class="chat"></div>').firstChild; body.appendChild(chat);
   var ctrl = el(''); body.appendChild(ctrl);
   function next() {
     setBar(i / a.lines.length);
-    if (i >= a.lines.length) { var f = scores.length ? scores.reduce(function (x, y) { return x + y; }, 0) / scores.length : 1; ctrl.innerHTML = ''; ctrl.appendChild(el('<div class="feedback on good">Rozmowa skończona! 🎉 Conversation complete!</div>' + nextBtn('Zakończ · Finish ✓'))); $('[data-next]', ctrl).onclick = function () { finish(f); }; return; }
+    if (i >= a.lines.length) { var f = scores.length ? scores.reduce(function (x, y) { return x + y; }, 0) / scores.length : 1; ctrl.innerHTML = ''; ctrl.appendChild(el('<div class="feedback on good">Rozmowa skończona! Conversation complete!</div>' + nextBtn('Zakończ · Finish' + ic('check')))); $('[data-next]', ctrl).onclick = function () { finish(f); }; return; }
     var l = a.lines[i], mine = l[0] === a.you;
-    var bub = el('<div class="bub ' + (mine ? 'b todo' : 'a') + '"><small>' + (mine ? 'Ty · You' : 'Rozmówca') + '</small>' + (mine && hide ? '<i>🙈 (powiedz swoją kwestię)</i>' : esc(l[1])) + '</div>').firstChild;
+    var bub = el('<div class="bub ' + (mine ? 'b todo' : 'a') + '"><small>' + (mine ? 'Ty · You' : 'Rozmówca') + '</small>' + (mine && hide ? '<i>(powiedz swoją kwestię)</i>' : esc(l[1])) + '</div>').firstChild;
     chat.appendChild(bub); bub.scrollIntoView({ behavior: 'smooth', block: 'center' });
     ctrl.innerHTML = '';
     if (!mine) { speak(l[1]).then(function () { i++; setTimeout(next, 300); }); return; }
@@ -923,7 +934,7 @@ R.roleplay = function (a, body) {
       i++; setTimeout(next, 700);
     }, { pass: .6 });
   }
-  var start = el('<div style="text-align:center"><button class="btn big" style="background:var(--speaking)" type="button">▶ Zaczynamy · Start</button></div>'); ctrl.appendChild(start);
+  var start = el('<div style="text-align:center"><button class="btn big" style="background:var(--speaking)" type="button">' + ic('play') + 'Zaczynamy · Start</button></div>'); ctrl.appendChild(start);
   $('button', start).onclick = next;
 };
 
@@ -931,7 +942,7 @@ R.roleplay = function (a, body) {
 function tileBuilder(host, tokens, target, done, opts) {
   opts = opts || {};
   var pool = tokens.map(function (t, i) { return i; }), ans = [];
-  var w = el('<div class="tiles answer" data-a></div><div class="tiles ' + (opts.letters ? 'letters' : '') + '" data-p style="justify-content:center"></div><div class="pfoot"><button class="btn ghost" type="button" data-back>⌫ Cofnij</button><button class="btn big" type="button" data-check disabled>Sprawdź · Check</button></div>');
+  var w = el('<div class="tiles answer" data-a></div><div class="tiles ' + (opts.letters ? 'letters' : '') + '" data-p style="justify-content:center"></div><div class="pfoot"><button class="btn ghost" type="button" data-back>' + ic('undo') + 'Cofnij</button><button class="btn big" type="button" data-check disabled>Sprawdź · Check</button></div>');
   host.appendChild(w);
   function draw() {
     $('[data-a]', w).innerHTML = ans.map(function (i, k) { return '<button type="button" class="tile" data-k="' + k + '">' + esc(tokens[i]) + '</button>'; }).join('');
@@ -966,10 +977,10 @@ R.spell = function (a, body) {
   stepper(a.items.length, top, function (i, host, done) {
     var it = a.items[i], word = it[1], extra = [];
     while (extra.length < Math.min(3, Math.max(2, 8 - word.length))) { var c = abc[Math.floor(Math.random() * 26)]; if (word.indexOf(c) === -1 && extra.indexOf(c) === -1) extra.push(c); }
-    host.appendChild(el('<div class="bigemoji">' + it[0] + '</div><div style="text-align:center"><button class="slow" type="button" data-say>🔊 Posłuchaj · Listen</button></div>'));
+    host.appendChild(el('<div class="bigemoji">' + it[0] + '</div><div style="text-align:center"><button class="slow" type="button" data-say>' + ic('voice') + 'Posłuchaj · Listen</button></div>'));
     $('[data-say]', host).onclick = function () { speak(word, { rate: .8 }); }; speak(word, { rate: .8 });
     var slots = el('<div class="slots">' + word.split('').map(function () { return '<span class="slot"></span>'; }).join('') + '</div>').firstChild; host.appendChild(slots);
-    tileBuilder(host, shuffle(word.split('').concat(extra)), word, function (ok, ex) { speak(word, { rate: .85 }); done(ok, ok ? '🔤 ' + word.toUpperCase().split('').join('-') : ex); }, { letters: true, onDraw: function (got) { $$('.slot', slots).forEach(function (s, k) { s.textContent = got[k] || ''; s.classList.toggle('f', !!got[k]); }); } });
+    tileBuilder(host, shuffle(word.split('').concat(extra)), word, function (ok, ex) { speak(word, { rate: .85 }); done(ok, ok ? word.toUpperCase().split('').join('-') : ex); }, { letters: true, onDraw: function (got) { $$('.slot', slots).forEach(function (s, k) { s.textContent = got[k] || ''; s.classList.toggle('f', !!got[k]); }); } });
   });
 };
 R.wgap = function (a, body) {
@@ -992,15 +1003,15 @@ R.fix = function (a, body) {
   stepper(a.items.length, top, function (i, host, done) {
     var it = a.items[i];
     host.appendChild(el('<div class="q" style="color:var(--bad)">✗ ' + esc(it[0]) + '</div>'));
-    var f = el('<form><input class="field" style="font-size:19px" autocomplete="off" spellcheck="false" value="' + esc(it[0]) + '"><div class="pfoot"><button class="btn ghost" type="button" data-hint>💡 Podpowiedź</button><button class="btn big">Sprawdź · Check</button></div><div class="pl" data-h style="display:none;font-weight:700"></div></form>').firstChild;
+    var f = el('<form><input class="field" style="font-size:19px" autocomplete="off" spellcheck="false" value="' + esc(it[0]) + '"><div class="pfoot"><button class="btn ghost" type="button" data-hint>' + ic('bulb') + 'Podpowiedź</button><button class="btn big">Sprawdź · Check</button></div><div class="pl" data-h style="display:none;font-weight:700"></div></form>').firstChild;
     host.appendChild(f); var inp = $('input', f); setTimeout(function () { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }, 200);
     var usedHint = false;
-    $('[data-hint]', f).onclick = function () { usedHint = true; var h = $('[data-h]', f); h.style.display = 'block'; h.textContent = '💡 ' + it[2]; };
+    $('[data-hint]', f).onclick = function () { usedHint = true; var h = $('[data-h]', f); h.style.display = 'block'; h.textContent = it[2]; };
     f.onsubmit = function (e) {
       e.preventDefault();
       var ok = strict(inp.value) === strict(it[1]) || strict(inp.value).replace(/\.$/, '') === strict(it[1]).replace(/\.$/, '') && /\.$/.test(it[1]) === /\.$/.test(inp.value);
       inp.disabled = true; inp.style.borderColor = ok ? 'var(--ok)' : 'var(--bad)'; $('.pfoot', f).remove();
-      done(ok ? (usedHint ? .8 : true) : false, (ok ? '' : '✔ <b>' + esc(it[1]) + '</b><br>') + '💡 ' + esc(it[2]));
+      done(ok ? (usedHint ? .8 : true) : false, (ok ? '' : ic('check') + ' <b>' + esc(it[1]) + '</b><br>') + esc(it[2]));
     };
   });
 };
@@ -1008,10 +1019,10 @@ R.guided = function (a, body) {
   CTX.n = 1;
   body.appendChild(el(instr(a.prompt, a.promptPl, '📝')));
   var saved = P.texts[a.id] ? P.texts[a.id].text : '';
-  var w = el('<div class="card" style="padding:16px;margin-bottom:12px"><b>🧱 Dotknij, aby wstawić · Tap to add</b><div class="frames">' + a.frames.map(function (f) { return '<button type="button" class="frame" data-f="' + esc(f) + '">' + esc(f) + '</button>'; }).join('') + '</div></div>' +
+  var w = el('<div class="card" style="padding:16px;margin-bottom:12px"><b class="cardh">' + ic('chat') + 'Dotknij, aby wstawić · Tap to add</b><div class="frames">' + a.frames.map(function (f) { return '<button type="button" class="frame" data-f="' + esc(f) + '">' + esc(f) + '</button>'; }).join('') + '</div></div>' +
     '<textarea class="field write" placeholder="Pisz tutaj · Write here…" spellcheck="true" lang="en">' + esc(saved) + '</textarea>' +
-    '<div class="grid g2" style="margin-top:12px;align-items:start"><div class="card" style="padding:16px"><b>✅ Lista kontrolna · Checklist</b><ul class="checklist" data-cl></ul></div><div class="card" style="padding:16px"><b>👀 Przykład · Example</b><p class="pl">Najpierw napisz sam/a: potem porównaj!</p><details><summary style="cursor:pointer;font-weight:700">Pokaż przykład</summary><p style="white-space:pre-wrap;margin:8px 0 0">' + esc(a.model) + '</p></details></div></div>' +
-    '<div class="pfoot"><button class="btn big" type="button" data-done>Gotowe · Done ✓</button></div>');
+    '<div class="grid g2" style="margin-top:12px;align-items:start"><div class="card" style="padding:16px"><b class="cardh">' + ic('check') + 'Lista kontrolna · Checklist</b><ul class="checklist" data-cl></ul></div><div class="card" style="padding:16px"><b class="cardh">' + ic('eye') + 'Przykład · Example</b><p class="pl">Najpierw napisz sam/a: potem porównaj!</p><details><summary style="cursor:pointer;font-weight:700">Pokaż przykład</summary><p style="white-space:pre-wrap;margin:8px 0 0">' + esc(a.model) + '</p></details></div></div>' +
+    '<div class="pfoot"><button class="btn big" type="button" data-done>Gotowe · Done' + ic('check') + '</button></div>');
   body.appendChild(w);
   var ta = $('textarea', w), cl = $('[data-cl]', w);
   $$('[data-f]', w).forEach(function (b) { b.onclick = function () { var v = ta.value, pos = ta.selectionStart || v.length, ins = (pos && !/\s$/.test(v.slice(0, pos)) ? ' ' : '') + b.getAttribute('data-f').replace(/…$/, ' '); ta.value = v.slice(0, pos) + ins + v.slice(pos); ta.focus(); ta.selectionStart = ta.selectionEnd = pos + ins.length; check(); }; });
@@ -1032,7 +1043,7 @@ R.guided = function (a, body) {
   $('[data-done]', w).onclick = function () {
     var c = checks(); if (c.wc < Math.min(5, a.min)) { toast('Napisz trochę więcej 🙂 · Write a bit more'); ta.focus(); return; }
     P.texts[a.id] = { text: ta.value.trim(), at: Date.now() }; save();
-    finish(c.list.filter(function (x) { return x[0]; }).length / c.list.length, '✍️ Twój tekst został zapisany - rodzic zobaczy go w „Kąciku rodzica”.');
+    finish(c.list.filter(function (x) { return x[0]; }).length / c.list.length, 'Twój tekst został zapisany - rodzic zobaczy go w „Kąciku rodzica”.');
   };
 };
 
@@ -1046,11 +1057,11 @@ function finish(f, note) {
   if (P.days.indexOf(today()) === -1) P.days.push(today());
   save(); setBar(1); sync();
   var x = ALL[id], list = D.activities[x.band][x.skill], nx = list[x.index + 1];
-  var msg = stars === 3 ? ['🏆', 'Fantastycznie!', 'Amazing work!'] : stars === 2 ? ['🌟', 'Bardzo dobrze!', 'Well done!'] : ['🌱', 'Dobry początek!', 'Good start - try again for more stars!'];
+  var msg = stars === 3 ? ['trophy', 'Fantastycznie!', 'Amazing work!'] : stars === 2 ? ['star', 'Bardzo dobrze!', 'Well done!'] : ['sprout', 'Dobry początek!', 'Good start - try again for more stars!'];
   var body = $('#pBody');
-  body.innerHTML = '<div class="result"><div class="trophy">' + msg[0] + '</div><h2>' + msg[1] + '</h2><div class="pl">' + msg[2] + '</div>' + starsHtml(stars) + '<p style="font-weight:700">Wynik · Score: ' + Math.round(f * 100) + '% · ⏱ ' + Math.max(1, Math.round(secs / 60)) + ' min</p>' + (note ? '<p class="pl">' + note + '</p>' : '') +
-    '<p>🌸 W Twoim ogrodzie wyrósł nowy kwiatek! · A new flower in your garden!</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn big light" type="button" data-again>↺ Jeszcze raz</button>' +
-    (nx ? '<button class="btn big" type="button" data-next data-nx="' + nx.id + '">Następne · Next →</button>' : '<button class="btn big" type="button" data-next data-home>Gotowe · Done ✓</button>') + '</div></div>';
+  body.innerHTML = '<div class="result"><div class="trophy">' + ic(msg[0]) + '</div><h2>' + msg[1] + '</h2><div class="pl">' + msg[2] + '</div>' + starsHtml(stars) + '<div class="rstats"><div><b>' + Math.round(f * 100) + '%</b><small>wynik · score</small></div><div><b>' + Math.max(1, Math.round(secs / 60)) + ' min</b><small>czas · time</small></div></div>' + (note ? '<p class="pl">' + note + '</p>' : '') +
+    '<p class="rgarden">' + ic('sprout') + 'W Twoim ogrodzie wyrósł nowy kwiatek! · A new flower in your garden!</p><div class="row" style="justify-content:center;margin-top:18px"><button class="btn big light" type="button" data-again>' + ic('refresh') + 'Jeszcze raz</button>' +
+    (nx ? '<button class="btn big" type="button" data-next data-nx="' + nx.id + '">Następne · Next' + ic('arrow') + '</button>' : '<button class="btn big" type="button" data-next data-home>Gotowe · Done' + ic('check') + '</button>') + '</div></div>';
   $('[data-again]', body).onclick = function () { openAct(id); };
   var n = $('[data-next]', body); n.onclick = function () { if (n.dataset.nx) openAct(n.dataset.nx); else closePlayer(); }; n.focus();
   if (stars === 3) confetti();

@@ -12,7 +12,7 @@ bands: {
 },
 skills: {
   reading:   { en: 'Reading',   pl: 'Czytanie',  emoji: '📖', color: '#2f9e6e', soft: '#e3f6ec', tip: 'Read slowly. Tap any underlined word to see it in Polish.', tipPl: 'Czytaj powoli. Dotknij podkreślonego słowa, aby zobaczyć tłumaczenie.' },
-  listening: { en: 'Listening', pl: 'Słuchanie', emoji: '🎧', color: '#8657c9', soft: '#f0e9fa', tip: 'Listen twice. Use the 🐢 button to slow it down.', tipPl: 'Posłuchaj dwa razy. Przycisk 🐢 zwalnia nagranie.' },
+  listening: { en: 'Listening', pl: 'Słuchanie', emoji: '🎧', color: '#8657c9', soft: '#f0e9fa', tip: 'Listen twice. Use the Slow button to slow it down.', tipPl: 'Posłuchaj dwa razy. Przycisk „Wolniej” zwalnia nagranie.' },
   speaking:  { en: 'Speaking',  pl: 'Mówienie',  emoji: '🗣️', color: '#e5625b', soft: '#fde8e6', tip: 'Speak loudly and clearly. Mistakes are fine - they help you learn!', tipPl: 'Mów głośno i wyraźnie. Błędy są w porządku - pomagają się uczyć!' },
   writing:   { en: 'Writing',   pl: 'Pisanie',   emoji: '✍️', color: '#d98a1c', soft: '#fdf1dc', tip: 'Start with a capital letter. End with a full stop.', tipPl: 'Zacznij wielką literą. Zakończ kropką.' }
 },
@@ -257,7 +257,7 @@ writing: [
 },
 parentTips: {
   reading: ['Poproś dziecko, by przeczytało Ci na głos jeden akapit: nawet jeśli nie znasz angielskiego, chwal za wysiłek, nie za perfekcję.','Zapytaj po polsku: „O czym był ten tekst?”. Opowiadanie po polsku też buduje rozumienie.','Przyklej w domu angielskie karteczki: door, window, fridge.'],
-  listening: ['Włączajcie angielskie piosenki lub bajki w aucie albo przy śniadaniu: 10 minut dziennie wystarczy.','Pozwól używać przycisku 🐢 (wolniej): to nie oszukiwanie, to budowanie pewności siebie.','Poproś dziecko, by codziennie nauczyło Cię jednego nowego słowa.'],
+  listening: ['Włączajcie angielskie piosenki lub bajki w aucie albo przy śniadaniu: 10 minut dziennie wystarczy.','Pozwól używać przycisku „Wolniej”: to nie oszukiwanie, to budowanie pewności siebie.','Poproś dziecko, by codziennie nauczyło Cię jednego nowego słowa.'],
   speaking: ['Ćwiczenia mówione najlepiej robić w cichym pokoju: mikrofon działa wtedy najlepiej.','Nigdy nie śmiej się z błędów w wymowie. Każdą próbę nagródź piątką!','Zadawaj przy obiedzie proste pytania po angielsku: „What is your favourite…?”'],
   writing: ['Sprawdzaj tylko dwie rzeczy: wielkie litery i kropki. Małe sukcesy są ważne.','Raz w tygodniu niech dziecko napisze listę zakupów po angielsku.','Wywieś udane teksty na lodówce - to ogromna motywacja.']
 }
