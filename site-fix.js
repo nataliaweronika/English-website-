@@ -79,7 +79,7 @@
   function setupTeacher(){
     var page=document.getElementById('teacher');
     if(!page) return;
-    page.innerHTML='<div class="tag">TEACHER MODE</div><h1>Teacher Resources 👩‍🏫</h1><p>Ready-to-use lesson scripts for A1-C2. Each script gives you exact teacher language, Polish support, questions, correction prompts and a final speaking challenge.</p><div class="pl">Gotowe scenariusze lekcji A1-C2. Każdy zawiera dokładne zwroty nauczyciela, wsparcie po polsku, pytania, sposób poprawiania oraz końcowe wyzwanie.</div><div class="teacher-filters" id="teacherFilters"></div><div id="teacherScripts"></div>';
+    page.innerHTML='<div class="tag">TEACHER MODE</div><h2 class="ph">Teacher Resources 👩‍🏫</h2><p>Ready-to-use lesson scripts for A1-C2. Each script gives you exact teacher language, Polish support, questions, correction prompts and a final speaking challenge.</p><div class="pl">Gotowe scenariusze lekcji A1-C2. Każdy zawiera dokładne zwroty nauczyciela, wsparcie po polsku, pytania, sposób poprawiania oraz końcowe wyzwanie.</div><div class="teacher-filters" id="teacherFilters"></div><div id="teacherScripts"></div>';
     var f=document.getElementById('teacherFilters');
     var levels=['ALL','A1','A2','B1','B2','C1','C2'];
     for(var i=0;i<levels.length;i++){

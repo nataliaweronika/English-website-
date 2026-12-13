@@ -18,6 +18,10 @@
   ],
   "rewrites": [
     {
+      "source": "/favicon.ico",
+      "destination": "/img/wordbloom-badge.png"
+    },
+    {
       "source": "/pobierz",
       "destination": "/api/pobierz"
     },
