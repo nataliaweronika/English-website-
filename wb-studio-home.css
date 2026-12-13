@@ -1,0 +1,158 @@
+/* WordBloom home in the Skills Studio "Mówienie" style (2026-12-13).
+   Loaded last on index.html so it wins over the older home styles. */
+:root{
+  --st-ink:#2e2640;--st-ink2:#544b66;--st-muted:#7e7690;--st-line:#ebe6f2;--st-bg:#faf8fc;
+  --st-brand:#8b6cc9;--st-brand2:#6f52ad;--st-brandsoft:#f1ebfb;
+  --st-sp:#e5625b;--st-sp2:#cf4d46;--st-spsoft:#fde8e6;
+  --st-sh:0 1px 2px rgba(46,38,64,.05),0 8px 24px rgba(46,38,64,.07);
+  --st-font:'Century Gothic',CenturyGothic,'URW Gothic',AppleGothic,Arial,sans-serif;
+}
+
+/* ---------- shell: sidebar + top bar ---------- */
+body{background:var(--st-bg);color:var(--st-ink);font-family:var(--st-font)}
+.side{background:var(--st-bg)!important;border-right:1px solid var(--st-line)!important}
+.side .brand{font:italic 26px var(--st-font);color:var(--st-ink);display:flex;align-items:center;gap:9px;padding:6px 10px 18px}
+.side .brand:before{content:"";width:32px;height:32px;border-radius:50%;flex:none;background:#fff url(/img/wordbloom-badge.png) center/cover;box-shadow:var(--st-sh)}
+.side .mode button{background:#fff;border:1px solid var(--st-line);border-radius:999px;color:var(--st-ink2);font-family:var(--st-font)}
+.side .mode .active{background:var(--st-brand)!important;border-color:var(--st-brand);color:#fff!important}
+.side .nav button,.side .nav a{display:flex!important;align-items:center;gap:10px;border-radius:14px;padding:8px 10px;font-weight:700;color:var(--st-ink2);font-family:var(--st-font)}
+.side .nav button label,.side .nav a label{cursor:pointer}
+.side .nav button:hover{background:#fff!important;color:var(--st-ink)!important}
+.side .nav .active{background:#fff!important;color:var(--st-ink)!important;box-shadow:var(--st-sh)}
+.side .nav .wb-navlabel{font:700 11px/1 var(--st-font);letter-spacing:.1em;color:var(--st-muted);margin:18px 10px 6px}
+.wbs-ni{--c:var(--st-brand);--soft:var(--st-brandsoft);width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;background:var(--soft);color:var(--c)}
+.wbs-ni svg{width:16px;height:16px}
+.side .nav .active .wbs-ni{background:var(--c);color:#fff}
+#wbSkillsNew{background:var(--st-sp)!important;font-family:var(--st-font)!important}
+.top .search{border-color:var(--st-line);border-radius:999px;font-family:var(--st-font)}
+#eeTeacherBtn{background:var(--st-ink)!important;font-family:var(--st-font)!important;border-radius:999px!important}
+
+/* ---------- home: type + colours ---------- */
+#home .wbh{--wbh-ink:var(--st-ink);--wbh-soft:var(--st-muted);--wbh-blue:var(--st-sp);--wbh-blue2:var(--st-sp2)}
+#home,#home h1,#home h2,#home h3,#home b,#home .wbh-en,#home button,#home a{font-family:var(--st-font)}
+#home h1,#home h2,#home h3{font-weight:normal;color:var(--st-ink)}
+#home .wbh-sec>h2{font-size:28px;letter-spacing:-.01em}
+#home .wbh-en{color:var(--st-muted);font-size:13px;font-weight:600}
+#home .wbh-sec>.sub{color:var(--st-muted)}
+
+/* ---------- hero = skill header ---------- */
+#home .wbs-hero{display:grid;grid-template-columns:auto minmax(0,1fr) 250px;gap:24px;align-items:start;background:var(--st-spsoft);border:0;border-radius:28px;box-shadow:none;padding:30px}
+#home .wbs-ic{width:76px;height:76px;border-radius:22px;background:#fff;color:var(--st-sp);display:grid;place-items:center;box-shadow:0 4px 14px rgba(46,38,64,.08)}
+#home .wbs-ic svg{width:36px;height:36px}
+#home .wbs-hero .tag{font:800 12px var(--st-font);letter-spacing:.12em;color:var(--st-sp2);margin-top:6px}
+#home .wbs-hero h1{font-size:40px;line-height:1.1;margin:8px 0 6px;max-width:620px;letter-spacing:-.01em}
+#home .wbs-hero h1 span{font:600 17px var(--st-font);font-style:normal;color:var(--st-muted);margin-top:8px}
+#home .wbs-tip{display:flex;gap:8px;align-items:flex-start;margin:12px 0 22px;font-weight:700;font-size:16px;color:var(--st-ink);max-width:600px}
+#home .wbs-tip svg{width:20px;height:20px;flex:none;color:var(--st-sp);margin-top:2px}
+#home .wbs-tip small{display:block;color:var(--st-muted);font-weight:500;font-size:14px;margin-top:2px}
+#home .wbh-cta .wbh-go{background:var(--st-sp);box-shadow:0 8px 20px rgba(229,98,91,.3)}
+#home .wbh-cta .wbh-go:hover{background:var(--st-sp2);box-shadow:0 12px 26px rgba(229,98,91,.38)}
+#home .wbh-cta .wbh-alt{background:#fff;border:1.5px solid #f3cfcb;color:var(--st-ink)}
+#home .wbh-trust{gap:8px;margin-top:18px}
+#home .wbh-trust li{background:#fff;color:var(--st-ink2);border-radius:999px;padding:6px 12px;font-size:13px}
+#home .wbs-tx>*{animation:wbhUp .6s cubic-bezier(.2,.7,.2,1) both}
+#home .wbs-tx>h1{animation-delay:.08s}#home .wbs-tx>.wbs-tip{animation-delay:.16s}#home .wbs-tx>.wbh-cta{animation-delay:.24s}#home .wbs-tx>.wbh-trust{animation-delay:.32s}
+
+/* right column: 5-minute ring + four skills */
+#home .wbs-side{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--st-sh);display:flex;flex-direction:column;align-items:center;gap:14px}
+#home .wbs-ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--st-sp) 0 34%,#f6dcd9 0)}
+#home .wbs-ring>span{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;align-content:center;text-align:center;line-height:1.05}
+#home .wbs-ring b{font:700 26px var(--st-font);color:var(--st-ink)}
+#home .wbs-ring small{font:800 10px var(--st-font);color:var(--st-muted);text-transform:uppercase;letter-spacing:.06em}
+#home .wbs-skills{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px}
+#home .wbs-skills a{--c:var(--st-brand);--soft:var(--st-brandsoft);display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:14px;text-decoration:none;color:var(--st-ink);font-weight:700;font-size:14px;transition:background .15s}
+#home .wbs-skills a:hover{background:var(--soft)}
+#home .wbs-skills a small{margin-left:auto;color:var(--st-muted);font-weight:600;font-size:12px}
+
+/* ---------- tiles with line icons ---------- */
+#home .wbs-tile{--c:var(--st-brand);--soft:var(--st-brandsoft);width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--c);display:grid!important;place-items:center;font-size:0!important;flex:none}
+#home .wbs-tile svg{width:24px;height:24px}
+#home .wbh-level:hover .wbs-tile,#home .wbh-plan:hover .wbs-tile,#home .wbh-strip a:hover .wbs-tile{animation:none;background:var(--c);color:#fff}
+
+/* ---------- cards ---------- */
+#home .wbh-level,#home .wbh-plan,#home .wbh-strip a,#home .wbh-steps li,#home .section.grid .card,#home .wbh-shelf a{background:#fff!important;border:1px solid var(--st-line)!important;border-radius:22px;box-shadow:var(--st-sh)}
+#home .wbh-level b,#home .wbh-plan h3{font:700 20px/1.2 var(--st-font);color:var(--st-ink)}
+#home .wbh-level small{color:var(--st-muted)}
+#home .wbh-pick a,#home .wbh-pick span{background:var(--st-spsoft);color:var(--st-sp2)}
+#home .wbh-pick a:hover,#home .wbh-level:hover .wbh-pick span{background:var(--st-sp);color:#fff}
+#home .wbh-skills a{background:#fff;border:1px solid var(--st-line);color:var(--st-ink2)}
+#home .wbh-more summary{color:var(--st-sp2)}
+
+/* quick practice = numbered activity list, like the speaking page */
+#home .section.grid.wbh-stagger{counter-reset:wbsAct}
+#home .section.grid .card:not(#eeMaturaHome){counter-increment:wbsAct;position:relative;padding:20px 20px 20px 76px}
+#home .section.grid .card:not(#eeMaturaHome):before{content:counter(wbsAct);position:absolute;left:20px;top:20px;width:42px;height:42px;border-radius:50%;background:var(--st-spsoft);color:var(--st-sp);display:grid;place-items:center;font:800 16px var(--st-font)}
+#home .section.grid .card:not(#eeMaturaHome):first-child:before{background:var(--st-sp);color:#fff}
+#home .section.grid .card h3{font-size:19px!important}
+#home .section.grid .card p{color:var(--st-ink2)!important}
+#home .section.grid .card .btn{background:#fff;border:1.5px solid var(--st-line);color:var(--st-ink);border-radius:999px;font-family:var(--st-font)}
+#home .section.grid .card .btn.primary{background:var(--st-sp);border-color:var(--st-sp);color:#fff}
+#home .section.grid .card .btn:hover{border-color:var(--st-sp)}
+#home #eeMaturaHome{background:#fff!important;border-left:6px solid #b51f2e!important}
+#home #eeMaturaHome .btn{background:#b51f2e!important;border:0!important;color:#fff!important}
+#home #eeMaturaHome h3 span{font-family:var(--st-font)!important}
+
+/* plans */
+#home .wbh-plan .en{color:var(--st-muted)}
+#home .wbh-plan ul{color:var(--st-ink2)}
+#home .wbh-prices span{border-color:var(--st-line);border-radius:14px;background:var(--st-bg);color:var(--st-ink2)}
+#home .wbh-prices b{color:var(--st-ink)}
+#home .wbh-plan.parent .btn-plan{background:var(--st-sp);color:#fff}
+#home .wbh-plan.teach .btn-plan{background:var(--st-brand);color:#fff}
+#home .wbh-plannote a{color:var(--st-brand2)}
+
+/* shop shelf */
+#home .wbh-shelf a{padding:10px 10px 12px}
+#home .wbh-shelf .cv{border-color:var(--st-line);border-radius:14px;background:var(--st-bg)}
+#home .wbh-shelf .pr{background:var(--st-ink)}
+#home .wbh-shelf b{font:700 15px/1.25 var(--st-font)}
+#home .wbh-shelf .all{background:var(--st-spsoft)!important;border-color:#f6d3cf!important}
+#home .wbh-shelf .all .e{font-size:0}
+#home .wbh-shelf .all .e:before{content:"";display:block;width:52px;height:52px;border-radius:16px;margin:0 auto;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e5625b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") center/24px no-repeat;box-shadow:var(--st-sh)}
+#home .wbh-shelf .all small{color:var(--st-sp2)}
+
+/* strip + footer links */
+#home .wbh-strip a:hover{background:var(--st-bg)!important}
+#home .wbh-strip small{color:var(--st-muted)}
+#home .wbh-strip a.wbs-xmas{background:#fff7e9!important;border-color:#f0d6a4!important}
+#home .wbh-links{border-top-color:var(--st-line)}
+#home .wbh-links a{color:var(--st-ink2)}
+#home .wbh-links a:hover{color:var(--st-sp2)}
+
+/* ---------- smaller screens ---------- */
+@media(max-width:1100px){
+  #home .wbs-hero{grid-template-columns:auto minmax(0,1fr)}
+  #home .wbs-side{grid-column:1/-1;flex-direction:row;align-items:center}
+  #home .wbs-skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px){
+  .side{border-right:0!important;border-bottom:1px solid var(--st-line)!important}
+  .side .nav .active{background:#fff!important}
+  .side .brand:before{width:26px;height:26px}
+}
+@media(max-width:720px){
+  #home .wbs-hero{grid-template-columns:1fr;gap:14px;padding:22px 18px;border-radius:24px}
+  #home .wbs-ic{width:58px;height:58px;border-radius:18px}
+  #home .wbs-ic svg{width:28px;height:28px}
+  #home .wbs-hero h1{font-size:31px}
+  #home .wbs-hero h1 span{font-size:15px}
+  #home .wbs-tip{font-size:15px;margin-bottom:18px}
+  #home .wbh-trust{flex-direction:row}
+  #home .wbs-side{flex-direction:column;align-items:stretch;padding:14px}
+  #home .wbs-ring{display:none}
+  #home .wbh-level{grid-template-columns:48px 1fr}
+  #home .wbh-level .wbs-tile{grid-row:1/4}
+  #home .section.grid .card:not(#eeMaturaHome){padding:16px 16px 16px 66px}
+  #home .section.grid .card:not(#eeMaturaHome):before{left:14px;top:16px;width:38px;height:38px}
+}
+#home .wbs-skills .wbs-ni{--c:inherit;--soft:inherit}
+.side .mode button{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:14px}
+.wbs-mi{display:inline-grid!important;width:16px!important;height:16px!important;margin:0!important}
+.wbs-mi svg{width:16px;height:16px}
+body.wb-locked .side .nav button[data-wb-sample]::after{color:var(--st-sp2)!important;font-family:var(--st-font)}
+#home .wbs-ring small{font-size:9px;letter-spacing:.04em}
+@media(min-width:1001px){#home .wbh-shelf{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:720px){#home .wbs-ic{display:none}#home .wbs-hero .tag{margin-top:0}}
+#home .section.grid .card h3{margin:8px 0 4px!important}
+#home .section.grid .card p{margin:0 0 16px!important}
+@media(max-width:720px){#home .wbs-skills small{display:none}#home .wbs-skills a{padding:6px;gap:8px}}
