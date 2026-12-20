@@ -191,6 +191,16 @@
       "source": "/sample-grades-48.pdf",
       "destination": "/materials.html",
       "permanent": false
+    },
+    {
+      "source": "/matura-transformacje",
+      "destination": "/materials.html",
+      "permanent": false
+    },
+    {
+      "source": "/matura-transformacje/",
+      "destination": "/materials.html",
+      "permanent": false
     }
   ]
 }
