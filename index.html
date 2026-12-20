@@ -443,7 +443,7 @@ html,body{overflow-x:clip}
 <li><a href="/materials.html#e-booki" target="_top"><span class="cv"><img src="/img/okladka-matura-2027.jpg?v=4" alt="Okładka: Matura Workbook 2027" width="600" height="848" loading="lazy"><span class="pr">45 zł</span></span><b>Matura Workbook 2027</b><small>145 stron · cała matura</small></a></li>
 <li><a href="/e8-angielski-egzamin-osmoklasisty/" target="_top"><span class="cv"><img src="/img/okladka-e8-level-up.jpg?v=5" alt="Okładka: E8 Level Up!" width="600" height="848" loading="lazy"><span class="pr">35 zł</span></span><b>E8 Level Up!</b><small>Egzamin ósmoklasisty · 16 stron</small></a></li>
 <li><a href="/angielski-w-30-dni/" target="_top"><span class="cv"><img src="/img/okladka-30-days-speaking.jpg?v=2" alt="Okładka: Angielski w 30 dni" width="600" height="848" loading="lazy"><span class="pr">30 zł</span></span><b>Angielski w 30 dni</b><small>Mówienie · interaktywny PDF</small></a></li>
-<li><a class="all" href="/materials.html" target="_top"><span class="e">🛍️</span><b>Cały sklep</b><small>Darmowe próbki i wszystkie materiały →</small></a></li>
+<li><a class="all" href="/materials.html" target="_top"><span class="wb-basket"></span><b>Cały sklep</b><small>Darmowe próbki i wszystkie materiały →</small></a></li>
 </ul>
 </div>
 
@@ -782,4 +782,14 @@ body{font-size:16px}
 </style>
 <link rel="stylesheet" href="/wb-studio-home.css">
 <script src="/wb-studio-home.js" defer></script>
+<script type="module">
+/* Hairline basket in the "Cały sklep" tile. It tilts toward the pointer; with reduced motion it stays still. */
+import { basket } from "/vendor/hairline-basket.min.js";
+var el = document.querySelector("#wbhShop .wb-basket");
+if (el) {
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  basket(el, { theme: "light", intensity: still ? 0 : 0.6, label: "Koszyk ze sklepu WordBloom" });
+  el.classList.add("is-on");
+}
+</script>
 </body></html>
