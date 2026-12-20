@@ -733,6 +733,49 @@ details summary b svg.i{width:16px;height:16px;color:var(--c)}
 .view.on{animation:fade .3s ease}
 @media(prefers-reduced-motion:reduce){.rip,.petal{display:none}}
 </style>
+<style id="wb-unslop">
+/* Unslop polish pass (2026-12-19), same direction as the homepage: coral is the one accent,
+   quiet chrome, sentence-case labels, no colour washes. Skill colours stay on the skill icons and progress.
+   Method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
+:root{--brand:#e5625b;--brand2:#cf4d46;--brandsoft:#fde8e6;--hair:rgba(46,38,64,.09);--neutral:#f3f0f6;
+  --sh:0 1px 2px rgba(46,38,64,.05),0 4px 12px rgba(46,38,64,.05)}
+:focus-visible{outline:2px solid var(--brand2)}
+/* labels: sentence case, no wide tracking */
+.logo small,.sidelabel,.eyebrow,.badge,.act .type,.bub small,table.rep th,.go .gt small,.ring small,.step .n,.pi .ty,.lvlrow>b,.lprice small,.qstep>span:first-child,.skgo small{
+  text-transform:none!important;letter-spacing:0!important}
+.sidelabel,.lvlrow>b{font-weight:600!important;font-size:12px!important}
+.eyebrow,.go .gt small,.skgo small{font-weight:600!important;font-size:13px!important}
+.skgo small{color:var(--muted)!important}
+.ring small{font-size:11px!important;font-weight:600!important}
+/* weights: hierarchy from size, not from heavy bold */
+h1,h2{font-weight:500!important;letter-spacing:-.01em}h3{font-weight:600!important;letter-spacing:0}
+.wel .sub,.card p,.more p,.mc p{font-weight:400!important}
+.chip{font-weight:600}
+/* hero: no gradient wash or blob */
+.wel{background:#fff!important;border-color:var(--hair)!important}
+.wel::after{content:none!important}
+.wel .go{background:var(--bg)!important;box-shadow:none!important;border:1px solid var(--hair)}
+.wel .go .gi{background:#fff!important}
+.ga{font-weight:600}
+/* preview / account button: flat ink, not a purple gradient */
+.who{background:var(--ink)!important;border-color:var(--ink)!important}
+/* the four "Start" buttons: one quiet style; the skill colour stays in the icon and the progress bar */
+.skgo i{background:#fff!important;color:var(--ink)!important;border:1px solid var(--hair);font-weight:600}
+.skgo:hover i{border-color:var(--brand)}
+.skgo{background:#fff!important;font-weight:600}
+/* cards and borders: hairlines, small neutral shadow */
+.card,.skc2,.wel,.lvlrow{border-color:var(--hair)!important}
+/* remaining purple and rainbow bits */
+.lv.on{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}
+.nav.on .ni{background:var(--brand)!important;color:#fff!important}
+.btn{background:var(--brand)}
+.hx-main{background:var(--ink)!important}
+.banner.info{background:var(--neutral)!important;color:var(--ink2)!important}
+.lesson .btn.msgr{color:var(--brand2);border-color:var(--brand2)}
+.mc .mi{background:var(--neutral)!important;color:var(--ink2)!important}
+.mc .mf{color:var(--brand2)!important}
+.sech p,.sec .sub{font-weight:400!important}
+</style>
 </head>
 <body>
 <header class="top">

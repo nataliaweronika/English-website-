@@ -392,7 +392,7 @@ function viewHome() {
   var nx = nextUp(), go;
   if (nx) { var nk = D.skills[nx.skill]; go = '<button class="go" type="button" data-open="' + nx.act.id + '"><span class="gi" style="background:' + nk.soft + ';color:' + nk.color + '">' + ic(nx.skill) + '</span><span class="gt"><small>' + (done ? 'Kontynuuj' : 'Zacznij tutaj') + ' · ' + nk.pl + '</small><b>' + esc(nx.act.title) + '</b></span><span class="ga" aria-hidden="true">' + ic('arrow') + '</span></button>'; }
   else if (!A.full) go = '<a class="go" href="#plans"><span class="gi" style="background:var(--brandsoft);color:var(--brand2)">' + ic('lock') + '</span><span class="gt"><small>Darmowe ćwiczenia zrobione</small><b>Odblokuj kolejne ćwiczenia</b></span><span class="ga" aria-hidden="true">' + ic('arrow') + '</span></a>';
-  else go = '<div class="go"><span class="gi" style="background:var(--oksoft);color:var(--ok)">' + ic('trophy') + '</span><span class="gt"><small>Brawo! · Well done!</small><b>Wszystko zrobione na tym poziomie</b></span></div>';
+  else go = '<div class="go"><span class="gi" style="background:var(--oksoft);color:var(--ok)">' + ic('trophy') + '</span><span class="gt"><small>Brawo · Well done</small><b>Wszystko zrobione na tym poziomie</b></span></div>';
 
   var foot = '';
   if (A.kind === 'pupil') foot = '<span>' + ic('teacher') + esc(A.className || 'Konto klasowe') + '</span>';
@@ -400,8 +400,8 @@ function viewHome() {
   else if (!A.full) foot = '<span>' + ic('gift') + 'Wersja darmowa</span><button type="button" data-code>' + ic('key') + 'Mam kod</button>';
 
   /* 1. welcome: one action and this week's progress */
-  h += '<div class="wel"><div class="wl"><div class="eyebrow">Poziom ' + esc(b.name) + ' · ' + esc(b.level) + '</div>' +
-    '<h1>' + (name ? 'Cześć, ' + esc(name) + '!' : 'Cześć! Zaczynamy?') + '</h1><p class="sub">5 minut angielskiego dziennie: czytanie, słuchanie, mówienie i pisanie.</p>' +
+  h += '<div class="wel"><div class="wl">' + (name ? '<div class="eyebrow">Poziom ' + esc(b.name) + ', ' + esc(b.level).toLowerCase() + '</div>' : '') +
+    '<h1>' + (name ? 'Cześć, ' + esc(name) : 'Poziom ' + esc(b.name) + ': ' + esc(b.level)) + '</h1><p class="sub">5 minut angielskiego dziennie: czytanie, słuchanie, mówienie i pisanie.</p>' +
     go + (foot ? '<div class="wfoot">' + foot + '</div>' : '') + '</div>' +
     '<div class="wr">' + ring(wk / P.goal * 100, '<b>' + wk + '/' + P.goal + '</b><small>w tygodniu</small>') +
     '<div class="wst"><span>' + ic('star') + '<b>' + totalStars() + '</b> gwiazdki</span><span>' + ic('flame') + '<b>' + streak() + '</b> dni z rzędu</span></div></div></div>';
