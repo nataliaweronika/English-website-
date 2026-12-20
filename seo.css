@@ -77,3 +77,60 @@ h2{margin-top:34px}
 .offer .cover{max-width:210px;margin:0 auto;width:100%}
 .price{font-size:30px}
 }
+
+/* ==========================================================================
+   Unslop polish pass (2026-12-19): the product pages in the same WordBloom look
+   as the homepage, Skills Studio and the shop. Century Gothic, coral as the one
+   accent, ink text, quiet cards, red-pen ticks. Content and links unchanged.
+   Method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+   ========================================================================== */
+:root{--ink:#2e2640;--ink2:#544b66;--muted:#7e7690;--hair:rgba(46,38,64,.10);
+  --accent:#e5625b;--accent2:#cf4d46;--accentsoft:#fde8e6;
+  --font:'Century Gothic',CenturyGothic,'URW Gothic',AppleGothic,Arial,sans-serif;
+  --sh:0 1px 2px rgba(46,38,64,.05),0 4px 12px rgba(46,38,64,.05)}
+body{font-family:var(--font);color:var(--ink);font-size:16px}
+h1,h2,h3,.brand,.price,.cover.txt{font-family:var(--font)!important;color:var(--ink)}
+h1,h2{font-weight:400!important}h3{font-weight:600!important}
+.brand{font-style:italic}
+a{color:var(--accent2)}
+nav.top a{color:var(--ink2)}
+nav.top a:hover{color:var(--ink)}
+.fine,.terms li span,.q .pl,footer{color:var(--muted)}
+/* small labels: sentence case, no wide tracking */
+.eyebrow{text-transform:none!important;letter-spacing:0!important;font-weight:600!important;font-size:14px!important;color:var(--accent2)!important}
+/* hero: plain white card, no colour wash */
+.hero{background:#fff!important;border:1px solid var(--hair)}
+.hero p.lead{color:var(--ink2)}
+/* free sample box: quiet, no thick stripe; the red-pen tick marks it */
+.free{background:#fff!important;border:1px solid var(--hair)!important;border-left:1px solid var(--hair)!important;position:relative;padding-left:56px!important}
+.free::before{content:"";position:absolute;left:22px;top:26px;width:20px;height:16px;background:var(--accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 7.6c1.4.9 2.6 2.4 3.6 4.4C7.6 6.9 11.4 3 16.6 1.2'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 7.6c1.4.9 2.6 2.4 3.6 4.4C7.6 6.9 11.4 3 16.6 1.2'/%3E%3C/svg%3E") center/contain no-repeat}
+.wb-freebie{background:#fff;border-color:var(--hair)}
+.wb-freebie input[type=email]{border-color:var(--hair);color:var(--ink)}
+/* the offer: the cover sits beside the text at a sensible size, aligned to the top */
+.offer{grid-template-columns:200px 1fr;align-items:start;border-color:var(--hair)}
+.cover img{border-color:var(--hair);box-shadow:var(--sh)}
+.cover .badge{background:var(--ink);font-weight:600}
+.cover.txt{background:#fff!important;border-color:var(--hair)}
+.price{font-weight:400;font-variant-numeric:tabular-nums}
+/* cards and lists */
+.card,details,.q{border-color:var(--hair)}
+summary{font-weight:600}
+/* buttons: coral primary, quiet secondary, no coloured shadow */
+.button{background:var(--accent);font-weight:600;border-radius:999px;transition:background-color .15s,border-color .15s}
+.button:not(.secondary){box-shadow:none}
+.button:hover{background:var(--accent2);transform:none}
+.button:active{transform:scale(.98)}
+.button.secondary{background:#fff;color:var(--ink);border:1px solid var(--hair)}
+.button.secondary:hover{background:#fff;border-color:rgba(46,38,64,.25)}
+.button:focus-visible,a:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+/* "Inne materiały" links: quiet pills, the current page in ink */
+.grade-links a{border-color:var(--hair);color:var(--ink);font-weight:600}
+.grade-links a:hover{border-color:rgba(46,38,64,.25)}
+.grade-links a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+footer{border-top-color:var(--hair)}
+@media(max-width:800px){.offer{grid-template-columns:1fr}}
+@media(max-width:650px){nav.top a{border-color:var(--hair)}.free{padding-left:48px!important}.free::before{left:18px;top:24px}}
+/* bug fix: covers kept their 848px height attribute while the width shrank, so they were stretched tall */
+.cover img{height:auto}
