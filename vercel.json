@@ -201,6 +201,21 @@
       "source": "/matura-transformacje/",
       "destination": "/materials.html",
       "permanent": false
+    },
+    {
+      "source": "/matura-swieta",
+      "destination": "/materials.html",
+      "permanent": false
+    },
+    {
+      "source": "/matura-swieta/",
+      "destination": "/materials.html",
+      "permanent": false
+    },
+    {
+      "source": "/christmas-matura-darmowa-probka.pdf",
+      "destination": "/materials.html",
+      "permanent": false
     }
   ]
 }
